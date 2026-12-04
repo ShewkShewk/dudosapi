@@ -36,7 +36,8 @@ CREATE TABLE students
     first_name  TEXT NOT NULL,
     middle_name TEXT NOT NULL,
     last_name   TEXT NOT NULL,
-    grad_year   INT  NOT NULL
+    grad_year   INT  NOT NULL,
+    district_id TEXT
 );
 
 CREATE TABLE student_entries
