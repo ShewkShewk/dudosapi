@@ -573,6 +573,37 @@ func (q *Queries) GetStudentParticipationReport(ctx context.Context) ([]GetStude
 	return items, nil
 }
 
+const getStudentsWithNoDistrictIds = `-- name: GetStudentsWithNoDistrictIds :many
+SELECT id, school_id
+FROM students
+WHERE district_id IS NULL
+`
+
+type GetStudentsWithNoDistrictIdsRow struct {
+	ID       int32
+	SchoolID pgtype.Int4
+}
+
+func (q *Queries) GetStudentsWithNoDistrictIds(ctx context.Context) ([]GetStudentsWithNoDistrictIdsRow, error) {
+	rows, err := q.db.Query(ctx, getStudentsWithNoDistrictIds)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []GetStudentsWithNoDistrictIdsRow
+	for rows.Next() {
+		var i GetStudentsWithNoDistrictIdsRow
+		if err := rows.Scan(&i.ID, &i.SchoolID); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const getTournament = `-- name: GetTournament :one
 SELECT id, date, name, updated_time
 FROM tournaments

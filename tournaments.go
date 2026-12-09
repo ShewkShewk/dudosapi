@@ -7,6 +7,7 @@ import (
 	"log"
 	"maps"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -300,6 +301,39 @@ func getStudentParticipationReport(ctx context.Context, queries *sqlc.Queries) (
 	return toReturn, nil
 }
 
+func GetStudentsWithNoDistrictIdBySchool(ctx context.Context, queries *sqlc.Queries) (map[int32][]int32, error) {
+	results, err := queries.GetStudentsWithNoDistrictIds(ctx)
+	if err != nil {
+		log.Printf("getStudentsWithNoDistrictId unable to get students with no district ID %v", err)
+		return nil, err
+	}
+	groupedResults := groupBy(results, func(v sqlc.GetStudentsWithNoDistrictIdsRow) int32 {
+		return v.SchoolID.Int32
+	})
+	return mapValues(groupedResults, func(v []sqlc.GetStudentsWithNoDistrictIdsRow) []int32 {
+		return mapz(v, func(a sqlc.GetStudentsWithNoDistrictIdsRow) int32 {
+			return a.ID
+		})
+	}), nil
+}
+
+func InsertDistrictIdsForStudents(ctx context.Context, queries *sqlc.Queries, toInsert map[int32]int32) error {
+	bulkInsert := make([]sqlc.InsertDistrictIdForStudentParams, len(toInsert))
+	i := 0
+	for key, value := range toInsert {
+		bulkInsert[i] = sqlc.InsertDistrictIdForStudentParams{
+			ID: key,
+			DistrictID: pgtype.Text{
+				String: strconv.Itoa(int(value)),
+				Valid:  true,
+			},
+		}
+		i++
+	}
+	rez := queries.InsertDistrictIdForStudent(ctx, bulkInsert)
+	return batchExecErr(rez.Exec, rez.Close)
+}
+
 func toPairing(row sqlc.GetPairingsWithBallotsRow) (*Pairing, error) {
 	var sectionId int
 	if row.SectionID.Valid {
@@ -451,4 +485,35 @@ func getSideNamesFor(event string) (string, string) {
 		}
 	}
 	return "Aff", "Neg"
+}
+
+func groupBy[K comparable, V any](arr []V, mappingFunction func(v V) K) map[K][]V {
+	m := make(map[K][]V)
+	for _, a := range arr {
+		v := mappingFunction(a)
+		prev, ok := m[v]
+		if !ok {
+			prev = make([]V, 0)
+		}
+		prev = append(prev, a)
+		m[v] = prev
+	}
+	return m
+}
+
+func mapValues[K comparable, V any, R any](toMap map[K]V, mapper func(v V) R) map[K]R {
+	toReturn := make(map[K]R)
+	for key, value := range toMap {
+		mappedValue := mapper(value)
+		toReturn[key] = mappedValue
+	}
+	return toReturn
+}
+
+func mapz[A any, B any](from []A, mapper func(a A) B) []B {
+	toReturn := make([]B, len(from))
+	for i, val := range from {
+		toReturn[i] = mapper(val)
+	}
+	return toReturn
 }

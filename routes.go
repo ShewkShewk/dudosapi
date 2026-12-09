@@ -49,6 +49,7 @@ func NewServer(config *Config) (http.Handler, error) {
 	mux.Handle("GET /tournaments/{id}/pairings/latest", handleGetLatestPairings(dbConn, queries))
 	mux.Handle("GET /summary", handleGetSummary(queries))
 	mux.Handle("GET /schools", handleGetSchools(queries))
+	mux.Handle("POST /students/district-ids/sync", handleSyncStudentDistrictIds(tb, queries))
 	return mux, nil
 }
 
@@ -438,6 +439,37 @@ func handleGetLatestPairings(conn *pgxpool.Pool, queries *sqlc.Queries) http.Han
 			w.WriteHeader(http.StatusInternalServerError)
 			return
 		}
+	}
+}
+
+func handleSyncStudentDistrictIds(tb *tbapi.TabroomApi, queries *sqlc.Queries) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		ctx := r.Context()
+		needsUpdate, err := GetStudentsWithNoDistrictIdBySchool(ctx, queries)
+		if err != nil {
+			http.Error(w, fmt.Sprintf("handleSyncStudentDistrictIds: unable to get students with no district ids"), http.StatusInternalServerError)
+			return
+		}
+		log.Printf("handleSyncStudentDistrictIds: Retrieving studentIds for %v schools", len(needsUpdate))
+		studentIdToDistrictId := make(map[int32]int32)
+		for schoolId, studentIds := range needsUpdate {
+			log.Printf("handleSyncStudentDistrictIds: Retrieving studentIds for school %v, %v students", schoolId, len(studentIds))
+			for _, id := range studentIds {
+				studentMetadata, err := tb.GetStudentData(int(id))
+				if err != nil {
+					log.Printf("handleSyncStudentDistrictIds: Unable to get student metadata for studentId %v", id)
+					break
+				}
+				studentIdToDistrictId[id] = studentMetadata.StudentId
+			}
+		}
+		log.Printf("handleSyncStudentDistrictIds: Able to get district Ids for %v students", len(studentIdToDistrictId))
+		err = InsertDistrictIdsForStudents(ctx, queries, studentIdToDistrictId)
+		if err != nil {
+			http.Error(w, fmt.Sprintf("handleSyncStudentDistrictIds: unable to write districtIds for students"), http.StatusInternalServerError)
+			return
+		}
+		w.WriteHeader(http.StatusOK)
 	}
 }
 

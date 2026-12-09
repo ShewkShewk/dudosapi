@@ -366,3 +366,13 @@ FROM student_tournaments st
          JOIN schools ON students.school_id = schools.id
 GROUP BY students.id, students.first_name, students.last_name, schools.name
 ORDER BY schools.name, students.last_name, students.first_name, students.id;
+
+-- name: GetStudentsWithNoDistrictIds :many
+SELECT id, school_id
+FROM students
+WHERE district_id IS NULL;
+
+-- name: InsertDistrictIdForStudent :batchexec
+UPDATE students
+SET district_id = $2
+WHERE id = $1;

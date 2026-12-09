@@ -188,6 +188,7 @@ type Student struct {
 	MiddleName string
 	LastName   string
 	GradYear   int32
+	DistrictID pgtype.Text
 }
 
 type StudentEntry struct {

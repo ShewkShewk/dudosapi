@@ -84,6 +84,57 @@ func (b *InsertBallotsBatchResults) Close() error {
 	return b.br.Close()
 }
 
+const insertDistrictIdForStudent = `-- name: InsertDistrictIdForStudent :batchexec
+UPDATE students
+SET district_id = $2
+WHERE id = $1
+`
+
+type InsertDistrictIdForStudentBatchResults struct {
+	br     pgx.BatchResults
+	tot    int
+	closed bool
+}
+
+type InsertDistrictIdForStudentParams struct {
+	ID         int32
+	DistrictID pgtype.Text
+}
+
+func (q *Queries) InsertDistrictIdForStudent(ctx context.Context, arg []InsertDistrictIdForStudentParams) *InsertDistrictIdForStudentBatchResults {
+	batch := &pgx.Batch{}
+	for _, a := range arg {
+		vals := []interface{}{
+			a.ID,
+			a.DistrictID,
+		}
+		batch.Queue(insertDistrictIdForStudent, vals...)
+	}
+	br := q.db.SendBatch(ctx, batch)
+	return &InsertDistrictIdForStudentBatchResults{br, len(arg), false}
+}
+
+func (b *InsertDistrictIdForStudentBatchResults) Exec(f func(int, error)) {
+	defer b.br.Close()
+	for t := 0; t < b.tot; t++ {
+		if b.closed {
+			if f != nil {
+				f(t, ErrBatchAlreadyClosed)
+			}
+			continue
+		}
+		_, err := b.br.Exec()
+		if f != nil {
+			f(t, err)
+		}
+	}
+}
+
+func (b *InsertDistrictIdForStudentBatchResults) Close() error {
+	b.closed = true
+	return b.br.Close()
+}
+
 const insertEntry = `-- name: InsertEntry :batchexec
 INSERT INTO entries(id, tournament_id, event_id, code, active)
 VALUES ($1, $2, $3, $4, $5)
