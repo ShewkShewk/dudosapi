@@ -32,6 +32,8 @@ tags:
     description: Every school in the database, across all imported tournaments.
   - name: reports
     description: Reports computed across every imported tournament.
+  - name: students
+    description: Maintenance of stored student records.
 
 paths:
   /tournaments:
@@ -429,6 +431,38 @@ paths:
                   $ref: "#/components/schemas/StudentParticipationReport"
         "500":
           description: The database lookup failed. Empty body; details are only in the server log.
+
+  /students/district-ids/sync:
+    post:
+      tags: [students]
+      operationId: syncStudentDistrictIds
+      summary: Fill in missing student district ids from Tabroom
+      description: |
+        Finds every stored student whose district id is still unset, across all
+        imported tournaments, and looks each one up in Tabroom, one request per
+        student, so a call can take a long time. The district id Tabroom returns
+        is stored on the student. No request body.
+
+        Lookups are grouped by school. If a Tabroom lookup fails, that student
+        and the school's remaining unlooked-up students are skipped for this
+        call; this is not an error, and the call still returns `200`. Skipped
+        students keep an unset district id and are retried by the next call, so
+        calling repeatedly is safe. Students that already have a district id
+        are never looked up again.
+
+        District ids are not currently exposed by any response.
+      responses:
+        "200":
+          description: Sync finished, possibly with some students skipped (see above). Empty body.
+        "500":
+          description: Reading the students without a district id, or writing the fetched district ids, failed.
+          content:
+            text/plain:
+              schema:
+                type: string
+                enum:
+                  - "handleSyncStudentDistrictIds: unable to get students with no district ids"
+                  - "handleSyncStudentDistrictIds: unable to write districtIds for students"
 
 components:
   securitySchemes:
