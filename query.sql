@@ -387,3 +387,19 @@ FROM students
 WHERE entries.tournament_id = sqlc.arg(tournament_id)
   AND (sqlc.arg(force)::boolean OR students.district_id IS NULL)
 ORDER BY students.school_id, students.id;
+
+-- name: GetTournamentActiveStudents :many
+-- Every student on at least one active entry in the tournament, once each.
+SELECT DISTINCT students.id,
+                students.first_name,
+                students.middle_name,
+                students.last_name,
+                students.district_id,
+                schools.name AS school_name
+FROM students
+         JOIN student_entries ON student_entries.student_id = students.id
+         JOIN entries ON entries.id = student_entries.entry_id
+         JOIN schools ON schools.id = students.school_id
+WHERE entries.tournament_id = $1
+  AND entries.active
+ORDER BY schools.name, students.last_name, students.first_name, students.id;

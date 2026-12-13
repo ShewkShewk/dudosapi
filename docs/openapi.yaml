@@ -432,6 +432,54 @@ paths:
         "500":
           description: The database lookup failed. Empty body; details are only in the server log.
 
+  /tournaments/{id}/reports/students/active:
+    get:
+      tags: [reports]
+      operationId: getTournamentActiveStudents
+      summary: Every active student in one tournament, with district id and school
+      description: |
+        One element per student who is on at least one active entry in this
+        tournament. A student whose only entries there are inactive is left out,
+        and a student with several active entries (e.g. in two events) appears
+        once.
+
+        Each student appears under the school they are currently attributed to
+        (from the most recent import that included them), which can differ from
+        the school they competed for here if they have since changed schools.
+      parameters:
+        - $ref: "#/components/parameters/TournamentId"
+      responses:
+        "200":
+          description: |
+            Students ordered by `schoolName`, then `lastName`, then `firstName`,
+            then `tabroomId`. Students whose school has no stored name have
+            `schoolName` `""` and sort after all named schools. Always an array,
+            `[]` when the tournament has no active students.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TournamentActiveStudent"
+        "400":
+          $ref: "#/components/responses/InvalidTournamentId"
+        "404":
+          description: No tournament with this id has been imported.
+          content:
+            text/plain:
+              schema:
+                type: string
+                const: tournament not found
+        "500":
+          description: Looking up the tournament or its active students failed.
+          content:
+            text/plain:
+              schema:
+                type: string
+                enum:
+                  - "handleGetTournamentActiveStudents: unable to look up tournament"
+                  - "handleGetTournamentActiveStudents: unable to get active students"
+
   /students/district-ids/sync:
     post:
       tags: [students]
@@ -462,7 +510,8 @@ paths:
         stops early. The district ids fetched before that are still written, and
         the call returns `502`.
 
-        District ids are not currently exposed by any response.
+        District ids are exposed by
+        `GET /tournaments/{id}/reports/students/active`.
       responses:
         "200":
           description: Sync finished, possibly with some students skipped (see above). Empty body.
@@ -982,6 +1031,31 @@ components:
             come last.
           items:
             $ref: "#/components/schemas/TournamentParticipationEntry"
+
+    TournamentActiveStudent:
+      type: object
+      required: [tabroomId, districtId, firstName, middleName, lastName, schoolName]
+      properties:
+        tabroomId:
+          type: integer
+          format: int32
+          description: The student's Tabroom student id.
+        districtId:
+          type: [string, "null"]
+          description: |
+            The student's district id, as stored by a district id sync. `null`
+            until a sync (`POST /students/district-ids/sync` or
+            `POST /tournaments/{id}/students/district-ids/sync`) has filled it in.
+        firstName:
+          type: string
+        middleName:
+          type: string
+          description: '`""` when the student has no middle name.'
+        lastName:
+          type: string
+        schoolName:
+          type: string
+          description: The student's current school. `""` when the school has no stored name.
 
     TournamentParticipationEntry:
       type: object

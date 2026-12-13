@@ -629,6 +629,59 @@ func (q *Queries) GetTournament(ctx context.Context, id int32) (GetTournamentRow
 	return i, err
 }
 
+const getTournamentActiveStudents = `-- name: GetTournamentActiveStudents :many
+SELECT DISTINCT students.id,
+                students.first_name,
+                students.middle_name,
+                students.last_name,
+                students.district_id,
+                schools.name AS school_name
+FROM students
+         JOIN student_entries ON student_entries.student_id = students.id
+         JOIN entries ON entries.id = student_entries.entry_id
+         JOIN schools ON schools.id = students.school_id
+WHERE entries.tournament_id = $1
+  AND entries.active
+ORDER BY schools.name, students.last_name, students.first_name, students.id
+`
+
+type GetTournamentActiveStudentsRow struct {
+	ID         int32
+	FirstName  string
+	MiddleName string
+	LastName   string
+	DistrictID pgtype.Text
+	SchoolName pgtype.Text
+}
+
+// Every student on at least one active entry in the tournament, once each.
+func (q *Queries) GetTournamentActiveStudents(ctx context.Context, tournamentID pgtype.Int4) ([]GetTournamentActiveStudentsRow, error) {
+	rows, err := q.db.Query(ctx, getTournamentActiveStudents, tournamentID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []GetTournamentActiveStudentsRow
+	for rows.Next() {
+		var i GetTournamentActiveStudentsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.FirstName,
+			&i.MiddleName,
+			&i.LastName,
+			&i.DistrictID,
+			&i.SchoolName,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const getTournamentCount = `-- name: GetTournamentCount :one
 SELECT COUNT(id) as tournament_count
 FROM tournaments

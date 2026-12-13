@@ -147,3 +147,13 @@ type TournamentParticipationEntry struct {
 	TournamentName string `json:"tournamentName"`
 	Active         bool   `json:"active"`
 }
+
+type TournamentActiveStudent struct {
+	TabroomId int32 `json:"tabroomId"`
+	// DistrictId is nil until a district id sync has filled it in.
+	DistrictId *string `json:"districtId"`
+	FirstName  string  `json:"firstName"`
+	MiddleName string  `json:"middleName"`
+	LastName   string  `json:"lastName"`
+	SchoolName string  `json:"schoolName"`
+}

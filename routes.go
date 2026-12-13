@@ -52,6 +52,7 @@ func NewServer(config *Config) (http.Handler, error) {
 	mux.Handle("GET /schools", handleGetSchools(queries))
 	mux.Handle("POST /students/district-ids/sync", handleSyncStudentDistrictIds(tb, queries))
 	mux.Handle("POST /tournaments/{id}/students/district-ids/sync", handleSyncTournamentStudentDistrictIds(tb, queries))
+	mux.Handle("GET /tournaments/{id}/reports/students/active", handleGetTournamentActiveStudents(queries))
 	return mux, nil
 }
 
@@ -473,14 +474,7 @@ func handleSyncTournamentStudentDistrictIds(tb *tbapi.TabroomApi, queries *sqlc.
 				return
 			}
 		}
-		_, err = queries.GetTournament(ctx, tournId)
-		if errors.Is(err, pgx.ErrNoRows) {
-			http.Error(w, "tournament not found", http.StatusNotFound)
-			return
-		}
-		if err != nil {
-			log.Printf("handleSyncTournamentStudentDistrictIds: unable to look up tournament %v: %v", tournId, err)
-			http.Error(w, "handleSyncTournamentStudentDistrictIds: unable to look up tournament", http.StatusInternalServerError)
+		if !requireTournament(w, r, queries, tournId, "handleSyncTournamentStudentDistrictIds") {
 			return
 		}
 		needsUpdate, err := GetTournamentStudentsForDistrictIdSyncBySchool(ctx, queries, tournId, force)
@@ -489,6 +483,48 @@ func handleSyncTournamentStudentDistrictIds(tb *tbapi.TabroomApi, queries *sqlc.
 			return
 		}
 		syncDistrictIds(w, r, tb, queries, needsUpdate, "handleSyncTournamentStudentDistrictIds")
+	}
+}
+
+// requireTournament reports whether tournament tournId has been imported. If it
+// has not, or the lookup fails, it writes a 404 or 500 response and returns
+// false. logPrefix starts its log line and its 500 body.
+func requireTournament(w http.ResponseWriter, r *http.Request, queries *sqlc.Queries, tournId int32, logPrefix string) bool {
+	_, err := queries.GetTournament(r.Context(), tournId)
+	if errors.Is(err, pgx.ErrNoRows) {
+		http.Error(w, "tournament not found", http.StatusNotFound)
+		return false
+	}
+	if err != nil {
+		log.Printf("%s: unable to look up tournament %v: %v", logPrefix, tournId, err)
+		http.Error(w, logPrefix+": unable to look up tournament", http.StatusInternalServerError)
+		return false
+	}
+	return true
+}
+
+func handleGetTournamentActiveStudents(queries *sqlc.Queries) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		id, err := strconv.Atoi(r.PathValue("id"))
+		if err != nil {
+			http.Error(w, "invalid tournament id", http.StatusBadRequest)
+			return
+		}
+		tournId := int32(id)
+		if !requireTournament(w, r, queries, tournId, "handleGetTournamentActiveStudents") {
+			return
+		}
+		result, err := getTournamentActiveStudents(r.Context(), queries, tournId)
+		if err != nil {
+			http.Error(w, "handleGetTournamentActiveStudents: unable to get active students", http.StatusInternalServerError)
+			return
+		}
+		err = encode(w, r, http.StatusOK, result)
+		if err != nil {
+			log.Printf("handleGetTournamentActiveStudents error encoding result %v", err)
+			w.WriteHeader(http.StatusInternalServerError)
+			return
+		}
 	}
 }
 

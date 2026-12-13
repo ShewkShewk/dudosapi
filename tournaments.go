@@ -305,6 +305,33 @@ func getStudentParticipationReport(ctx context.Context, queries *sqlc.Queries) (
 	return toReturn, nil
 }
 
+// getTournamentActiveStudents returns every student on at least one active
+// entry in the tournament, once each, ordered by school name, last name, first
+// name and student id. Always non-nil.
+func getTournamentActiveStudents(ctx context.Context, queries *sqlc.Queries, tournId int32) ([]TournamentActiveStudent, error) {
+	results, err := queries.GetTournamentActiveStudents(ctx, pgtype.Int4{Int32: tournId, Valid: true})
+	if err != nil {
+		log.Printf("getTournamentActiveStudents: unable to get active students of tournament %v: %v", tournId, err)
+		return nil, err
+	}
+	toReturn := make([]TournamentActiveStudent, len(results))
+	for i, row := range results {
+		var districtId *string
+		if row.DistrictID.Valid {
+			districtId = &row.DistrictID.String
+		}
+		toReturn[i] = TournamentActiveStudent{
+			TabroomId:  row.ID,
+			DistrictId: districtId,
+			FirstName:  row.FirstName,
+			MiddleName: row.MiddleName,
+			LastName:   row.LastName,
+			SchoolName: row.SchoolName.String,
+		}
+	}
+	return toReturn, nil
+}
+
 func GetStudentsWithNoDistrictIdBySchool(ctx context.Context, queries *sqlc.Queries) (map[int32][]int32, error) {
 	results, err := queries.GetStudentsWithNoDistrictIds(ctx)
 	if err != nil {
