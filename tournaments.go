@@ -413,7 +413,10 @@ func roundRobinStudentLookups(needsUpdate map[int32][]int32) []studentLookup {
 // fetchDistrictIdsForSchools looks up the district id of every student in
 // needsUpdate (school id -> student ids), up to concurrency lookups at a time
 // across all schools, in roundRobinStudentLookups order. It returns student
-// id -> district id for every lookup that succeeded.
+// id -> district id for every lookup that succeeded and found a district id.
+//
+// A student Tabroom has no district id for is left out of the result, and the
+// school's other students are still looked up.
 //
 // A failed lookup skips the rest of that school's students for this sync. For
 // tbapi.ErrAccessDenied that is because access is per chapter, so every other
@@ -428,7 +431,7 @@ func roundRobinStudentLookups(needsUpdate map[int32][]int32) []studentLookup {
 func fetchDistrictIdsForSchools(ctx context.Context, tb studentDataGetter, needsUpdate map[int32][]int32, concurrency int) (map[int32]int32, error) {
 	studentIdToDistrictId := make(map[int32]int32)
 	skippedSchools := make(map[int32]bool)
-	var accessDeniedSchools, failedSchools int
+	var accessDeniedSchools, failedSchools, missingDistrictIds int
 	var mu sync.Mutex
 	g, gctx := errgroup.WithContext(ctx)
 	g.SetLimit(concurrency)
@@ -450,8 +453,14 @@ func fetchDistrictIdsForSchools(ctx context.Context, tb studentDataGetter, needs
 			mu.Lock()
 			defer mu.Unlock()
 			switch {
+			case err == nil && studentData.StudentId == nil:
+				// Tabroom has no district id for this student. That says nothing
+				// about the school's other students, so they are still looked up,
+				// and this one stays unset to be retried by the next sync.
+				log.Printf("districtIdSync: Tabroom has no district id for student %v", lookup.studentId)
+				missingDistrictIds++
 			case err == nil:
-				studentIdToDistrictId[lookup.studentId] = studentData.StudentId
+				studentIdToDistrictId[lookup.studentId] = *studentData.StudentId
 			case errors.Is(err, tbapi.ErrNotAuthenticated):
 				log.Printf("districtIdSync: Tabroom rejected the session for student %v, stopping the sync: %v", lookup.studentId, err)
 				return fmt.Errorf("student %v: %w", lookup.studentId, err)
@@ -474,7 +483,7 @@ func fetchDistrictIdsForSchools(ctx context.Context, tb studentDataGetter, needs
 		// Cancelling ctx stops the sync without any lookup returning an error.
 		err = ctx.Err()
 	}
-	log.Printf("districtIdSync: %v schools denied access, %v schools stopped by another error", accessDeniedSchools, failedSchools)
+	log.Printf("districtIdSync: %v schools denied access, %v schools stopped by another error, %v students with no district id in Tabroom", accessDeniedSchools, failedSchools, missingDistrictIds)
 	return studentIdToDistrictId, err
 }
 

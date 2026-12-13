@@ -505,6 +505,11 @@ paths:
         calling repeatedly is safe. Students that already have a district id
         are never looked up again.
 
+        A student whose Tabroom record has no district id (`school_sid` missing,
+        empty, or not a 32-bit integer) is not an error either: their district
+        id stays unset, the rest of their school is still looked up, and they
+        are retried by the next call.
+
         The one exception is Tabroom rejecting the session even after logging in
         again (e.g. bad credentials): every lookup would fail, so the whole sync
         stops early. The district ids fetched before that are still written, and
@@ -550,7 +555,9 @@ paths:
         By default only students whose district id is still unset are looked
         up. With `force=true`, every student of the tournament is looked up
         again and the stored district id is overwritten with Tabroom's.
-        A failed lookup leaves the student's existing district id as it was.
+        A failed lookup, or a student whose Tabroom record has no district id,
+        leaves the student's existing district id as it was: a forced refresh
+        never clears a district id.
 
         District ids are stored on the student, not per tournament, so a
         student who is also in other tournaments gets the same district id

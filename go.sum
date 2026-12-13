@@ -44,6 +44,10 @@ github.com/ShewkShewk/tbapi v0.0.0-20261213204328-4ac30a82ff3d h1:ER62ly8PSYVbzs
 github.com/ShewkShewk/tbapi v0.0.0-20261213204328-4ac30a82ff3d/go.mod h1:ve0iMuh5OegXVk6smhaSjKM0lnDPW7nendZM2esxzZY=
 github.com/ShewkShewk/tbapi v0.0.0-20261213204841-83d1df118f45 h1:WhTOq9sxJBH0yFZDxpVg3cCst2j9ahJA9406XkMqyOI=
 github.com/ShewkShewk/tbapi v0.0.0-20261213204841-83d1df118f45/go.mod h1:ve0iMuh5OegXVk6smhaSjKM0lnDPW7nendZM2esxzZY=
+github.com/ShewkShewk/tbapi v0.0.0-20261213225605-69d115c8677a h1:B83sB0rkkrvZ3cKzLLL0kyR5KXBw+TPSvDT3kpg4FQQ=
+github.com/ShewkShewk/tbapi v0.0.0-20261213225605-69d115c8677a/go.mod h1:ve0iMuh5OegXVk6smhaSjKM0lnDPW7nendZM2esxzZY=
+github.com/ShewkShewk/tbapi v0.0.0-20261213225836-aa4f9c4e4890 h1:gPXVlRkeTM8viPCW8HoC9xIaTlGEwj6MHsuYSLZ/+pI=
+github.com/ShewkShewk/tbapi v0.0.0-20261213225836-aa4f9c4e4890/go.mod h1:ve0iMuh5OegXVk6smhaSjKM0lnDPW7nendZM2esxzZY=
 github.com/a-h/templ v0.3.1020 h1:ypAT/L5ySWEnZ6Zft/5yfoWXYYkhFNvEFOeeqecg4tw=
 github.com/a-h/templ v0.3.1020/go.mod h1:A2DlK61v+K+NRoGnhmYbNYVmtYHcFO5/AisMvBdDxTM=
 github.com/cenkalti/backoff/v4 v4.3.0 h1:MyRJ/UdXutAwSAT+s3wNd7MfTIcy71VQueUuFK343L8=

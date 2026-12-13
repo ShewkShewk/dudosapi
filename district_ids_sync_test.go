@@ -12,12 +12,13 @@ import (
 	"github.com/ShewkShewk/tbapi"
 )
 
-// fakeStudentDataGetter answers GetStudentData from errs (student id -> error)
-// or, for students not in errs, with district id = student id + 1000. It records
-// every student id asked for, in order.
+// fakeStudentDataGetter answers GetStudentData from errs (student id -> error),
+// with no district id for students in noDistrictId, or otherwise with district
+// id = student id + 1000. It records every student id asked for, in order.
 type fakeStudentDataGetter struct {
-	errs   map[int32]error
-	onCall func(studentId int32)
+	errs         map[int32]error
+	noDistrictId map[int32]bool
+	onCall       func(studentId int32)
 
 	mu    sync.Mutex
 	calls []int32
@@ -33,7 +34,11 @@ func (f *fakeStudentDataGetter) GetStudentData(studentId int) (*tbapi.StudentDat
 	if err, ok := f.errs[int32(studentId)]; ok {
 		return nil, err
 	}
-	return &tbapi.StudentData{StudentId: int32(studentId) + 1000}, nil
+	if f.noDistrictId[int32(studentId)] {
+		return &tbapi.StudentData{}, nil
+	}
+	districtId := int32(studentId) + 1000
+	return &tbapi.StudentData{StudentId: &districtId}, nil
 }
 
 func districtIdsFor(studentIds ...int32) map[int32]int32 {
@@ -85,6 +90,25 @@ func TestFetchDistrictIdsSkipsFailedSchools(t *testing.T) {
 		t.Errorf("district ids: got %v, want %v", got, want)
 	}
 	if want := []int32{11, 21, 31, 12, 32, 13}; !slices.Equal(fake.calls, want) {
+		t.Errorf("lookups: got %v, want %v", fake.calls, want)
+	}
+}
+
+func TestFetchDistrictIdsLeavesOutMissingDistrictIds(t *testing.T) {
+	needsUpdate := map[int32][]int32{
+		1: {11, 12, 13}, // the first has no district id: the rest are still asked for
+		2: {21},
+	}
+	fake := &fakeStudentDataGetter{noDistrictId: map[int32]bool{11: true}}
+
+	got, err := fetchDistrictIdsForSchools(context.Background(), fake, needsUpdate, 1)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if want := districtIdsFor(12, 13, 21); !maps.Equal(got, want) {
+		t.Errorf("district ids: got %v, want %v", got, want)
+	}
+	if want := []int32{11, 21, 12, 13}; !slices.Equal(fake.calls, want) {
 		t.Errorf("lookups: got %v, want %v", fake.calls, want)
 	}
 }
