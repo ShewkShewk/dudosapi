@@ -450,8 +450,8 @@ func handleSyncStudentDistrictIds(tb *tbapi.TabroomApi, queries *sqlc.Queries) h
 			http.Error(w, fmt.Sprintf("handleSyncStudentDistrictIds: unable to get students with no district ids"), http.StatusInternalServerError)
 			return
 		}
-		log.Printf("handleSyncStudentDistrictIds: Retrieving studentIds for %v schools, %v at a time", len(needsUpdate), districtIdSyncSchoolConcurrency)
-		studentIdToDistrictId, fetchErr := fetchDistrictIdsForSchools(ctx, tb, needsUpdate)
+		log.Printf("handleSyncStudentDistrictIds: Retrieving studentIds for %v schools, %v lookups at a time", len(needsUpdate), districtIdSyncConcurrency)
+		studentIdToDistrictId, fetchErr := fetchDistrictIdsForSchools(ctx, tb, needsUpdate, districtIdSyncConcurrency)
 		log.Printf("handleSyncStudentDistrictIds: Able to get district Ids for %v students", len(studentIdToDistrictId))
 		// Keep whatever was fetched even if the sync was stopped early.
 		err = InsertDistrictIdsForStudents(ctx, queries, studentIdToDistrictId)

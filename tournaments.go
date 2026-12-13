@@ -321,74 +321,108 @@ func GetStudentsWithNoDistrictIdBySchool(ctx context.Context, queries *sqlc.Quer
 	}), nil
 }
 
-// districtIdSyncSchoolConcurrency is how many schools handleSyncStudentDistrictIds
-// looks up in Tabroom at once. Students within a school are looked up one at a time.
-const districtIdSyncSchoolConcurrency = 15
+// districtIdSyncConcurrency is how many Tabroom student lookups
+// handleSyncStudentDistrictIds runs at once, across all schools.
+const districtIdSyncConcurrency = 15
 
-// fetchDistrictIdsForSchool looks up each student's district id in Tabroom, in
-// order, and returns the ones it got. It stops at the first failed lookup, or
-// once ctx is cancelled, and returns that error alongside what it already got,
-// leaving the rest of the school for the next sync.
-func fetchDistrictIdsForSchool(ctx context.Context, tb *tbapi.TabroomApi, schoolId int32, studentIds []int32) (map[int32]int32, error) {
-	log.Printf("handleSyncStudentDistrictIds: Retrieving studentIds for school %v, %v students", schoolId, len(studentIds))
-	results := make(map[int32]int32, len(studentIds))
-	for _, id := range studentIds {
-		if err := ctx.Err(); err != nil {
-			return results, err
-		}
-		studentMetadata, err := tb.GetStudentData(int(id))
-		if err != nil {
-			return results, fmt.Errorf("student %v: %w", id, err)
-		}
-		results[id] = studentMetadata.StudentId
-	}
-	return results, nil
+// studentDataGetter is the part of *tbapi.TabroomApi the district id sync uses,
+// so tests can substitute a fake.
+type studentDataGetter interface {
+	GetStudentData(studentId int) (*tbapi.StudentData, error)
 }
 
-// fetchDistrictIdsForSchools looks up the district ids of every student in
-// needsUpdate (school id -> student ids), up to districtIdSyncSchoolConcurrency
-// schools at a time, and returns student id -> district id for every lookup that
-// succeeded.
+type studentLookup struct {
+	schoolId  int32
+	studentId int32
+}
+
+// roundRobinStudentLookups lists every student in needsUpdate (school id ->
+// student ids) as the first student of every school, then the second of every
+// school, and so on, with schools in ascending id order. Spreading each school's
+// students out this way means a school's first lookup has usually finished
+// before its second is started, so a school that fails is skipped after about
+// one request.
+func roundRobinStudentLookups(needsUpdate map[int32][]int32) []studentLookup {
+	schoolIds := slices.Sorted(maps.Keys(needsUpdate))
+	total := 0
+	for _, studentIds := range needsUpdate {
+		total += len(studentIds)
+	}
+	lookups := make([]studentLookup, 0, total)
+	for round := 0; len(lookups) < total; round++ {
+		for _, schoolId := range schoolIds {
+			if studentIds := needsUpdate[schoolId]; round < len(studentIds) {
+				lookups = append(lookups, studentLookup{schoolId: schoolId, studentId: studentIds[round]})
+			}
+		}
+	}
+	return lookups
+}
+
+// fetchDistrictIdsForSchools looks up the district id of every student in
+// needsUpdate (school id -> student ids), up to concurrency lookups at a time
+// across all schools, in roundRobinStudentLookups order. It returns student
+// id -> district id for every lookup that succeeded.
 //
-// A failed lookup normally ends only that school's run. Tabroom denying access
-// is per chapter, so the rest of that school would fail the same way. But
+// A failed lookup skips the rest of that school's students for this sync. For
+// tbapi.ErrAccessDenied that is because access is per chapter, so every other
+// student of the school would fail the same way. Other errors are not typed and
+// may come from a failed login rather than from the student, so they are not
+// retried student by student either.
+//
 // tbapi.ErrNotAuthenticated means tbapi already logged in again and Tabroom
-// still rejected it, so every other lookup would fail too: that stops the whole
-// sync and is returned, together with the ids fetched before it.
-func fetchDistrictIdsForSchools(ctx context.Context, tb *tbapi.TabroomApi, needsUpdate map[int32][]int32) (map[int32]int32, error) {
+// still rejected the session, so every lookup would fail: it stops the whole
+// sync and is returned. Cancelling ctx stops the sync too, and returns
+// ctx.Err(). Either way the district ids fetched before the stop are returned.
+func fetchDistrictIdsForSchools(ctx context.Context, tb studentDataGetter, needsUpdate map[int32][]int32, concurrency int) (map[int32]int32, error) {
 	studentIdToDistrictId := make(map[int32]int32)
-	var mu sync.Mutex
+	skippedSchools := make(map[int32]bool)
 	var accessDeniedSchools, failedSchools int
+	var mu sync.Mutex
 	g, gctx := errgroup.WithContext(ctx)
-	g.SetLimit(districtIdSyncSchoolConcurrency)
-	for schoolId, studentIds := range needsUpdate {
-		// Go blocks while districtIdSyncSchoolConcurrency schools are already running.
+	g.SetLimit(concurrency)
+	for _, lookup := range roundRobinStudentLookups(needsUpdate) {
+		if gctx.Err() != nil {
+			break
+		}
+		// Go blocks while concurrency lookups are already running.
 		g.Go(func() error {
-			schoolResults, err := fetchDistrictIdsForSchool(gctx, tb, schoolId, studentIds)
 			mu.Lock()
-			defer mu.Unlock()
-			maps.Copy(studentIdToDistrictId, schoolResults)
-			switch {
-			case err == nil:
-				return nil
-			case errors.Is(err, tbapi.ErrNotAuthenticated):
-				log.Printf("handleSyncStudentDistrictIds: Tabroom rejected the session for school %v, stopping the sync: %v", schoolId, err)
-				return err
-			case gctx.Err() != nil:
-				// Stopped because the sync was cancelled, not because of this school.
-				return err
-			case errors.Is(err, tbapi.ErrAccessDenied):
-				log.Printf("handleSyncStudentDistrictIds: No access to school %v in Tabroom, skipping it: %v", schoolId, err)
-				accessDeniedSchools++
-				return nil
-			default:
-				log.Printf("handleSyncStudentDistrictIds: Unable to get student metadata for school %v, skipping its remaining students: %v", schoolId, err)
-				failedSchools++
+			skip := skippedSchools[lookup.schoolId]
+			mu.Unlock()
+			// The school may have been skipped, or the sync stopped, while this
+			// lookup waited for a slot.
+			if skip || gctx.Err() != nil {
 				return nil
 			}
+			studentData, err := tb.GetStudentData(int(lookup.studentId))
+			mu.Lock()
+			defer mu.Unlock()
+			switch {
+			case err == nil:
+				studentIdToDistrictId[lookup.studentId] = studentData.StudentId
+			case errors.Is(err, tbapi.ErrNotAuthenticated):
+				log.Printf("handleSyncStudentDistrictIds: Tabroom rejected the session for student %v, stopping the sync: %v", lookup.studentId, err)
+				return fmt.Errorf("student %v: %w", lookup.studentId, err)
+			case skippedSchools[lookup.schoolId]:
+				// Another lookup for this school already failed and was counted.
+			case errors.Is(err, tbapi.ErrAccessDenied):
+				log.Printf("handleSyncStudentDistrictIds: No access to school %v in Tabroom, skipping it: %v", lookup.schoolId, err)
+				skippedSchools[lookup.schoolId] = true
+				accessDeniedSchools++
+			default:
+				log.Printf("handleSyncStudentDistrictIds: Unable to get student metadata for student %v, skipping the rest of school %v: %v", lookup.studentId, lookup.schoolId, err)
+				skippedSchools[lookup.schoolId] = true
+				failedSchools++
+			}
+			return nil
 		})
 	}
 	err := g.Wait()
+	if err == nil {
+		// Cancelling ctx stops the sync without any lookup returning an error.
+		err = ctx.Err()
+	}
 	log.Printf("handleSyncStudentDistrictIds: %v schools denied access, %v schools stopped by another error", accessDeniedSchools, failedSchools)
 	return studentIdToDistrictId, err
 }

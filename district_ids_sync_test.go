@@ -1,0 +1,160 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"maps"
+	"slices"
+	"sync"
+	"testing"
+
+	"github.com/ShewkShewk/tbapi"
+)
+
+// fakeStudentDataGetter answers GetStudentData from errs (student id -> error)
+// or, for students not in errs, with district id = student id + 1000. It records
+// every student id asked for, in order.
+type fakeStudentDataGetter struct {
+	errs   map[int32]error
+	onCall func(studentId int32)
+
+	mu    sync.Mutex
+	calls []int32
+}
+
+func (f *fakeStudentDataGetter) GetStudentData(studentId int) (*tbapi.StudentData, error) {
+	f.mu.Lock()
+	f.calls = append(f.calls, int32(studentId))
+	f.mu.Unlock()
+	if f.onCall != nil {
+		f.onCall(int32(studentId))
+	}
+	if err, ok := f.errs[int32(studentId)]; ok {
+		return nil, err
+	}
+	return &tbapi.StudentData{StudentId: int32(studentId) + 1000}, nil
+}
+
+func districtIdsFor(studentIds ...int32) map[int32]int32 {
+	want := make(map[int32]int32, len(studentIds))
+	for _, id := range studentIds {
+		want[id] = id + 1000
+	}
+	return want
+}
+
+// accessDeniedErr is what tbapi returns for a chapter the login cannot see: the
+// redirect error, wrapped by net/http.
+func accessDeniedErr() error {
+	return fmt.Errorf("Get: %w", &tbapi.RedirectError{Message: "You do not have access to that chapter"})
+}
+
+func TestRoundRobinStudentLookups(t *testing.T) {
+	got := roundRobinStudentLookups(map[int32][]int32{
+		30: {301},
+		10: {101, 102, 103},
+		20: {201, 202},
+	})
+	want := []studentLookup{
+		{10, 101}, {20, 201}, {30, 301},
+		{10, 102}, {20, 202},
+		{10, 103},
+	}
+	if !slices.Equal(got, want) {
+		t.Errorf("got %v, want %v", got, want)
+	}
+}
+
+func TestFetchDistrictIdsSkipsFailedSchools(t *testing.T) {
+	needsUpdate := map[int32][]int32{
+		1: {11, 12, 13}, // all fetched
+		2: {21, 22, 23}, // access denied: only the first student is asked for
+		3: {31, 32, 33}, // untyped error on the second student: the third is skipped
+	}
+	fake := &fakeStudentDataGetter{errs: map[int32]error{
+		21: accessDeniedErr(),
+		32: errors.New("unable to find student data in response"),
+	}}
+
+	got, err := fetchDistrictIdsForSchools(context.Background(), fake, needsUpdate, 1)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if want := districtIdsFor(11, 12, 13, 31); !maps.Equal(got, want) {
+		t.Errorf("district ids: got %v, want %v", got, want)
+	}
+	if want := []int32{11, 21, 31, 12, 32, 13}; !slices.Equal(fake.calls, want) {
+		t.Errorf("lookups: got %v, want %v", fake.calls, want)
+	}
+}
+
+func TestFetchDistrictIdsStopsWhenNotAuthenticated(t *testing.T) {
+	needsUpdate := map[int32][]int32{
+		1: {11, 12},
+		2: {21, 22},
+	}
+	fake := &fakeStudentDataGetter{errs: map[int32]error{
+		12: fmt.Errorf("%w: session rejected after logging in again", tbapi.ErrNotAuthenticated),
+	}}
+
+	got, err := fetchDistrictIdsForSchools(context.Background(), fake, needsUpdate, 1)
+	if !errors.Is(err, tbapi.ErrNotAuthenticated) {
+		t.Fatalf("error: got %v, want one matching tbapi.ErrNotAuthenticated", err)
+	}
+	if want := districtIdsFor(11, 21); !maps.Equal(got, want) {
+		t.Errorf("district ids fetched before the stop: got %v, want %v", got, want)
+	}
+	if want := []int32{11, 21, 12}; !slices.Equal(fake.calls, want) {
+		t.Errorf("lookups: got %v, want %v", fake.calls, want)
+	}
+}
+
+func TestFetchDistrictIdsStopsWhenCancelled(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	needsUpdate := map[int32][]int32{
+		1: {11, 12},
+		2: {21, 22},
+	}
+	fake := &fakeStudentDataGetter{onCall: func(studentId int32) {
+		if studentId == 21 {
+			cancel()
+		}
+	}}
+
+	got, err := fetchDistrictIdsForSchools(ctx, fake, needsUpdate, 1)
+	if !errors.Is(err, context.Canceled) {
+		t.Fatalf("error: got %v, want context.Canceled", err)
+	}
+	if want := districtIdsFor(11, 21); !maps.Equal(got, want) {
+		t.Errorf("district ids fetched before the stop: got %v, want %v", got, want)
+	}
+	if want := []int32{11, 21}; !slices.Equal(fake.calls, want) {
+		t.Errorf("lookups: got %v, want %v", fake.calls, want)
+	}
+}
+
+func TestFetchDistrictIdsConcurrently(t *testing.T) {
+	needsUpdate := make(map[int32][]int32)
+	var all []int32
+	for school := int32(1); school <= 20; school++ {
+		for n := int32(1); n <= 10; n++ {
+			id := school*100 + n
+			needsUpdate[school] = append(needsUpdate[school], id)
+			all = append(all, id)
+		}
+	}
+	fake := &fakeStudentDataGetter{}
+
+	got, err := fetchDistrictIdsForSchools(context.Background(), fake, needsUpdate, 15)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if want := districtIdsFor(all...); !maps.Equal(got, want) {
+		t.Errorf("got %v district ids, want %v", len(got), len(want))
+	}
+	if len(fake.calls) != len(all) {
+		t.Errorf("lookups: got %v, want %v", len(fake.calls), len(all))
+	}
+}

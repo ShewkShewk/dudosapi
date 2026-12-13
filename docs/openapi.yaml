@@ -443,16 +443,19 @@ paths:
         student, so a call can take a long time. The district id Tabroom returns
         is stored on the student. No request body.
 
-        Lookups are grouped by school: up to 15 schools are looked up
-        concurrently, and students within a school one at a time. The response
-        is sent only after every school has finished and the results are
-        written. If a Tabroom lookup fails, that student
-        and the school's remaining unlooked-up students are skipped for this
-        call; this is not an error, and the call still returns `200`. This
-        includes Tabroom denying access, which applies to the whole school.
-        Skipped students keep an unset district id and are retried by the next
-        call, so calling repeatedly is safe. Students that already have a
-        district id are never looked up again.
+        Up to 15 lookups run concurrently, across all schools. Students are
+        taken round-robin: the first student of every school (in ascending
+        school id order), then the second of every school, and so on. The
+        response is sent only after every lookup has finished and the results
+        are written. If a Tabroom lookup fails, that school's remaining
+        unlooked-up students are skipped for this call; this is not an error,
+        and the call still returns `200`. This includes Tabroom denying access,
+        which applies to the whole school, so a school the login cannot see
+        normally costs one lookup. Lookups for the same school that were
+        already in flight still finish, and any that succeed are kept. Skipped
+        students keep an unset district id and are retried by the next call, so
+        calling repeatedly is safe. Students that already have a district id
+        are never looked up again.
 
         The one exception is Tabroom rejecting the session even after logging in
         again (e.g. bad credentials): every lookup would fail, so the whole sync
