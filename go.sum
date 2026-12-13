@@ -38,6 +38,12 @@ github.com/Microsoft/go-winio v0.6.2 h1:F2VQgta7ecxGYO8k3ZZz3RS8fVIXVxONVUPlNERo
 github.com/Microsoft/go-winio v0.6.2/go.mod h1:yd8OoFMLzJbo9gZq8j5qaps8bJ9aShtEA8Ipt1oGCvU=
 github.com/ShewkShewk/tbapi v0.0.0-20261209213123-4e67e585d6a5 h1:gYoh3uVQN556CRBe/SaJ13/E6D+w/5rSElYfhyHhk6U=
 github.com/ShewkShewk/tbapi v0.0.0-20261209213123-4e67e585d6a5/go.mod h1:ve0iMuh5OegXVk6smhaSjKM0lnDPW7nendZM2esxzZY=
+github.com/ShewkShewk/tbapi v0.0.0-20261213195148-b305fe2a31a9 h1:rCnof3YF4GbZh9oLcI32P5Cpsi0YzDxfAMy3F03+/TA=
+github.com/ShewkShewk/tbapi v0.0.0-20261213195148-b305fe2a31a9/go.mod h1:ve0iMuh5OegXVk6smhaSjKM0lnDPW7nendZM2esxzZY=
+github.com/ShewkShewk/tbapi v0.0.0-20261213204328-4ac30a82ff3d h1:ER62ly8PSYVbzsqqEd0JZMVTW96I4hyMyndqyrPiqrw=
+github.com/ShewkShewk/tbapi v0.0.0-20261213204328-4ac30a82ff3d/go.mod h1:ve0iMuh5OegXVk6smhaSjKM0lnDPW7nendZM2esxzZY=
+github.com/ShewkShewk/tbapi v0.0.0-20261213204841-83d1df118f45 h1:WhTOq9sxJBH0yFZDxpVg3cCst2j9ahJA9406XkMqyOI=
+github.com/ShewkShewk/tbapi v0.0.0-20261213204841-83d1df118f45/go.mod h1:ve0iMuh5OegXVk6smhaSjKM0lnDPW7nendZM2esxzZY=
 github.com/a-h/templ v0.3.1020 h1:ypAT/L5ySWEnZ6Zft/5yfoWXYYkhFNvEFOeeqecg4tw=
 github.com/a-h/templ v0.3.1020/go.mod h1:A2DlK61v+K+NRoGnhmYbNYVmtYHcFO5/AisMvBdDxTM=
 github.com/cenkalti/backoff/v4 v4.3.0 h1:MyRJ/UdXutAwSAT+s3wNd7MfTIcy71VQueUuFK343L8=

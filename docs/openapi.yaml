@@ -448,10 +448,16 @@ paths:
         is sent only after every school has finished and the results are
         written. If a Tabroom lookup fails, that student
         and the school's remaining unlooked-up students are skipped for this
-        call; this is not an error, and the call still returns `200`. Skipped
-        students keep an unset district id and are retried by the next call, so
-        calling repeatedly is safe. Students that already have a district id
-        are never looked up again.
+        call; this is not an error, and the call still returns `200`. This
+        includes Tabroom denying access, which applies to the whole school.
+        Skipped students keep an unset district id and are retried by the next
+        call, so calling repeatedly is safe. Students that already have a
+        district id are never looked up again.
+
+        The one exception is Tabroom rejecting the session even after logging in
+        again (e.g. bad credentials): every lookup would fail, so the whole sync
+        stops early. The district ids fetched before that are still written, and
+        the call returns `502`.
 
         District ids are not currently exposed by any response.
       responses:
@@ -466,6 +472,16 @@ paths:
                 enum:
                   - "handleSyncStudentDistrictIds: unable to get students with no district ids"
                   - "handleSyncStudentDistrictIds: unable to write districtIds for students"
+        "502":
+          description: |
+            Tabroom rejected the session even after logging in again, so the
+            sync stopped early. District ids fetched before that were written.
+          content:
+            text/plain:
+              schema:
+                type: string
+                enum:
+                  - "handleSyncStudentDistrictIds: Tabroom rejected the session, sync stopped early"
 
 components:
   securitySchemes:

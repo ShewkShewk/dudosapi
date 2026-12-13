@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"log"
 	"maps"
@@ -325,44 +326,71 @@ func GetStudentsWithNoDistrictIdBySchool(ctx context.Context, queries *sqlc.Quer
 const districtIdSyncSchoolConcurrency = 15
 
 // fetchDistrictIdsForSchool looks up each student's district id in Tabroom, in
-// order, and returns the ones it got. It stops at the first failed lookup, leaving
-// that student and the rest of the school for the next sync.
-func fetchDistrictIdsForSchool(tb *tbapi.TabroomApi, schoolId int32, studentIds []int32) map[int32]int32 {
+// order, and returns the ones it got. It stops at the first failed lookup, or
+// once ctx is cancelled, and returns that error alongside what it already got,
+// leaving the rest of the school for the next sync.
+func fetchDistrictIdsForSchool(ctx context.Context, tb *tbapi.TabroomApi, schoolId int32, studentIds []int32) (map[int32]int32, error) {
 	log.Printf("handleSyncStudentDistrictIds: Retrieving studentIds for school %v, %v students", schoolId, len(studentIds))
 	results := make(map[int32]int32, len(studentIds))
 	for _, id := range studentIds {
+		if err := ctx.Err(); err != nil {
+			return results, err
+		}
 		studentMetadata, err := tb.GetStudentData(int(id))
 		if err != nil {
-			log.Printf("handleSyncStudentDistrictIds: Unable to get student metadata for studentId %v: %v", id, err)
-			break
+			return results, fmt.Errorf("student %v: %w", id, err)
 		}
 		results[id] = studentMetadata.StudentId
 	}
-	return results
+	return results, nil
 }
 
 // fetchDistrictIdsForSchools looks up the district ids of every student in
 // needsUpdate (school id -> student ids), up to districtIdSyncSchoolConcurrency
 // schools at a time, and returns student id -> district id for every lookup that
 // succeeded.
-func fetchDistrictIdsForSchools(tb *tbapi.TabroomApi, needsUpdate map[int32][]int32) map[int32]int32 {
+//
+// A failed lookup normally ends only that school's run. Tabroom denying access
+// is per chapter, so the rest of that school would fail the same way. But
+// tbapi.ErrNotAuthenticated means tbapi already logged in again and Tabroom
+// still rejected it, so every other lookup would fail too: that stops the whole
+// sync and is returned, together with the ids fetched before it.
+func fetchDistrictIdsForSchools(ctx context.Context, tb *tbapi.TabroomApi, needsUpdate map[int32][]int32) (map[int32]int32, error) {
 	studentIdToDistrictId := make(map[int32]int32)
 	var mu sync.Mutex
-	var g errgroup.Group
+	var accessDeniedSchools, failedSchools int
+	g, gctx := errgroup.WithContext(ctx)
 	g.SetLimit(districtIdSyncSchoolConcurrency)
 	for schoolId, studentIds := range needsUpdate {
 		// Go blocks while districtIdSyncSchoolConcurrency schools are already running.
 		g.Go(func() error {
-			schoolResults := fetchDistrictIdsForSchool(tb, schoolId, studentIds)
+			schoolResults, err := fetchDistrictIdsForSchool(gctx, tb, schoolId, studentIds)
 			mu.Lock()
+			defer mu.Unlock()
 			maps.Copy(studentIdToDistrictId, schoolResults)
-			mu.Unlock()
-			// A failed lookup only ends that school's run, so there is never an error to return.
-			return nil
+			switch {
+			case err == nil:
+				return nil
+			case errors.Is(err, tbapi.ErrNotAuthenticated):
+				log.Printf("handleSyncStudentDistrictIds: Tabroom rejected the session for school %v, stopping the sync: %v", schoolId, err)
+				return err
+			case gctx.Err() != nil:
+				// Stopped because the sync was cancelled, not because of this school.
+				return err
+			case errors.Is(err, tbapi.ErrAccessDenied):
+				log.Printf("handleSyncStudentDistrictIds: No access to school %v in Tabroom, skipping it: %v", schoolId, err)
+				accessDeniedSchools++
+				return nil
+			default:
+				log.Printf("handleSyncStudentDistrictIds: Unable to get student metadata for school %v, skipping its remaining students: %v", schoolId, err)
+				failedSchools++
+				return nil
+			}
 		})
 	}
-	_ = g.Wait()
-	return studentIdToDistrictId
+	err := g.Wait()
+	log.Printf("handleSyncStudentDistrictIds: %v schools denied access, %v schools stopped by another error", accessDeniedSchools, failedSchools)
+	return studentIdToDistrictId, err
 }
 
 func InsertDistrictIdsForStudents(ctx context.Context, queries *sqlc.Queries, toInsert map[int32]int32) error {

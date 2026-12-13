@@ -451,11 +451,21 @@ func handleSyncStudentDistrictIds(tb *tbapi.TabroomApi, queries *sqlc.Queries) h
 			return
 		}
 		log.Printf("handleSyncStudentDistrictIds: Retrieving studentIds for %v schools, %v at a time", len(needsUpdate), districtIdSyncSchoolConcurrency)
-		studentIdToDistrictId := fetchDistrictIdsForSchools(tb, needsUpdate)
+		studentIdToDistrictId, fetchErr := fetchDistrictIdsForSchools(ctx, tb, needsUpdate)
 		log.Printf("handleSyncStudentDistrictIds: Able to get district Ids for %v students", len(studentIdToDistrictId))
+		// Keep whatever was fetched even if the sync was stopped early.
 		err = InsertDistrictIdsForStudents(ctx, queries, studentIdToDistrictId)
 		if err != nil {
 			http.Error(w, fmt.Sprintf("handleSyncStudentDistrictIds: unable to write districtIds for students"), http.StatusInternalServerError)
+			return
+		}
+		if errors.Is(fetchErr, tbapi.ErrNotAuthenticated) {
+			http.Error(w, "handleSyncStudentDistrictIds: Tabroom rejected the session, sync stopped early", http.StatusBadGateway)
+			return
+		}
+		if fetchErr != nil {
+			// Only cancellation of the request itself gets here; the client is gone.
+			log.Printf("handleSyncStudentDistrictIds: sync stopped early: %v", fetchErr)
 			return
 		}
 		w.WriteHeader(http.StatusOK)
