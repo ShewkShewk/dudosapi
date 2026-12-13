@@ -376,3 +376,14 @@ WHERE district_id IS NULL;
 UPDATE students
 SET district_id = $2
 WHERE id = $1;
+
+-- name: GetTournamentStudentsForDistrictIdSync :many
+-- Every student with at least one entry (active or not) in the tournament.
+-- Unless force is true, only those whose district id is still unset.
+SELECT DISTINCT students.id, students.school_id
+FROM students
+         JOIN student_entries ON student_entries.student_id = students.id
+         JOIN entries ON entries.id = student_entries.entry_id
+WHERE entries.tournament_id = sqlc.arg(tournament_id)
+  AND (sqlc.arg(force)::boolean OR students.district_id IS NULL)
+ORDER BY students.school_id, students.id;

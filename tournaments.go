@@ -311,18 +311,42 @@ func GetStudentsWithNoDistrictIdBySchool(ctx context.Context, queries *sqlc.Quer
 		log.Printf("getStudentsWithNoDistrictId unable to get students with no district ID %v", err)
 		return nil, err
 	}
-	groupedResults := groupBy(results, func(v sqlc.GetStudentsWithNoDistrictIdsRow) int32 {
-		return v.SchoolID.Int32
-	})
-	return mapValues(groupedResults, func(v []sqlc.GetStudentsWithNoDistrictIdsRow) []int32 {
-		return mapz(v, func(a sqlc.GetStudentsWithNoDistrictIdsRow) int32 {
-			return a.ID
-		})
+	return groupStudentIdsBySchool(results, func(v sqlc.GetStudentsWithNoDistrictIdsRow) (int32, int32) {
+		return v.SchoolID.Int32, v.ID
 	}), nil
 }
 
+// GetTournamentStudentsForDistrictIdSyncBySchool returns school id -> student
+// ids for every student with at least one entry, active or not, in the
+// tournament. Unless force is true, only students whose district id is still
+// unset are included.
+func GetTournamentStudentsForDistrictIdSyncBySchool(ctx context.Context, queries *sqlc.Queries, tournId int32, force bool) (map[int32][]int32, error) {
+	results, err := queries.GetTournamentStudentsForDistrictIdSync(ctx, sqlc.GetTournamentStudentsForDistrictIdSyncParams{
+		TournamentID: pgtype.Int4{Int32: tournId, Valid: true},
+		Force:        force,
+	})
+	if err != nil {
+		log.Printf("GetTournamentStudentsForDistrictIdSyncBySchool: unable to get students of tournament %v (force=%v): %v", tournId, force, err)
+		return nil, err
+	}
+	return groupStudentIdsBySchool(results, func(v sqlc.GetTournamentStudentsForDistrictIdSyncRow) (int32, int32) {
+		return v.SchoolID.Int32, v.ID
+	}), nil
+}
+
+// groupStudentIdsBySchool turns rows into school id -> student ids, in row
+// order. ids returns a row's school id and student id.
+func groupStudentIdsBySchool[R any](rows []R, ids func(R) (schoolId, studentId int32)) map[int32][]int32 {
+	grouped := make(map[int32][]int32)
+	for _, row := range rows {
+		schoolId, studentId := ids(row)
+		grouped[schoolId] = append(grouped[schoolId], studentId)
+	}
+	return grouped
+}
+
 // districtIdSyncConcurrency is how many Tabroom student lookups
-// handleSyncStudentDistrictIds runs at once, across all schools.
+// a district id sync runs at once, across all schools.
 const districtIdSyncConcurrency = 15
 
 // studentDataGetter is the part of *tbapi.TabroomApi the district id sync uses,
@@ -402,16 +426,16 @@ func fetchDistrictIdsForSchools(ctx context.Context, tb studentDataGetter, needs
 			case err == nil:
 				studentIdToDistrictId[lookup.studentId] = studentData.StudentId
 			case errors.Is(err, tbapi.ErrNotAuthenticated):
-				log.Printf("handleSyncStudentDistrictIds: Tabroom rejected the session for student %v, stopping the sync: %v", lookup.studentId, err)
+				log.Printf("districtIdSync: Tabroom rejected the session for student %v, stopping the sync: %v", lookup.studentId, err)
 				return fmt.Errorf("student %v: %w", lookup.studentId, err)
 			case skippedSchools[lookup.schoolId]:
 				// Another lookup for this school already failed and was counted.
 			case errors.Is(err, tbapi.ErrAccessDenied):
-				log.Printf("handleSyncStudentDistrictIds: No access to school %v in Tabroom, skipping it: %v", lookup.schoolId, err)
+				log.Printf("districtIdSync: No access to school %v in Tabroom, skipping it: %v", lookup.schoolId, err)
 				skippedSchools[lookup.schoolId] = true
 				accessDeniedSchools++
 			default:
-				log.Printf("handleSyncStudentDistrictIds: Unable to get student metadata for student %v, skipping the rest of school %v: %v", lookup.studentId, lookup.schoolId, err)
+				log.Printf("districtIdSync: Unable to get student metadata for student %v, skipping the rest of school %v: %v", lookup.studentId, lookup.schoolId, err)
 				skippedSchools[lookup.schoolId] = true
 				failedSchools++
 			}
@@ -423,7 +447,7 @@ func fetchDistrictIdsForSchools(ctx context.Context, tb studentDataGetter, needs
 		// Cancelling ctx stops the sync without any lookup returning an error.
 		err = ctx.Err()
 	}
-	log.Printf("handleSyncStudentDistrictIds: %v schools denied access, %v schools stopped by another error", accessDeniedSchools, failedSchools)
+	log.Printf("districtIdSync: %v schools denied access, %v schools stopped by another error", accessDeniedSchools, failedSchools)
 	return studentIdToDistrictId, err
 }
 
@@ -595,35 +619,4 @@ func getSideNamesFor(event string) (string, string) {
 		}
 	}
 	return "Aff", "Neg"
-}
-
-func groupBy[K comparable, V any](arr []V, mappingFunction func(v V) K) map[K][]V {
-	m := make(map[K][]V)
-	for _, a := range arr {
-		v := mappingFunction(a)
-		prev, ok := m[v]
-		if !ok {
-			prev = make([]V, 0)
-		}
-		prev = append(prev, a)
-		m[v] = prev
-	}
-	return m
-}
-
-func mapValues[K comparable, V any, R any](toMap map[K]V, mapper func(v V) R) map[K]R {
-	toReturn := make(map[K]R)
-	for key, value := range toMap {
-		mappedValue := mapper(value)
-		toReturn[key] = mappedValue
-	}
-	return toReturn
-}
-
-func mapz[A any, B any](from []A, mapper func(a A) B) []B {
-	toReturn := make([]B, len(from))
-	for i, val := range from {
-		toReturn[i] = mapper(val)
-	}
-	return toReturn
 }

@@ -158,3 +158,14 @@ func TestFetchDistrictIdsConcurrently(t *testing.T) {
 		t.Errorf("lookups: got %v, want %v", len(fake.calls), len(all))
 	}
 }
+
+func TestGroupStudentIdsBySchool(t *testing.T) {
+	type row struct{ school, student int32 }
+	got := groupStudentIdsBySchool([]row{{10, 1}, {20, 2}, {10, 3}}, func(r row) (int32, int32) {
+		return r.school, r.student
+	})
+	want := map[int32][]int32{10: {1, 3}, 20: {2}}
+	if !maps.EqualFunc(got, want, slices.Equal[[]int32]) {
+		t.Errorf("got %v, want %v", got, want)
+	}
+}

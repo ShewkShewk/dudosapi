@@ -14,6 +14,7 @@ import (
 	"github.com/ShewkShewk/dudosapi/internal/db/sqlc"
 	"github.com/ShewkShewk/tbapi"
 	"github.com/a-h/templ"
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -50,6 +51,7 @@ func NewServer(config *Config) (http.Handler, error) {
 	mux.Handle("GET /summary", handleGetSummary(queries))
 	mux.Handle("GET /schools", handleGetSchools(queries))
 	mux.Handle("POST /students/district-ids/sync", handleSyncStudentDistrictIds(tb, queries))
+	mux.Handle("POST /tournaments/{id}/students/district-ids/sync", handleSyncTournamentStudentDistrictIds(tb, queries))
 	return mux, nil
 }
 
@@ -447,29 +449,74 @@ func handleSyncStudentDistrictIds(tb *tbapi.TabroomApi, queries *sqlc.Queries) h
 		ctx := r.Context()
 		needsUpdate, err := GetStudentsWithNoDistrictIdBySchool(ctx, queries)
 		if err != nil {
-			http.Error(w, fmt.Sprintf("handleSyncStudentDistrictIds: unable to get students with no district ids"), http.StatusInternalServerError)
+			http.Error(w, "handleSyncStudentDistrictIds: unable to get students with no district ids", http.StatusInternalServerError)
 			return
 		}
-		log.Printf("handleSyncStudentDistrictIds: Retrieving studentIds for %v schools, %v lookups at a time", len(needsUpdate), districtIdSyncConcurrency)
-		studentIdToDistrictId, fetchErr := fetchDistrictIdsForSchools(ctx, tb, needsUpdate, districtIdSyncConcurrency)
-		log.Printf("handleSyncStudentDistrictIds: Able to get district Ids for %v students", len(studentIdToDistrictId))
-		// Keep whatever was fetched even if the sync was stopped early.
-		err = InsertDistrictIdsForStudents(ctx, queries, studentIdToDistrictId)
-		if err != nil {
-			http.Error(w, fmt.Sprintf("handleSyncStudentDistrictIds: unable to write districtIds for students"), http.StatusInternalServerError)
-			return
-		}
-		if errors.Is(fetchErr, tbapi.ErrNotAuthenticated) {
-			http.Error(w, "handleSyncStudentDistrictIds: Tabroom rejected the session, sync stopped early", http.StatusBadGateway)
-			return
-		}
-		if fetchErr != nil {
-			// Only cancellation of the request itself gets here; the client is gone.
-			log.Printf("handleSyncStudentDistrictIds: sync stopped early: %v", fetchErr)
-			return
-		}
-		w.WriteHeader(http.StatusOK)
+		syncDistrictIds(w, r, tb, queries, needsUpdate, "handleSyncStudentDistrictIds")
 	}
+}
+
+func handleSyncTournamentStudentDistrictIds(tb *tbapi.TabroomApi, queries *sqlc.Queries) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		ctx := r.Context()
+		id, err := strconv.Atoi(r.PathValue("id"))
+		if err != nil {
+			http.Error(w, "invalid tournament id", http.StatusBadRequest)
+			return
+		}
+		tournId := int32(id)
+		force := false
+		if raw := r.URL.Query().Get("force"); raw != "" {
+			force, err = strconv.ParseBool(raw)
+			if err != nil {
+				http.Error(w, "invalid force value", http.StatusBadRequest)
+				return
+			}
+		}
+		_, err = queries.GetTournament(ctx, tournId)
+		if errors.Is(err, pgx.ErrNoRows) {
+			http.Error(w, "tournament not found", http.StatusNotFound)
+			return
+		}
+		if err != nil {
+			log.Printf("handleSyncTournamentStudentDistrictIds: unable to look up tournament %v: %v", tournId, err)
+			http.Error(w, "handleSyncTournamentStudentDistrictIds: unable to look up tournament", http.StatusInternalServerError)
+			return
+		}
+		needsUpdate, err := GetTournamentStudentsForDistrictIdSyncBySchool(ctx, queries, tournId, force)
+		if err != nil {
+			http.Error(w, "handleSyncTournamentStudentDistrictIds: unable to get students of tournament", http.StatusInternalServerError)
+			return
+		}
+		syncDistrictIds(w, r, tb, queries, needsUpdate, "handleSyncTournamentStudentDistrictIds")
+	}
+}
+
+// syncDistrictIds looks up the district ids of needsUpdate (school id ->
+// student ids) in Tabroom, stores the ones fetched, and writes the response.
+// logPrefix starts its log lines and its error bodies.
+func syncDistrictIds(w http.ResponseWriter, r *http.Request, tb *tbapi.TabroomApi, queries *sqlc.Queries, needsUpdate map[int32][]int32, logPrefix string) {
+	ctx := r.Context()
+	log.Printf("%s: Retrieving studentIds for %v schools, %v lookups at a time", logPrefix, len(needsUpdate), districtIdSyncConcurrency)
+	studentIdToDistrictId, fetchErr := fetchDistrictIdsForSchools(ctx, tb, needsUpdate, districtIdSyncConcurrency)
+	log.Printf("%s: Able to get district Ids for %v students", logPrefix, len(studentIdToDistrictId))
+	// Keep whatever was fetched even if the sync was stopped early.
+	err := InsertDistrictIdsForStudents(ctx, queries, studentIdToDistrictId)
+	if err != nil {
+		log.Printf("%s: unable to write districtIds for students: %v", logPrefix, err)
+		http.Error(w, logPrefix+": unable to write districtIds for students", http.StatusInternalServerError)
+		return
+	}
+	if errors.Is(fetchErr, tbapi.ErrNotAuthenticated) {
+		http.Error(w, logPrefix+": Tabroom rejected the session, sync stopped early", http.StatusBadGateway)
+		return
+	}
+	if fetchErr != nil {
+		// Only cancellation of the request itself gets here; the client is gone.
+		log.Printf("%s: sync stopped early: %v", logPrefix, fetchErr)
+		return
+	}
+	w.WriteHeader(http.StatusOK)
 }
 
 func handleGetSummary(queries *sqlc.Queries) http.HandlerFunc {

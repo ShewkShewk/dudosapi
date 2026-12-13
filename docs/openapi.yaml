@@ -486,6 +486,82 @@ paths:
                 enum:
                   - "handleSyncStudentDistrictIds: Tabroom rejected the session, sync stopped early"
 
+  /tournaments/{id}/students/district-ids/sync:
+    post:
+      tags: [students]
+      operationId: syncTournamentStudentDistrictIds
+      summary: Fill in (or refresh) the district ids of one tournament's students from Tabroom
+      description: |
+        Like `POST /students/district-ids/sync`, but only for students with at
+        least one entry in this tournament, whether the entry is active or not.
+        Lookups, concurrency, round-robin order, skipping a school whose lookup
+        fails, and stopping early with `502` all work the same way. No request
+        body.
+
+        By default only students whose district id is still unset are looked
+        up. With `force=true`, every student of the tournament is looked up
+        again and the stored district id is overwritten with Tabroom's.
+        A failed lookup leaves the student's existing district id as it was.
+
+        District ids are stored on the student, not per tournament, so a
+        student who is also in other tournaments gets the same district id
+        there.
+
+        The tournament must have been imported; otherwise the call returns
+        `404`. An imported tournament with no students to look up returns `200`
+        without contacting Tabroom.
+      parameters:
+        - $ref: "#/components/parameters/TournamentId"
+        - name: force
+          in: query
+          required: false
+          description: |
+            Look up every student of the tournament, including those that
+            already have a district id. Parsed with Go's `strconv.ParseBool`
+            (`1`, `t`, `T`, `TRUE`, `true`, `True`, `0`, `f`, `F`, `FALSE`,
+            `false`, `False`). Absent or empty means `false`.
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: Sync finished, possibly with some students skipped. Empty body.
+        "400":
+          description: The `id` path segment is not an integer, or `force` is not a boolean.
+          content:
+            text/plain:
+              schema:
+                type: string
+                enum:
+                  - invalid tournament id
+                  - invalid force value
+        "404":
+          description: No tournament with this id has been imported.
+          content:
+            text/plain:
+              schema:
+                type: string
+                const: tournament not found
+        "500":
+          description: Looking up the tournament, reading its students, or writing the fetched district ids failed.
+          content:
+            text/plain:
+              schema:
+                type: string
+                enum:
+                  - "handleSyncTournamentStudentDistrictIds: unable to look up tournament"
+                  - "handleSyncTournamentStudentDistrictIds: unable to get students of tournament"
+                  - "handleSyncTournamentStudentDistrictIds: unable to write districtIds for students"
+        "502":
+          description: |
+            Tabroom rejected the session even after logging in again, so the
+            sync stopped early. District ids fetched before that were written.
+          content:
+            text/plain:
+              schema:
+                type: string
+                const: "handleSyncTournamentStudentDistrictIds: Tabroom rejected the session, sync stopped early"
+
 components:
   securitySchemes:
     cloudRunIdentityToken:

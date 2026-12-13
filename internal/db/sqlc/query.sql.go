@@ -727,6 +727,48 @@ func (q *Queries) GetTournamentSchoolResults(ctx context.Context, tournamentID p
 	return items, nil
 }
 
+const getTournamentStudentsForDistrictIdSync = `-- name: GetTournamentStudentsForDistrictIdSync :many
+SELECT DISTINCT students.id, students.school_id
+FROM students
+         JOIN student_entries ON student_entries.student_id = students.id
+         JOIN entries ON entries.id = student_entries.entry_id
+WHERE entries.tournament_id = $1
+  AND ($2::boolean OR students.district_id IS NULL)
+ORDER BY students.school_id, students.id
+`
+
+type GetTournamentStudentsForDistrictIdSyncParams struct {
+	TournamentID pgtype.Int4
+	Force        bool
+}
+
+type GetTournamentStudentsForDistrictIdSyncRow struct {
+	ID       int32
+	SchoolID pgtype.Int4
+}
+
+// Every student with at least one entry (active or not) in the tournament.
+// Unless force is true, only those whose district id is still unset.
+func (q *Queries) GetTournamentStudentsForDistrictIdSync(ctx context.Context, arg GetTournamentStudentsForDistrictIdSyncParams) ([]GetTournamentStudentsForDistrictIdSyncRow, error) {
+	rows, err := q.db.Query(ctx, getTournamentStudentsForDistrictIdSync, arg.TournamentID, arg.Force)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []GetTournamentStudentsForDistrictIdSyncRow
+	for rows.Next() {
+		var i GetTournamentStudentsForDistrictIdSyncRow
+		if err := rows.Scan(&i.ID, &i.SchoolID); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const loadTournament = `-- name: LoadTournament :exec
 INSERT INTO tournaments (id, raw)
 VALUES ($1, $2)
