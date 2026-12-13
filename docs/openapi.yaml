@@ -443,7 +443,10 @@ paths:
         student, so a call can take a long time. The district id Tabroom returns
         is stored on the student. No request body.
 
-        Lookups are grouped by school. If a Tabroom lookup fails, that student
+        Lookups are grouped by school: up to 15 schools are looked up
+        concurrently, and students within a school one at a time. The response
+        is sent only after every school has finished and the results are
+        written. If a Tabroom lookup fails, that student
         and the school's remaining unlooked-up students are skipped for this
         call; this is not an error, and the call still returns `200`. Skipped
         students keep an unset district id and are retried by the next call, so

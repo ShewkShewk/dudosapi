@@ -9,11 +9,14 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/ShewkShewk/dudosapi/internal/db/sqlc"
+	"github.com/ShewkShewk/tbapi"
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"golang.org/x/sync/errgroup"
 )
 
 func getLatestPairings(ctx context.Context, conn *pgxpool.Pool, queries *sqlc.Queries, tournId int32) (*TournamentPairings, error) {
@@ -315,6 +318,51 @@ func GetStudentsWithNoDistrictIdBySchool(ctx context.Context, queries *sqlc.Quer
 			return a.ID
 		})
 	}), nil
+}
+
+// districtIdSyncSchoolConcurrency is how many schools handleSyncStudentDistrictIds
+// looks up in Tabroom at once. Students within a school are looked up one at a time.
+const districtIdSyncSchoolConcurrency = 15
+
+// fetchDistrictIdsForSchool looks up each student's district id in Tabroom, in
+// order, and returns the ones it got. It stops at the first failed lookup, leaving
+// that student and the rest of the school for the next sync.
+func fetchDistrictIdsForSchool(tb *tbapi.TabroomApi, schoolId int32, studentIds []int32) map[int32]int32 {
+	log.Printf("handleSyncStudentDistrictIds: Retrieving studentIds for school %v, %v students", schoolId, len(studentIds))
+	results := make(map[int32]int32, len(studentIds))
+	for _, id := range studentIds {
+		studentMetadata, err := tb.GetStudentData(int(id))
+		if err != nil {
+			log.Printf("handleSyncStudentDistrictIds: Unable to get student metadata for studentId %v: %v", id, err)
+			break
+		}
+		results[id] = studentMetadata.StudentId
+	}
+	return results
+}
+
+// fetchDistrictIdsForSchools looks up the district ids of every student in
+// needsUpdate (school id -> student ids), up to districtIdSyncSchoolConcurrency
+// schools at a time, and returns student id -> district id for every lookup that
+// succeeded.
+func fetchDistrictIdsForSchools(tb *tbapi.TabroomApi, needsUpdate map[int32][]int32) map[int32]int32 {
+	studentIdToDistrictId := make(map[int32]int32)
+	var mu sync.Mutex
+	var g errgroup.Group
+	g.SetLimit(districtIdSyncSchoolConcurrency)
+	for schoolId, studentIds := range needsUpdate {
+		// Go blocks while districtIdSyncSchoolConcurrency schools are already running.
+		g.Go(func() error {
+			schoolResults := fetchDistrictIdsForSchool(tb, schoolId, studentIds)
+			mu.Lock()
+			maps.Copy(studentIdToDistrictId, schoolResults)
+			mu.Unlock()
+			// A failed lookup only ends that school's run, so there is never an error to return.
+			return nil
+		})
+	}
+	_ = g.Wait()
+	return studentIdToDistrictId
 }
 
 func InsertDistrictIdsForStudents(ctx context.Context, queries *sqlc.Queries, toInsert map[int32]int32) error {

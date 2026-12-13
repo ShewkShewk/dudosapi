@@ -450,19 +450,8 @@ func handleSyncStudentDistrictIds(tb *tbapi.TabroomApi, queries *sqlc.Queries) h
 			http.Error(w, fmt.Sprintf("handleSyncStudentDistrictIds: unable to get students with no district ids"), http.StatusInternalServerError)
 			return
 		}
-		log.Printf("handleSyncStudentDistrictIds: Retrieving studentIds for %v schools", len(needsUpdate))
-		studentIdToDistrictId := make(map[int32]int32)
-		for schoolId, studentIds := range needsUpdate {
-			log.Printf("handleSyncStudentDistrictIds: Retrieving studentIds for school %v, %v students", schoolId, len(studentIds))
-			for _, id := range studentIds {
-				studentMetadata, err := tb.GetStudentData(int(id))
-				if err != nil {
-					log.Printf("handleSyncStudentDistrictIds: Unable to get student metadata for studentId %v", id)
-					break
-				}
-				studentIdToDistrictId[id] = studentMetadata.StudentId
-			}
-		}
+		log.Printf("handleSyncStudentDistrictIds: Retrieving studentIds for %v schools, %v at a time", len(needsUpdate), districtIdSyncSchoolConcurrency)
+		studentIdToDistrictId := fetchDistrictIdsForSchools(tb, needsUpdate)
 		log.Printf("handleSyncStudentDistrictIds: Able to get district Ids for %v students", len(studentIdToDistrictId))
 		err = InsertDistrictIdsForStudents(ctx, queries, studentIdToDistrictId)
 		if err != nil {
