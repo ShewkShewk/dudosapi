@@ -9,6 +9,31 @@ Deployed on Cloud Run. The service URL is deliberately not recorded here, becaus
 this repository is public — get it from the GCP console or `gcloud run services
 list`.
 
+## Deployment
+
+`.github/workflows/deploy.yml` deploys on every push to `main`: `go vet` and the
+full e2e suite, then (in the `prod` GitHub environment) build, push to Artifact
+Registry tagged with the commit SHA, and `gcloud run services update --image`.
+There is no other trigger — nothing deploys from PRs or other branches.
+
+- **Keyless GCP auth** via Workload Identity Federation: pool `github`, provider
+  `dudosapi`, which only accepts this repo (matched by numeric repository and
+  owner id, not name — the repo has been renamed before). It impersonates
+  `github-deployer@`, which only jobs in the `prod` environment may do. Never add
+  a service-account JSON key as a GitHub secret.
+- `github-deployer` holds only `run.developer` on the service,
+  `artifactregistry.writer` on the `cloud-run-source-deploy` repo, and
+  `serviceAccountUser` on the runtime account `dudos-507@`. No project-level roles.
+- **Runtime config is not in the workflow.** The four env vars are Secret Manager
+  references on the service and survive deploys because only the image changes.
+  Change them in Cloud Run, not here.
+- The workflow reads `GCP_PROJECT_ID`, `GCP_WIF_PROVIDER` and `GCP_DEPLOYER_SA`
+  from the `prod` environment's variables.
+- The Artifact Registry repo has a cleanup policy keeping the 10 most recent
+  versions, so only the last ~10 deploys can be rolled back to by image.
+- **Migrations are not run by CI.** Run `./migrate_db.sh prod up` by hand, and
+  keep migrations compatible with the code version still serving.
+
 ## Auth is enforced by Cloud Run IAM, not by this code
 
 **There is deliberately no auth middleware in `routes.go`.** Every handler is
