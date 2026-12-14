@@ -69,13 +69,16 @@ jobs:
       - name: Set image name
         run: echo "IMAGE=${REGION}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${AR_REPOSITORY}/${SERVICE}/${SERVICE}:${GITHUB_SHA}" >> "$GITHUB_ENV"
 
-      # Plain `docker build` (not buildx) pushes a single image manifest with no
-      # attestation manifests, so each deploy is exactly one version against the
-      # repository's keep-10-most-recent cleanup policy.
+      # --provenance=false: by default the runner's BuildKit attaches a provenance
+      # attestation, which turns the push into a tagged OCI index plus two
+      # untagged child manifests. The repository's keep-10-most-recent cleanup
+      # policy counts each separately and could delete a child (the 700 MB image)
+      # while keeping the tagged index that points at it. Without the
+      # attestation, each deploy is a single tagged image manifest.
       - name: Build and push image
         run: |
           gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
-          docker build -t "$IMAGE" .
+          docker build --provenance=false -t "$IMAGE" .
           docker push "$IMAGE"
 
       - name: Deploy to Cloud Run
