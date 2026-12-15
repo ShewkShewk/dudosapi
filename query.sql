@@ -354,6 +354,7 @@ WITH student_tournaments AS (SELECT student_entries.student_id,
 SELECT students.id                                         AS student_id,
        students.first_name                                 AS student_first_name,
        students.last_name                                  AS student_last_name,
+       students.district_id                                AS district_id,
        schools.name                                        AS school_name,
        COUNT(*)                                            AS tournament_count,
        JSON_AGG(JSON_BUILD_OBJECT('tournamentId', tournaments.id,
@@ -364,7 +365,7 @@ FROM student_tournaments st
          JOIN students ON st.student_id = students.id
          JOIN tournaments ON st.tournament_id = tournaments.id
          JOIN schools ON students.school_id = schools.id
-GROUP BY students.id, students.first_name, students.last_name, schools.name
+GROUP BY students.id, students.first_name, students.last_name, students.district_id, schools.name
 ORDER BY schools.name, students.last_name, students.first_name, students.id;
 
 -- name: GetStudentsWithNoDistrictIds :many

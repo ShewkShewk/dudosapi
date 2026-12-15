@@ -1012,7 +1012,7 @@ components:
 
     StudentParticipationReport:
       type: object
-      required: [studentId, studentFirstName, studentLastName, schoolName, tournamentCount, tournaments]
+      required: [studentId, studentFirstName, studentLastName, districtId, schoolName, tournamentCount, tournaments]
       properties:
         studentId:
           type: integer
@@ -1021,6 +1021,12 @@ components:
           type: string
         studentLastName:
           type: string
+        districtId:
+          type: [string, "null"]
+          description: |
+            The student's district id, as stored by a district id sync. `null`
+            until a sync (`POST /students/district-ids/sync` or
+            `POST /tournaments/{id}/students/district-ids/sync`) has filled it in.
         schoolName:
           type: string
           description: The student's current school. `""` when the school has no stored name.

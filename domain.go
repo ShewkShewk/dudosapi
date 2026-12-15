@@ -137,6 +137,7 @@ type StudentParticipationReport struct {
 	StudentId               int32                          `json:"studentId"`
 	StudentFirstName        string                         `json:"studentFirstName"`
 	StudentLastName         string                         `json:"studentLastName"`
+	DistrictId              *string                        `json:"districtId"`
 	SchoolName              string                         `json:"schoolName"`
 	TournamentCount         int                            `json:"tournamentCount"`
 	TournamentParticipation []TournamentParticipationEntry `json:"tournaments"`

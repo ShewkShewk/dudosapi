@@ -293,10 +293,15 @@ func getStudentParticipationReport(ctx context.Context, queries *sqlc.Queries) (
 		if err := json.Unmarshal(row.TournamentParticipation, &tps); err != nil {
 			return nil, fmt.Errorf("getStudentParticipationReport, unable to deserialize tournaments: %w", err)
 		}
+		var districtId *string
+		if row.DistrictID.Valid {
+			districtId = &row.DistrictID.String
+		}
 		toReturn[i] = StudentParticipationReport{
 			StudentId:               row.StudentID,
 			StudentFirstName:        row.StudentFirstName,
 			StudentLastName:         row.StudentLastName,
+			DistrictId:              districtId,
 			SchoolName:              row.SchoolName.String,
 			TournamentCount:         int(row.TournamentCount),
 			TournamentParticipation: tps,
