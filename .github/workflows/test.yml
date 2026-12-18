@@ -1,0 +1,42 @@
+# Vet and run the full test suite (unit + e2e).
+#
+# Runs on every pull request. On pushes to main it runs as the first job of
+# deploy.yml (via workflow_call), which deploys only if it passes — so a merge
+# is tested exactly once, and that same run gates the deploy.
+#
+# Needs no secrets or cloud access: the e2e suite brings up Postgres and a GCS
+# emulator through testcontainers, and fakes Tabroom in-process.
+
+name: Test
+
+on:
+  pull_request:
+  workflow_call:
+
+# A new push to a PR supersedes its previous run. Runs called from deploy.yml
+# are grouped by their own run id, so they are never cancelled here.
+concurrency:
+  group: test-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Vet
+        run: |
+          go vet ./...
+          go vet -tags=e2e ./...
+
+      # ubuntu-latest runners ship with Docker, which testcontainers needs.
+      - name: Test (including e2e)
+        run: go test -tags=e2e ./...
