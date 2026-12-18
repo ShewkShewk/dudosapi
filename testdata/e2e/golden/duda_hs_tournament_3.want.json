@@ -1,0 +1,1761 @@
+{
+  "pairings": {
+    "name": "DUDA High School Tournament 3",
+    "updateTime": "2026-12-17 7:21PM",
+    "eventPairings": [
+      {
+        "name": "Debate en Espa�ol",
+        "number": 4,
+        "flighted": false,
+        "startTime": "3:00PM",
+        "pairings": [
+          {
+            "sectionId": 9344552,
+            "flight": 1,
+            "room": "202",
+            "affEntry": {
+              "id": 7664282,
+              "name": "New Tech Pugh Fritz Menéndez \u0026 Leal"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7651738,
+              "name": "Bryan Adams Arreola \u0026 Patiño"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2970675,
+                "personId": 958017,
+                "name": "Fidel Caraballo",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9344553,
+            "flight": 1,
+            "room": "205",
+            "affEntry": {
+              "id": 7654959,
+              "name": "Haynes Global Prep Marroquín"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7606046,
+              "name": "Thomas Jefferson Ritter \u0026 Farrell Skinner"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2972232,
+                "personId": 935896,
+                "name": "Bernarda Bañuelos",
+                "started": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Junior Varsity Policy",
+        "number": 4,
+        "flighted": false,
+        "startTime": "3:30PM",
+        "pairings": [
+          {
+            "sectionId": 9345261,
+            "flight": 1,
+            "room": "318",
+            "affEntry": {
+              "id": 7656423,
+              "name": "TAG Hendricks \u0026 Zepeda Graves"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7654498,
+              "name": "JBS Law Magnet Keith-Massey \u0026 Mueller"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2960034,
+                "personId": 26209,
+                "name": "Mónica Brock",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345262,
+            "flight": 1,
+            "room": "319",
+            "affEntry": {
+              "id": 7661407,
+              "name": "TAG Espinal \u0026 Waller"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7657317,
+              "name": "Irma Rangel YWLS Estévez \u0026 Sloan"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2970685,
+                "personId": 820123,
+                "name": "Christie Ramsey",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345260,
+            "flight": 1,
+            "room": null,
+            "affEntry": null,
+            "affResult": null,
+            "negEntry": {
+              "id": 7654499,
+              "name": "JBS Law Magnet Pugh Chacón \u0026 Angulo"
+            },
+            "negResult": "BYE",
+            "judges": null
+          }
+        ]
+      },
+      {
+        "name": "Lincoln Douglas",
+        "number": 6,
+        "flighted": false,
+        "startTime": "3:00PM",
+        "pairings": [
+          {
+            "sectionId": 9345506,
+            "flight": 1,
+            "room": "301",
+            "affEntry": {
+              "id": 7600978,
+              "name": "Irma Rangel YWLS Salcedo"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7654503,
+              "name": "JBS Law Magnet Levine"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2980239,
+                "personId": 823669,
+                "name": "Angelita Clark",
+                "started": true
+              },
+              {
+                "id": 2982111,
+                "personId": 667327,
+                "name": "Vidal Russo",
+                "started": true
+              },
+              {
+                "id": 2982882,
+                "personId": 5915044,
+                "name": "Helena Erickson",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345507,
+            "flight": 1,
+            "room": "302",
+            "affEntry": {
+              "id": 7600977,
+              "name": "Irma Rangel YWLS Montañez"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7600976,
+              "name": "Irma Rangel YWLS Zambrano"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2970660,
+                "personId": 494146,
+                "name": "Salomé Estévez",
+                "started": true
+              },
+              {
+                "id": 2970701,
+                "personId": 840313,
+                "name": "Faustino Bautista",
+                "started": true
+              },
+              {
+                "id": 2974659,
+                "personId": 904733,
+                "name": "Caroline Duarte",
+                "started": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Novice Policy",
+        "number": 4,
+        "flighted": false,
+        "startTime": "3:30PM",
+        "pairings": [
+          {
+            "sectionId": 9345102,
+            "flight": 1,
+            "room": "322",
+            "affEntry": {
+              "id": 7647693,
+              "name": "Hillcrest Carr \u0026 Petersen"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7664285,
+              "name": "New Tech Peralta \u0026 Goodman-Blackwell"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2968524,
+                "personId": 209057,
+                "name": "Candelario Chandler",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345101,
+            "flight": 1,
+            "room": "323",
+            "affEntry": {
+              "id": 7694608,
+              "name": "North Lake ECHS Casares"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7664929,
+              "name": "JBS Law Magnet Mclaughlin \u0026 Zambrano Velásquez"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2964406,
+                "personId": 507570,
+                "name": "Tricia Rodríguez",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345097,
+            "flight": 1,
+            "room": "324",
+            "affEntry": {
+              "id": 7654982,
+              "name": "Haynes Global Prep Mcpherson \u0026 Mcclure"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7665365,
+              "name": "New Tech Bradshaw \u0026 Salcedo"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2941883,
+                "personId": 774764,
+                "name": "Andrés Candelaria",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345094,
+            "flight": 1,
+            "room": "325",
+            "affEntry": {
+              "id": 7654980,
+              "name": "Haynes Global Prep Ford \u0026 Fitzpatrick"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7656445,
+              "name": "TAG Iglesias \u0026 Hogan"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2970682,
+                "personId": 830927,
+                "name": "Soledad Donovan",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345098,
+            "flight": 1,
+            "room": "326",
+            "affEntry": {
+              "id": 7634899,
+              "name": "Barack Obama MLA Calvillo \u0026 Elizondo"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7665364,
+              "name": "New Tech Navarrete \u0026 Carlson"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2960036,
+                "personId": 937174,
+                "name": "Oswaldo Horton",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345100,
+            "flight": 1,
+            "room": "327",
+            "affEntry": {
+              "id": 7601033,
+              "name": "Irma Rangel YWLS Peck \u0026 Alcaraz"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7665361,
+              "name": "New Tech Lucero Calvillo \u0026 Schmidt-Saldivar"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2970687,
+                "personId": 704719,
+                "name": "Rosenda Zimmerman",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345096,
+            "flight": 1,
+            "room": "329",
+            "affEntry": {
+              "id": 7656427,
+              "name": "TAG Orr \u0026 Krueger"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7660497,
+              "name": "JBS Law Magnet Zimmerman \u0026 Bean"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2975553,
+                "personId": 547992,
+                "name": "Gail Burke",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345104,
+            "flight": 1,
+            "room": "330",
+            "affEntry": {
+              "id": 7707978,
+              "name": "North Lake ECHS Cantrell \u0026 Magaña"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7634901,
+              "name": "Barack Obama MLA Huerta"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2964393,
+                "personId": 339854,
+                "name": "Dalia Mcclure",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345099,
+            "flight": 1,
+            "room": "331",
+            "affEntry": {
+              "id": 7649266,
+              "name": "Thomas Jefferson Lucero-Carranza \u0026 Calvillo"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7656436,
+              "name": "TAG Mcgrath \u0026 Moses"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2964394,
+                "personId": 268001,
+                "name": "Joel Pruitt",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345103,
+            "flight": 1,
+            "room": "332",
+            "affEntry": {
+              "id": 7656449,
+              "name": "TAG Parsons \u0026 Núñez Rodrígez"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7654983,
+              "name": "Haynes Global Prep Navarrete \u0026 Kline-Butler"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2959912,
+                "personId": 617035,
+                "name": "Espartaco Wilkerson",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345095,
+            "flight": 1,
+            "room": null,
+            "affEntry": {
+              "id": 7663949,
+              "name": "North Dallas Hubbard \u0026 Short"
+            },
+            "affResult": "BYE",
+            "negEntry": null,
+            "negResult": null,
+            "judges": null
+          }
+        ]
+      },
+      {
+        "name": "Novice World Schools",
+        "number": 4,
+        "flighted": false,
+        "startTime": "3:00PM",
+        "pairings": [
+          {
+            "sectionId": 9345040,
+            "flight": 1,
+            "room": "212",
+            "affEntry": {
+              "id": 7602194,
+              "name": "North Lake ECHS Obrien \u0026 Shelton \u0026 Stone"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7655030,
+              "name": "JBS Law Magnet Valentín \u0026 Murphy \u0026 Pineda"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2982163,
+                "personId": 701236,
+                "name": "Leocadia Brandt",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345041,
+            "flight": 1,
+            "room": "213",
+            "affEntry": {
+              "id": 7651718,
+              "name": "North Lake ECHS Oconnor \u0026 duffy \u0026 Lucero"
+            },
+            "affResult": null,
+            "negEntry": {
+              "id": 7657717,
+              "name": "TAG Baldwin \u0026 Frost \u0026 Melton"
+            },
+            "negResult": null,
+            "judges": [
+              {
+                "id": 2970271,
+                "personId": 735879,
+                "name": "Cornelio Meadows",
+                "started": false
+              }
+            ]
+          },
+          {
+            "sectionId": 9345039,
+            "flight": 1,
+            "room": "214",
+            "affEntry": {
+              "id": 7656489,
+              "name": "TAG Atkinson \u0026 Grimes \u0026 Hammond \u0026 Logan"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7710003,
+              "name": "Hillcrest Almanza \u0026 Berry \u0026 Armstrong \u0026 Copeland"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2960026,
+                "personId": 185814,
+                "name": "Sara Oconnor",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345037,
+            "flight": 1,
+            "room": "215 B",
+            "affEntry": {
+              "id": 7663747,
+              "name": "School of Science and Engineering Wolfe \u0026 Lane \u0026 Cervantes"
+            },
+            "affResult": "FFT",
+            "negEntry": {
+              "id": 7654505,
+              "name": "JBS Law Magnet Roque Monroy \u0026 Rodríquez \u0026 Arreola"
+            },
+            "negResult": "BYE",
+            "judges": [
+              {
+                "id": 2982175,
+                "personId": 533633,
+                "name": "Sheryl Khan",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345033,
+            "flight": 1,
+            "room": "216",
+            "affEntry": {
+              "id": 7656457,
+              "name": "TAG Olson, Barron, Bowen \u0026 Little"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7654504,
+              "name": "JBS Law Magnet Andrews \u0026 Osborn \u0026 Ramírez \u0026 Willis"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2970672,
+                "personId": 651121,
+                "name": "Gina Shepard",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345038,
+            "flight": 1,
+            "room": "217",
+            "affEntry": {
+              "id": 7666414,
+              "name": "Seagoville Cherry \u0026 Ceballos \u0026 Pizarro \u0026 Bowers \u0026 Olivares"
+            },
+            "affResult": "BYE",
+            "negEntry": {
+              "id": 7660976,
+              "name": "JBS Law Magnet Corrales \u0026 Echeverría \u0026 Pedraza"
+            },
+            "negResult": "FFT",
+            "judges": [
+              {
+                "id": 2964391,
+                "personId": 393653,
+                "name": "Misty Sherman",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345034,
+            "flight": 1,
+            "room": "218",
+            "affEntry": {
+              "id": 7666419,
+              "name": "Seagoville Estévez \u0026 Lucero \u0026 Velásquez \u0026 Fitzpatrick"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7656361,
+              "name": "Trinidad Garza ECHS Omotoso \u0026 Pugh Fritz Menéndez \u0026 Burgos \u0026 Quiñones \u0026 Ru"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2982385,
+                "personId": 8301255,
+                "name": "Carmelo Marsh",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345035,
+            "flight": 1,
+            "room": "219",
+            "affEntry": {
+              "id": 7663732,
+              "name": "School of Science and Engineering Maynard \u0026 Wiggins \u0026 Mullen \u0026"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7634908,
+              "name": "Barack Obama MLA Browning \u0026 Corrales \u0026 Huguet \u0026 Campbell \u0026 Rafaél"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2970684,
+                "personId": 6987654,
+                "name": "Noelia Arnold-Duncan",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345031,
+            "flight": 1,
+            "room": "220",
+            "affEntry": {
+              "id": 7652008,
+              "name": "Bryan Adams Raya \u0026 Cavazos Houston \u0026 Moya \u0026 Salcedo \u0026 Brio"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7601011,
+              "name": "Irma Rangel YWLS Vigil \u0026 Díaz \u0026 Bass"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2970667,
+                "personId": 645277,
+                "name": "Lauren Floyd",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345032,
+            "flight": 1,
+            "room": "222",
+            "affEntry": {
+              "id": 7666395,
+              "name": "Seagoville Grijalva \u0026 Salcedo \u0026 Serrato"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7601000,
+              "name": "Irma Rangel YWLS Finley \u0026 Dávila \u0026 Cuevas"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2970665,
+                "personId": 485317,
+                "name": "Raven Brennan",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345036,
+            "flight": 1,
+            "room": "224",
+            "affEntry": {
+              "id": 7601004,
+              "name": "Irma Rangel YWLS Marroquín \u0026 Cobb \u0026 Kirby \u0026 Quiroz \u0026 Maldon"
+            },
+            "affResult": "BYE",
+            "negEntry": {
+              "id": 7629383,
+              "name": "Woodrow Wilson Zamora \u0026 Werner \u0026 Doyle"
+            },
+            "negResult": "FFT",
+            "judges": [
+              {
+                "id": 2970657,
+                "personId": 513938,
+                "name": "Darren Nelson",
+                "started": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Sports Debate",
+        "number": 2,
+        "flighted": false,
+        "startTime": "12:00PM",
+        "pairings": null
+      },
+      {
+        "name": "Varsity Policy",
+        "number": 4,
+        "flighted": false,
+        "startTime": "3:30PM",
+        "pairings": [
+          {
+            "sectionId": 9345758,
+            "flight": 1,
+            "room": "306",
+            "affEntry": {
+              "id": 7602162,
+              "name": "North Lake ECHS Palmer \u0026 Gross"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7664283,
+              "name": "New Tech Rael \u0026 Rael"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2964401,
+                "personId": 83455,
+                "name": "Wilfredo Powers",
+                "started": true
+              },
+              {
+                "id": 2977454,
+                "personId": 58424,
+                "name": "Hernán Rodríquez",
+                "started": true
+              },
+              {
+                "id": 2979229,
+                "personId": 2385,
+                "name": "Saturnino Dawson",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9345757,
+            "flight": 1,
+            "room": null,
+            "affEntry": {
+              "id": 7656509,
+              "name": "TAG Harding \u0026 Case"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7656507,
+              "name": "TAG Norris \u0026 Rentería"
+            },
+            "negResult": "WIN",
+            "judges": null
+          }
+        ]
+      },
+      {
+        "name": "Varsity World Schools",
+        "number": 5,
+        "flighted": false,
+        "startTime": "3:00PM",
+        "pairings": [
+          {
+            "sectionId": 9347204,
+            "flight": 1,
+            "room": null,
+            "affEntry": {
+              "id": 7600988,
+              "name": "Irma Rangel YWLS Heredia \u0026 Casas \u0026 Casas \u0026 Peralta"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7713880,
+              "name": "JBS Law Magnet Echeverría \u0026 Dillon \u0026 Beasley \u0026 Buchanan \u0026 Bolton"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2989040,
+                "personId": 797658,
+                "name": "Ester Meyer",
+                "started": true
+              },
+              {
+                "id": 2989044,
+                "personId": 697499,
+                "name": "Glenda Meyer",
+                "started": true
+              },
+              {
+                "id": 2989055,
+                "personId": 848796,
+                "name": "Aura Meyer",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9347205,
+            "flight": 1,
+            "room": null,
+            "affEntry": {
+              "id": 7656523,
+              "name": "TAG Daniels \u0026 Elliott \u0026 Compton \u0026 Hensley"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7682807,
+              "name": "Hillcrest Mercer \u0026 Warner \u0026 Rodríquez \u0026 Schmitt"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2986850,
+                "personId": 1341,
+                "name": "Casey Li",
+                "started": true
+              },
+              {
+                "id": 2986851,
+                "personId": 899161,
+                "name": "Gerónimo Li",
+                "started": true
+              },
+              {
+                "id": 2993223,
+                "personId": 65123,
+                "name": "Felicia Li",
+                "started": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schoolsStatus": {
+    "name": "DUDA High School Tournament 3",
+    "updateTime": "2026-12-17 7:21PM",
+    "schoolsStatus": [
+      {
+        "id": 40692,
+        "schoolName": "Barack Obama MLA HS",
+        "checkedIn": true
+      },
+      {
+        "id": 147632,
+        "schoolName": "Bryan Adams HS",
+        "checkedIn": true
+      },
+      {
+        "id": 53013,
+        "schoolName": "CityLab High School",
+        "checkedIn": true
+      },
+      {
+        "id": 154621,
+        "schoolName": "Haynes Global Prep HS",
+        "checkedIn": true
+      },
+      {
+        "id": 79408,
+        "schoolName": "Hillcrest HS",
+        "checkedIn": true
+      },
+      {
+        "id": 40786,
+        "schoolName": "Irma Rangel YWLS",
+        "checkedIn": true
+      },
+      {
+        "id": 23331,
+        "schoolName": "JBS Law Magnet",
+        "checkedIn": true
+      },
+      {
+        "id": 109720,
+        "schoolName": "New Tech HS",
+        "checkedIn": true
+      },
+      {
+        "id": 41539,
+        "schoolName": "North Dallas HS",
+        "checkedIn": true
+      },
+      {
+        "id": 47339,
+        "schoolName": "North Lake ECHS",
+        "checkedIn": true
+      },
+      {
+        "id": 37026,
+        "schoolName": "School of Science and Engineering",
+        "checkedIn": true
+      },
+      {
+        "id": 110579,
+        "schoolName": "Seagoville High School",
+        "checkedIn": true
+      },
+      {
+        "id": 42368,
+        "schoolName": "Skyline HS",
+        "checkedIn": true
+      },
+      {
+        "id": 35556,
+        "schoolName": "TAG",
+        "checkedIn": true
+      },
+      {
+        "id": 40681,
+        "schoolName": "Thomas Jefferson HS",
+        "checkedIn": true
+      },
+      {
+        "id": 40661,
+        "schoolName": "Trinidad Garza ECHS",
+        "checkedIn": true
+      },
+      {
+        "id": 41143,
+        "schoolName": "Wilmer Hutchins High School",
+        "checkedIn": true
+      },
+      {
+        "id": 17476,
+        "schoolName": "Woodrow Wilson HS",
+        "checkedIn": true
+      }
+    ]
+  },
+  "eventSchoolCounts": {
+    "name": "DUDA High School Tournament 3",
+    "events": [
+      {
+        "id": 403597,
+        "name": "Debate en Espa�ol",
+        "entryCount": 4,
+        "studentCount": 7,
+        "schools": [
+          {
+            "id": 147632,
+            "name": "Bryan Adams HS",
+            "entryCount": 1,
+            "studentCount": 2
+          },
+          {
+            "id": 154621,
+            "name": "Haynes Global Prep HS",
+            "entryCount": 1,
+            "studentCount": 1
+          },
+          {
+            "id": 109720,
+            "name": "New Tech HS",
+            "entryCount": 1,
+            "studentCount": 2
+          },
+          {
+            "id": 40681,
+            "name": "Thomas Jefferson HS",
+            "entryCount": 1,
+            "studentCount": 2
+          }
+        ]
+      },
+      {
+        "id": 403598,
+        "name": "Junior Varsity Policy",
+        "entryCount": 5,
+        "studentCount": 10,
+        "schools": [
+          {
+            "id": 40786,
+            "name": "Irma Rangel YWLS",
+            "entryCount": 1,
+            "studentCount": 2
+          },
+          {
+            "id": 23331,
+            "name": "JBS Law Magnet",
+            "entryCount": 2,
+            "studentCount": 4
+          },
+          {
+            "id": 35556,
+            "name": "TAG",
+            "entryCount": 2,
+            "studentCount": 4
+          }
+        ]
+      },
+      {
+        "id": 403599,
+        "name": "Lincoln Douglas",
+        "entryCount": 21,
+        "studentCount": 21,
+        "schools": [
+          {
+            "id": 40692,
+            "name": "Barack Obama MLA HS",
+            "entryCount": 1,
+            "studentCount": 1
+          },
+          {
+            "id": 53013,
+            "name": "CityLab High School",
+            "entryCount": 3,
+            "studentCount": 3
+          },
+          {
+            "id": 40786,
+            "name": "Irma Rangel YWLS",
+            "entryCount": 8,
+            "studentCount": 8
+          },
+          {
+            "id": 23331,
+            "name": "JBS Law Magnet",
+            "entryCount": 2,
+            "studentCount": 2
+          },
+          {
+            "id": 47339,
+            "name": "North Lake ECHS",
+            "entryCount": 3,
+            "studentCount": 3
+          },
+          {
+            "id": 42368,
+            "name": "Skyline HS",
+            "entryCount": 1,
+            "studentCount": 1
+          },
+          {
+            "id": 40661,
+            "name": "Trinidad Garza ECHS",
+            "entryCount": 3,
+            "studentCount": 3
+          }
+        ]
+      },
+      {
+        "id": 403600,
+        "name": "Novice Policy",
+        "entryCount": 21,
+        "studentCount": 40,
+        "schools": [
+          {
+            "id": 40692,
+            "name": "Barack Obama MLA HS",
+            "entryCount": 2,
+            "studentCount": 3
+          },
+          {
+            "id": 154621,
+            "name": "Haynes Global Prep HS",
+            "entryCount": 3,
+            "studentCount": 6
+          },
+          {
+            "id": 79408,
+            "name": "Hillcrest HS",
+            "entryCount": 1,
+            "studentCount": 2
+          },
+          {
+            "id": 40786,
+            "name": "Irma Rangel YWLS",
+            "entryCount": 1,
+            "studentCount": 2
+          },
+          {
+            "id": 23331,
+            "name": "JBS Law Magnet",
+            "entryCount": 2,
+            "studentCount": 4
+          },
+          {
+            "id": 109720,
+            "name": "New Tech HS",
+            "entryCount": 4,
+            "studentCount": 8
+          },
+          {
+            "id": 41539,
+            "name": "North Dallas HS",
+            "entryCount": 1,
+            "studentCount": 2
+          },
+          {
+            "id": 47339,
+            "name": "North Lake ECHS",
+            "entryCount": 2,
+            "studentCount": 3
+          },
+          {
+            "id": 35556,
+            "name": "TAG",
+            "entryCount": 4,
+            "studentCount": 8
+          },
+          {
+            "id": 40681,
+            "name": "Thomas Jefferson HS",
+            "entryCount": 1,
+            "studentCount": 2
+          }
+        ]
+      },
+      {
+        "id": 403601,
+        "name": "Novice World Schools",
+        "entryCount": 22,
+        "studentCount": 83,
+        "schools": [
+          {
+            "id": 40692,
+            "name": "Barack Obama MLA HS",
+            "entryCount": 1,
+            "studentCount": 5
+          },
+          {
+            "id": 147632,
+            "name": "Bryan Adams HS",
+            "entryCount": 1,
+            "studentCount": 5
+          },
+          {
+            "id": 79408,
+            "name": "Hillcrest HS",
+            "entryCount": 1,
+            "studentCount": 4
+          },
+          {
+            "id": 40786,
+            "name": "Irma Rangel YWLS",
+            "entryCount": 3,
+            "studentCount": 11
+          },
+          {
+            "id": 23331,
+            "name": "JBS Law Magnet",
+            "entryCount": 4,
+            "studentCount": 13
+          },
+          {
+            "id": 47339,
+            "name": "North Lake ECHS",
+            "entryCount": 2,
+            "studentCount": 6
+          },
+          {
+            "id": 37026,
+            "name": "School of Science and Engineering",
+            "entryCount": 2,
+            "studentCount": 8
+          },
+          {
+            "id": 110579,
+            "name": "Seagoville High School",
+            "entryCount": 3,
+            "studentCount": 12
+          },
+          {
+            "id": 35556,
+            "name": "TAG",
+            "entryCount": 3,
+            "studentCount": 11
+          },
+          {
+            "id": 40661,
+            "name": "Trinidad Garza ECHS",
+            "entryCount": 1,
+            "studentCount": 5
+          },
+          {
+            "id": 17476,
+            "name": "Woodrow Wilson HS",
+            "entryCount": 1,
+            "studentCount": 3
+          }
+        ]
+      },
+      {
+        "id": 403603,
+        "name": "Varsity Policy",
+        "entryCount": 9,
+        "studentCount": 17,
+        "schools": [
+          {
+            "id": 40692,
+            "name": "Barack Obama MLA HS",
+            "entryCount": 1,
+            "studentCount": 2
+          },
+          {
+            "id": 23331,
+            "name": "JBS Law Magnet",
+            "entryCount": 2,
+            "studentCount": 3
+          },
+          {
+            "id": 109720,
+            "name": "New Tech HS",
+            "entryCount": 1,
+            "studentCount": 2
+          },
+          {
+            "id": 47339,
+            "name": "North Lake ECHS",
+            "entryCount": 1,
+            "studentCount": 2
+          },
+          {
+            "id": 35556,
+            "name": "TAG",
+            "entryCount": 4,
+            "studentCount": 8
+          }
+        ]
+      },
+      {
+        "id": 403604,
+        "name": "Varsity World Schools",
+        "entryCount": 14,
+        "studentCount": 53,
+        "schools": [
+          {
+            "id": 79408,
+            "name": "Hillcrest HS",
+            "entryCount": 2,
+            "studentCount": 7
+          },
+          {
+            "id": 40786,
+            "name": "Irma Rangel YWLS",
+            "entryCount": 3,
+            "studentCount": 14
+          },
+          {
+            "id": 23331,
+            "name": "JBS Law Magnet",
+            "entryCount": 3,
+            "studentCount": 9
+          },
+          {
+            "id": 37026,
+            "name": "School of Science and Engineering",
+            "entryCount": 1,
+            "studentCount": 4
+          },
+          {
+            "id": 110579,
+            "name": "Seagoville High School",
+            "entryCount": 1,
+            "studentCount": 3
+          },
+          {
+            "id": 35556,
+            "name": "TAG",
+            "entryCount": 3,
+            "studentCount": 11
+          },
+          {
+            "id": 40661,
+            "name": "Trinidad Garza ECHS",
+            "entryCount": 1,
+            "studentCount": 5
+          }
+        ]
+      }
+    ]
+  },
+  "schools": [
+    {
+      "id": 154919,
+      "name": "Adelle Turner",
+      "tournamentCount": 1,
+      "studentCount": 6
+    },
+    {
+      "id": 46906,
+      "name": "Alex Sanger Prep",
+      "tournamentCount": 1,
+      "studentCount": 19
+    },
+    {
+      "id": 40776,
+      "name": "Ann Richards STEAM",
+      "tournamentCount": 0,
+      "studentCount": 11
+    },
+    {
+      "id": 82080,
+      "name": "BOMLA MS",
+      "tournamentCount": 1,
+      "studentCount": 19
+    },
+    {
+      "id": 40692,
+      "name": "Barack Obama MLA HS",
+      "tournamentCount": 1,
+      "studentCount": 11
+    },
+    {
+      "id": 41176,
+      "name": "Benjamin Franklin Academy",
+      "tournamentCount": 1,
+      "studentCount": 15
+    },
+    {
+      "id": 53016,
+      "name": "Billy Earl Dade",
+      "tournamentCount": 1,
+      "studentCount": 12
+    },
+    {
+      "id": 147632,
+      "name": "Bryan Adams HS",
+      "tournamentCount": 1,
+      "studentCount": 10
+    },
+    {
+      "id": 150509,
+      "name": "Charles A. Gill Elementary School",
+      "tournamentCount": 1,
+      "studentCount": 3
+    },
+    {
+      "id": 53013,
+      "name": "CityLab High School",
+      "tournamentCount": 1,
+      "studentCount": 3
+    },
+    {
+      "id": 40536,
+      "name": "DESA",
+      "tournamentCount": 1,
+      "studentCount": 15
+    },
+    {
+      "id": 44290,
+      "name": "Dealey",
+      "tournamentCount": 1,
+      "studentCount": 14
+    },
+    {
+      "id": 135030,
+      "name": "Downtown Montessori",
+      "tournamentCount": 1,
+      "studentCount": 5
+    },
+    {
+      "id": 42181,
+      "name": "E.D. Walker Middle School",
+      "tournamentCount": 0,
+      "studentCount": 6
+    },
+    {
+      "id": 154620,
+      "name": "Gabe P. Allen Middle",
+      "tournamentCount": 1,
+      "studentCount": 12
+    },
+    {
+      "id": 132355,
+      "name": "George H.W. Bush MS",
+      "tournamentCount": 1,
+      "studentCount": 11
+    },
+    {
+      "id": 47043,
+      "name": "Harry Stone Montessori Academy",
+      "tournamentCount": 1,
+      "studentCount": 12
+    },
+    {
+      "id": 154621,
+      "name": "Haynes Global Prep HS",
+      "tournamentCount": 1,
+      "studentCount": 9
+    },
+    {
+      "id": 46962,
+      "name": "Henry W Longfellow",
+      "tournamentCount": 1,
+      "studentCount": 23
+    },
+    {
+      "id": 79408,
+      "name": "Hillcrest HS",
+      "tournamentCount": 1,
+      "studentCount": 13
+    },
+    {
+      "id": 40786,
+      "name": "Irma Rangel YWLS",
+      "tournamentCount": 1,
+      "studentCount": 44
+    },
+    {
+      "id": 44756,
+      "name": "Irma Rangel YWLS (MS)",
+      "tournamentCount": 1,
+      "studentCount": 52
+    },
+    {
+      "id": 23331,
+      "name": "JBS Law Magnet",
+      "tournamentCount": 1,
+      "studentCount": 38
+    },
+    {
+      "id": 41600,
+      "name": "JL Long Middle School",
+      "tournamentCount": 1,
+      "studentCount": 10
+    },
+    {
+      "id": 79318,
+      "name": "Jesus Moroles",
+      "tournamentCount": 0,
+      "studentCount": 7
+    },
+    {
+      "id": 44553,
+      "name": "John Lewis School of Social Justice",
+      "tournamentCount": 1,
+      "studentCount": 3
+    },
+    {
+      "id": 118094,
+      "name": "Judge Louis A. Bedford",
+      "tournamentCount": 1,
+      "studentCount": 10
+    },
+    {
+      "id": 150401,
+      "name": "L.L. Hotchkiss",
+      "tournamentCount": 1,
+      "studentCount": 5
+    },
+    {
+      "id": 118146,
+      "name": "Martin Weiss MS",
+      "tournamentCount": 1,
+      "studentCount": 6
+    },
+    {
+      "id": 46460,
+      "name": "Mata Montessori (MS)",
+      "tournamentCount": 1,
+      "studentCount": 17
+    },
+    {
+      "id": 147693,
+      "name": "Montessori Academy at Onesimo Hernandez",
+      "tournamentCount": 0,
+      "studentCount": 8
+    },
+    {
+      "id": 109720,
+      "name": "New Tech HS",
+      "tournamentCount": 1,
+      "studentCount": 15
+    },
+    {
+      "id": 41539,
+      "name": "North Dallas HS",
+      "tournamentCount": 1,
+      "studentCount": 6
+    },
+    {
+      "id": 47339,
+      "name": "North Lake ECHS",
+      "tournamentCount": 1,
+      "studentCount": 15
+    },
+    {
+      "id": 40964,
+      "name": "PL Prep at JW Ray",
+      "tournamentCount": 1,
+      "studentCount": 12
+    },
+    {
+      "id": 46495,
+      "name": "Raul Quintanilla MS",
+      "tournamentCount": 1,
+      "studentCount": 10
+    },
+    {
+      "id": 125306,
+      "name": "Reilly Elementary",
+      "tournamentCount": 1,
+      "studentCount": 10
+    },
+    {
+      "id": 40758,
+      "name": "Rosemont MS",
+      "tournamentCount": 1,
+      "studentCount": 13
+    },
+    {
+      "id": 41456,
+      "name": "Royce West Leadership Academy",
+      "tournamentCount": 1,
+      "studentCount": 6
+    },
+    {
+      "id": 47031,
+      "name": "STAG in Pleasant Grove",
+      "tournamentCount": 1,
+      "studentCount": 25
+    },
+    {
+      "id": 37026,
+      "name": "School of Science and Engineering",
+      "tournamentCount": 1,
+      "studentCount": 14
+    },
+    {
+      "id": 135062,
+      "name": "Seagoville Elementary School",
+      "tournamentCount": 1,
+      "studentCount": 10
+    },
+    {
+      "id": 110579,
+      "name": "Seagoville High School",
+      "tournamentCount": 1,
+      "studentCount": 15
+    },
+    {
+      "id": 132106,
+      "name": "Seagoville Middle School",
+      "tournamentCount": 1,
+      "studentCount": 13
+    },
+    {
+      "id": 42368,
+      "name": "Skyline HS",
+      "tournamentCount": 1,
+      "studentCount": 5
+    },
+    {
+      "id": 118026,
+      "name": "Solar Prep for Boys",
+      "tournamentCount": 1,
+      "studentCount": 27
+    },
+    {
+      "id": 79316,
+      "name": "Solar Prep for Girls",
+      "tournamentCount": 1,
+      "studentCount": 41
+    },
+    {
+      "id": 46499,
+      "name": "Sudie L. Williams TAG",
+      "tournamentCount": 1,
+      "studentCount": 8
+    },
+    {
+      "id": 35556,
+      "name": "TAG",
+      "tournamentCount": 1,
+      "studentCount": 47
+    },
+    {
+      "id": 40681,
+      "name": "Thomas Jefferson HS",
+      "tournamentCount": 1,
+      "studentCount": 6
+    },
+    {
+      "id": 154943,
+      "name": "Tom C Gooch Elementary",
+      "tournamentCount": 1,
+      "studentCount": 12
+    },
+    {
+      "id": 40661,
+      "name": "Trinidad Garza ECHS",
+      "tournamentCount": 1,
+      "studentCount": 17
+    },
+    {
+      "id": 110481,
+      "name": "Trinity Heights TAG",
+      "tournamentCount": 0,
+      "studentCount": 14
+    },
+    {
+      "id": 41359,
+      "name": "W.B. Travis Middle School",
+      "tournamentCount": 1,
+      "studentCount": 26
+    },
+    {
+      "id": 79416,
+      "name": "W.E. Greiner Exploratory",
+      "tournamentCount": 1,
+      "studentCount": 16
+    },
+    {
+      "id": 40684,
+      "name": "W.H. Gaston Middle School",
+      "tournamentCount": 1,
+      "studentCount": 11
+    },
+    {
+      "id": 147646,
+      "name": "West Dallas Junior High",
+      "tournamentCount": 1,
+      "studentCount": 14
+    },
+    {
+      "id": 41143,
+      "name": "Wilmer Hutchins High School",
+      "tournamentCount": 1,
+      "studentCount": 4
+    },
+    {
+      "id": 17476,
+      "name": "Woodrow Wilson HS",
+      "tournamentCount": 1,
+      "studentCount": 21
+    },
+    {
+      "id": 47562,
+      "name": "YMLA at Florence",
+      "tournamentCount": 1,
+      "studentCount": 14
+    },
+    {
+      "id": 47531,
+      "name": "Young Women's STEAM (MS)",
+      "tournamentCount": 1,
+      "studentCount": 12
+    }
+  ],
+  "events": [
+    {
+      "id": 403601,
+      "name": "Novice World Schools",
+      "speakerAwardsCount": 78,
+      "entryAwardsCount": 22
+    },
+    {
+      "id": 403604,
+      "name": "Varsity World Schools",
+      "speakerAwardsCount": 51,
+      "entryAwardsCount": 14
+    },
+    {
+      "id": 403597,
+      "name": "Debate en Espa�ol",
+      "speakerAwardsCount": 7,
+      "entryAwardsCount": 4
+    },
+    {
+      "id": 403599,
+      "name": "Lincoln Douglas",
+      "speakerAwardsCount": 19,
+      "entryAwardsCount": 21
+    },
+    {
+      "id": 403602,
+      "name": "Sports Debate",
+      "speakerAwardsCount": 0,
+      "entryAwardsCount": 0
+    },
+    {
+      "id": 403598,
+      "name": "Junior Varsity Policy",
+      "speakerAwardsCount": 10,
+      "entryAwardsCount": 5
+    },
+    {
+      "id": 403600,
+      "name": "Novice Policy",
+      "speakerAwardsCount": 39,
+      "entryAwardsCount": 21
+    },
+    {
+      "id": 403603,
+      "name": "Varsity Policy",
+      "speakerAwardsCount": 16,
+      "entryAwardsCount": 9
+    }
+  ],
+  "summary": {
+    "tournamentCount": 2,
+    "roundCount": 517
+  },
+  "pairingsHTMLContains": [
+    "Debate en Espa�ol Round #4 @ 3:00PM",
+    "New Tech Pugh Fritz Menéndez \u0026amp; Leal",
+    "Junior Varsity Policy Round #4 @ 3:30PM",
+    "TAG Hendricks \u0026amp; Zepeda Graves",
+    "Lincoln Douglas Round #6 @ 3:00PM",
+    "Irma Rangel YWLS Salcedo",
+    "Novice Policy Round #4 @ 3:30PM",
+    "Hillcrest Carr \u0026amp; Petersen",
+    "Novice World Schools Round #4 @ 3:00PM",
+    "North Lake ECHS Obrien \u0026amp; Shelton \u0026amp; Stone",
+    "Sports Debate Round #2 @ 12:00PM",
+    "Varsity Policy Round #4 @ 3:30PM",
+    "North Lake ECHS Palmer \u0026amp; Gross",
+    "Varsity World Schools Round #5 @ 3:00PM",
+    "Irma Rangel YWLS Heredia \u0026amp; Casas \u0026amp; Casas \u0026amp; Peralta"
+  ],
+  "statusHTMLContains": [
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eBarack Obama MLA HS\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eBryan Adams HS\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eCityLab High School\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eHaynes Global Prep HS\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eHillcrest HS\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eIrma Rangel YWLS\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eJBS Law Magnet\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eNew Tech HS\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eNorth Dallas HS\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eNorth Lake ECHS\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eSchool of Science and Engineering\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eSeagoville High School\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eSkyline HS\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eTAG\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eThomas Jefferson HS\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eTrinidad Garza ECHS\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eWilmer Hutchins High School\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eWoodrow Wilson HS\u003c/td\u003e"
+  ]
+}

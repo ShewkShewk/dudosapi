@@ -16,6 +16,12 @@ full e2e suite, then (in the `prod` GitHub environment) build, push to Artifact
 Registry tagged with the commit SHA, and `gcloud run services update --image`.
 There is no other trigger — nothing deploys from PRs or other branches.
 
+The vet + test job lives in `.github/workflows/test.yml`, which runs on every
+pull request and is called by `deploy.yml` (`workflow_call`) as its first job,
+so a merge to `main` is tested once and that run gates the deploy. Change the
+test steps there, not in `deploy.yml`. `test.yml` needs no secrets or GCP
+access, and must stay that way since it runs on PRs.
+
 - **Keyless GCP auth** via Workload Identity Federation: pool `github`, provider
   `dudosapi`, which only accepts this repo (matched by numeric repository and
   owner id, not name — the repo has been renamed before). It impersonates
@@ -163,6 +169,12 @@ behavior (a later import overwriting the previously published pages,
 `multipleTournamentsScenario` for the pattern. Only the *last* scenario in a
 sequence has its `wantSummary` checked, since summary counts reflect
 everything imported so far, not just that one scenario's own tournament.
+
+Full Tabroom exports (`testdata/e2e/duda_*.json`, `dudaSeasonScenario`) keep
+their expected values in `testdata/e2e/golden/*.want.json` instead of Go
+literals. Regenerate those with `UPDATE_E2E_GOLDENS=1 go test -tags=e2e -run
+TestImportScenarios ./...` only after an *intended* behavior change, and
+review the diff; never regenerate just to make a failing test pass.
 
 Write no new assertion code — `runScenario` and its `assertDeepEqual` helper
 already run every scenario end to end (import → read back pairings/status/
