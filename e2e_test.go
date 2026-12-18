@@ -10,6 +10,7 @@ func TestImportScenarios(t *testing.T) {
 		solo(multiEventMultiRoundScenario()),
 		multipleTournamentsScenario(),
 		solo(entryCountsScenario()),
+		dudaSeasonScenario(),
 	}
 
 	for _, seq := range sequences {

@@ -1,0 +1,3041 @@
+{
+  "pairings": {
+    "name": "DUDA Middle School Tournament 2",
+    "updateTime": "2026-12-17 7:21PM",
+    "eventPairings": [
+      {
+        "name": "Advanced Policy",
+        "number": 4,
+        "flighted": false,
+        "startTime": "1:45PM",
+        "pairings": [
+          {
+            "sectionId": 9236048,
+            "flight": 1,
+            "room": "122",
+            "affEntry": {
+              "id": 7542812,
+              "name": "JL Long Rush"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7536341,
+              "name": "W.B. Travis Cline \u0026 Cline"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2921725,
+                "personId": 797627,
+                "name": "Deborah Kaufman",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236049,
+            "flight": 1,
+            "room": "146",
+            "affEntry": {
+              "id": 7536329,
+              "name": "W.B. Travis Barry \u0026 Wolf"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7529311,
+              "name": "DESA Valentín \u0026 Quiñones"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2921729,
+                "personId": 535158,
+                "name": "Eligia Byrd",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236044,
+            "flight": 1,
+            "room": "216",
+            "affEntry": {
+              "id": 7550716,
+              "name": "STAG in Pleasant Grove Bishop Sáenz \u0026 Rolón"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7536336,
+              "name": "W.B. Travis Davila \u0026 Jacobs"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2942305,
+                "personId": 118065,
+                "name": "Tecla Ferrell",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236045,
+            "flight": 1,
+            "room": "217",
+            "affEntry": {
+              "id": 7536347,
+              "name": "W.B. Travis Valentín \u0026 Castañeda"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7545993,
+              "name": "Solar Prep for Boys Huang Crespo \u0026 Huguet"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2921701,
+                "personId": 498133,
+                "name": "Rafaela Austin",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236046,
+            "flight": 1,
+            "room": "218",
+            "affEntry": {
+              "id": 7536321,
+              "name": "W.B. Travis Mathews \u0026 Wagner"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7541097,
+              "name": "Sudie L. Williams TAG Myers \u0026 Pittman"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2921691,
+                "personId": 926175,
+                "name": "Vicente Dudley",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236047,
+            "flight": 1,
+            "room": "A222",
+            "affEntry": {
+              "id": 7529314,
+              "name": "DESA Baxter \u0026 Merritt"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7546008,
+              "name": "Solar Prep for Boys Wheeler \u0026 Mauro"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2921766,
+                "personId": 241044,
+                "name": "Socorro Reid",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236050,
+            "flight": 1,
+            "room": null,
+            "affEntry": {
+              "id": 7546002,
+              "name": "Solar Prep for Boys Hogan \u0026 Hogan"
+            },
+            "affResult": "BYE",
+            "negEntry": null,
+            "negResult": null,
+            "judges": null
+          }
+        ]
+      },
+      {
+        "name": "Advanced WS Debate",
+        "number": 4,
+        "flighted": false,
+        "startTime": "2:15PM",
+        "pairings": [
+          {
+            "sectionId": 9236242,
+            "flight": 1,
+            "room": "132",
+            "affEntry": {
+              "id": 7540636,
+              "name": "Raul Quintanilla Zambrano \u0026 Montero \u0026 Houston \u0026 Estévez"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7532731,
+              "name": "Solar Prep for Girls Leach \u0026 Keith-Massey \u0026 Hurley"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2937755,
+                "personId": 5685725,
+                "name": "Diego Spence",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236246,
+            "flight": 1,
+            "room": "211",
+            "affEntry": {
+              "id": 7549123,
+              "name": "Henry W Longfellow Lucero \u0026 Peters \u0026 Apodaca"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7541704,
+              "name": "Irma Rangel YWLS Buck \u0026 Ledesma Lebrón \u0026 Zambrano"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2937769,
+                "personId": 6573414,
+                "name": "Fortunato Larson",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236245,
+            "flight": 1,
+            "room": "212",
+            "affEntry": {
+              "id": 7541701,
+              "name": "Irma Rangel YWLS Serrato \u0026 Conley \u0026 Bañuelos-Peres \u0026 Conrado Everett"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7532737,
+              "name": "Solar Prep for Girls Rich \u0026 Benavides \u0026 Cannon"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2937760,
+                "personId": 3753067,
+                "name": "Rosalina Singleton",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236243,
+            "flight": 1,
+            "room": "214",
+            "affEntry": {
+              "id": 7532736,
+              "name": "Solar Prep for Girls Crawford \u0026 Burnett \u0026 Magaña"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7545839,
+              "name": "Alex Sanger Prep Velez \u0026 Oconnor \u0026 Mills"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2939061,
+                "personId": 381207,
+                "name": "Mirta Winters",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236244,
+            "flight": 1,
+            "room": "221",
+            "affEntry": {
+              "id": 7541703,
+              "name": "Irma Rangel YWLS Flórez \u0026 Herring \u0026 Pennington \u0026 Giles"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7546192,
+              "name": "Mata Montessori Goodwin \u0026 Norton \u0026 Madrigal"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2937762,
+                "personId": 1008413,
+                "name": "Poncio Lope Ball",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236249,
+            "flight": 1,
+            "room": "237",
+            "affEntry": {
+              "id": 7549270,
+              "name": "Henry W Longfellow Peralta \u0026 Nevárez \u0026 Holmes \u0026 Alcaraz \u0026 Padrón"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7545851,
+              "name": "Alex Sanger Prep Combs \u0026 Combs \u0026 Murphy"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2943239,
+                "personId": 701236,
+                "name": "Leocadia (Jacinta) Brandt",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236248,
+            "flight": 1,
+            "room": "238",
+            "affEntry": {
+              "id": 7545870,
+              "name": "Downtown Montessori Casas \u0026 Mota \u0026 Acuña \u0026 Llamas \u0026 Will"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7532735,
+              "name": "Solar Prep for Girls Hensley \u0026 Olson \u0026 Chan \u0026 Monroe"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2937771,
+                "personId": 8116871,
+                "name": "Randall Levy",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236250,
+            "flight": 1,
+            "room": "239",
+            "affEntry": {
+              "id": 7541707,
+              "name": "Irma Rangel YWLS Saldivar \u0026 Lucero \u0026 Almaraz"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7532733,
+              "name": "Solar Prep for Girls Peralta \u0026 Sánchez \u0026 Cooke"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2929045,
+                "personId": 754546,
+                "name": "Ruth Riggs",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236247,
+            "flight": 1,
+            "room": "240",
+            "affEntry": {
+              "id": 7532732,
+              "name": "Solar Prep for Girls Pierce \u0026 Villa \u0026 Greene"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7549211,
+              "name": "Dealey Landry \u0026 Novak \u0026 Bullock"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2936778,
+                "personId": 453441,
+                "name": "Simón Cuellar",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236240,
+            "flight": 1,
+            "room": "241",
+            "affEntry": {
+              "id": 7545838,
+              "name": "Alex Sanger Prep Odom \u0026 Bean \u0026 Estévez"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7532734,
+              "name": "Solar Prep for Girls Peralta \u0026 Mota \u0026 Randolph"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2937772,
+                "personId": 984610,
+                "name": "Consuelo Fischer",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236241,
+            "flight": 1,
+            "room": null,
+            "affEntry": {
+              "id": 7536247,
+              "name": "BOMLA Tejada \u0026 Limón-Borrego \u0026 Pedroza"
+            },
+            "affResult": "BYE",
+            "negEntry": null,
+            "negResult": null,
+            "judges": null
+          }
+        ]
+      },
+      {
+        "name": "Beginner Policy",
+        "number": 4,
+        "flighted": false,
+        "startTime": "1:45PM",
+        "pairings": [
+          {
+            "sectionId": 9236031,
+            "flight": 1,
+            "room": "127",
+            "affEntry": {
+              "id": 7551583,
+              "name": "Reilly Gamez \u0026 Golden"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7547984,
+              "name": "STAG in Pleasant Grove Navarrete \u0026 Nevárez"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2927442,
+                "personId": 268001,
+                "name": "Joel Pruitt",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236040,
+            "flight": 1,
+            "room": "130",
+            "affEntry": {
+              "id": 7536284,
+              "name": "W.B. Travis Mcgrath \u0026 Day"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7547668,
+              "name": "STAG in Pleasant Grove Mcneil-Mireles \u0026 Quintanilla"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2921704,
+                "personId": 454461,
+                "name": "Gerald Negrón",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236043,
+            "flight": 1,
+            "room": "215",
+            "affEntry": {
+              "id": 7536276,
+              "name": "W.B. Travis Mcgee \u0026 Long"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7547647,
+              "name": "STAG in Pleasant Grove Eaton \u0026 Tejada"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2921700,
+                "personId": 680646,
+                "name": "Florentina Freeman",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236032,
+            "flight": 1,
+            "room": "219",
+            "affEntry": {
+              "id": 7529296,
+              "name": "BOMLA Orosco \u0026 Strong"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7537355,
+              "name": "Irma Rangel YWLS Johns \u0026 Pratt"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2942362,
+                "personId": 820123,
+                "name": "Christie Ramsey",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236029,
+            "flight": 1,
+            "room": "220",
+            "affEntry": {
+              "id": 7541275,
+              "name": "George H.W. Bush Hooper \u0026 Poole"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7547625,
+              "name": "STAG in Pleasant Grove Jimínez \u0026 Agullo"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2942367,
+                "personId": 591462,
+                "name": "Viviana Cain",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236039,
+            "flight": 1,
+            "room": "A103",
+            "affEntry": {
+              "id": 7551380,
+              "name": "Dealey Stuart"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7551584,
+              "name": "Reilly Ulibarri \u0026 Mullins"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2939057,
+                "personId": 260480,
+                "name": "Renee Huerta",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236030,
+            "flight": 1,
+            "room": "A104",
+            "affEntry": {
+              "id": 7549986,
+              "name": "Solar Prep for Boys Oconnor \u0026 Harrington"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7533293,
+              "name": "DESA Fox \u0026 Vásquez"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2939058,
+                "personId": 473690,
+                "name": "Aida Peralta",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236023,
+            "flight": 1,
+            "room": "A105",
+            "affEntry": {
+              "id": 7537353,
+              "name": "Irma Rangel YWLS Benavides Regalado \u0026 Lerma"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7541276,
+              "name": "George H.W. Bush Luevano \u0026 Donaldson"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2939060,
+                "personId": 713793,
+                "name": "Alice Corrales",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236027,
+            "flight": 1,
+            "room": "A120",
+            "affEntry": {
+              "id": 7536278,
+              "name": "W.B. Travis Gentry"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7547576,
+              "name": "STAG in Pleasant Grove Zedillo \u0026 Hartman"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2928852,
+                "personId": 352304,
+                "name": "Cheyenne Ramón",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236025,
+            "flight": 1,
+            "room": "A131",
+            "affEntry": {
+              "id": 7549444,
+              "name": "Solar Prep for Boys Hardy \u0026 Harrell"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7547971,
+              "name": "STAG in Pleasant Grove Enríquez \u0026 Galván"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2943079,
+                "personId": 903323,
+                "name": "Gabriella Tamez",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236034,
+            "flight": 1,
+            "room": "A132",
+            "affEntry": {
+              "id": 7537346,
+              "name": "Irma Rangel YWLS Peralta \u0026 Mcneil Huang Crespo"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7530058,
+              "name": "JL Long Hays \u0026 Tijerina"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2916624,
+                "personId": 803467,
+                "name": "Jacinto Saldivar",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236028,
+            "flight": 1,
+            "room": "A133",
+            "affEntry": {
+              "id": 7541681,
+              "name": "Irma Rangel YWLS Fitzpatrick \u0026 Ware"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7533296,
+              "name": "DESA Gill \u0026 Maddox"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2943109,
+                "personId": 945830,
+                "name": "Angélica Sellers",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236026,
+            "flight": 1,
+            "room": "A134",
+            "affEntry": {
+              "id": 7541274,
+              "name": "George H.W. Bush Walsh \u0026 Lerma Galindo"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7547735,
+              "name": "STAG in Pleasant Grove Casas \u0026 Munguía"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2925662,
+                "personId": 485317,
+                "name": "Raven Brennan",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236035,
+            "flight": 1,
+            "room": "A135",
+            "affEntry": {
+              "id": 7533291,
+              "name": "DESA Puga \u0026 Echeverría"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7547975,
+              "name": "STAG in Pleasant Grove Stein \u0026 Arevalo"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2921773,
+                "personId": 108493,
+                "name": "Earl Callahan",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236036,
+            "flight": 1,
+            "room": "A201",
+            "affEntry": {
+              "id": 7533294,
+              "name": "DESA Ramírez \u0026 Parrish"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7536302,
+              "name": "W.B. Travis Boone \u0026 Barry"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2921705,
+                "personId": 26209,
+                "name": "Mónica Brock",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236042,
+            "flight": 1,
+            "room": "A203",
+            "affEntry": {
+              "id": 7530816,
+              "name": "W.E. Greiner Exploratory Trujillo"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7533292,
+              "name": "DESA Yu \u0026 Salcedo"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2921724,
+                "personId": 279672,
+                "name": "Marcela Alemán",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236033,
+            "flight": 1,
+            "room": "A204",
+            "affEntry": {
+              "id": 7537341,
+              "name": "Irma Rangel YWLS Pugh Fritz Menéndez \u0026 Hanson"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7547584,
+              "name": "STAG in Pleasant Grove Mascareñas \u0026 Salcedo"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2942445,
+                "personId": 435837,
+                "name": "Úrsula Lucero-Carranza",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236024,
+            "flight": 1,
+            "room": "A205",
+            "affEntry": {
+              "id": 7542412,
+              "name": "PL Prep at JW Ray Mora \u0026 Larsen"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7536294,
+              "name": "W.B. Travis Cummings \u0026 Olsen"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2942364,
+                "personId": 377016,
+                "name": "Jonathon Morris",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236038,
+            "flight": 1,
+            "room": "A206",
+            "affEntry": {
+              "id": 7536366,
+              "name": "W.B. Travis Tejada"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7529292,
+              "name": "BOMLA Garrison \u0026 Saldivar"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2939013,
+                "personId": 621650,
+                "name": "Seve Benton",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236037,
+            "flight": 1,
+            "room": "A212",
+            "affEntry": {
+              "id": 7530040,
+              "name": "JL Long Mcintosh \u0026 Griego"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7541273,
+              "name": "George H.W. Bush Madera \u0026 Pizarro"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2921750,
+                "personId": 733683,
+                "name": "Eugenio Padrón",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236041,
+            "flight": 1,
+            "room": "A216",
+            "affEntry": {
+              "id": 7529300,
+              "name": "BOMLA Horne \u0026 Macias"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7536269,
+              "name": "W.B. Travis Hull \u0026 Abbott"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2925644,
+                "personId": 230700,
+                "name": "Cristian Branch",
+                "started": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Beginning WS Debate",
+        "number": 4,
+        "flighted": false,
+        "startTime": "2:15PM",
+        "pairings": [
+          {
+            "sectionId": 9236286,
+            "flight": 1,
+            "room": "242",
+            "affEntry": {
+              "id": 7531110,
+              "name": "Martin Weiss Malave \u0026 Zambrano \u0026 Gillespie"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7532746,
+              "name": "Solar Prep for Girls Shaffer \u0026 Estévez \u0026 May \u0026 Benavides"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2928853,
+                "personId": 652181,
+                "name": "Brígida Ayala",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236295,
+            "flight": 1,
+            "room": "243",
+            "affEntry": {
+              "id": 7550116,
+              "name": "Billy Earl Dade Bowers \u0026 Krause \u0026 Fowler"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7543735,
+              "name": "Benjamin Franklin Mcfarland \u0026 Higgins \u0026 Peralta \u0026 Casas \u0026 Sutton"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2921745,
+                "personId": 856628,
+                "name": "Armida Wilkinson",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236306,
+            "flight": 1,
+            "room": "244",
+            "affEntry": {
+              "id": 7536634,
+              "name": "Charles A. Gill Peralta \u0026 Berg \u0026 Nicholson"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7563295,
+              "name": "PL Prep at JW Ray Collazo \u0026 Bermúdez \u0026 Knight"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2921732,
+                "personId": 659199,
+                "name": "Roxana Tafoya",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236307,
+            "flight": 1,
+            "room": "245",
+            "affEntry": {
+              "id": 7550001,
+              "name": "Solar Prep for Boys Braun \u0026 Peralta \u0026 Luevano"
+            },
+            "affResult": "FFT",
+            "negEntry": {
+              "id": 7543733,
+              "name": "Benjamin Franklin Bradford \u0026 Waters \u0026 Ritter \u0026 Hogan"
+            },
+            "negResult": "BYE",
+            "judges": [
+              {
+                "id": 2921687,
+                "personId": 645277,
+                "name": "Lauren Floyd",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236296,
+            "flight": 1,
+            "room": "247",
+            "affEntry": {
+              "id": 7537376,
+              "name": "Irma Rangel YWLS House \u0026 Manning-Flórez \u0026 Magaña \u0026 Gracia"
+            },
+            "affResult": "BYE",
+            "negEntry": {
+              "id": 7566311,
+              "name": "Young Women's STEAM Cano \u0026 Menchaca \u0026 Hutchinson \u0026 Varela"
+            },
+            "negResult": "FFT",
+            "judges": [
+              {
+                "id": 2938678,
+                "personId": 909374,
+                "name": "Balduino Omotoso",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236288,
+            "flight": 1,
+            "room": "301",
+            "affEntry": {
+              "id": 7563065,
+              "name": "Seagoville Kirk \u0026 Hickman \u0026 Donovan \u0026 Salcedo \u0026 Lucero"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7548781,
+              "name": "YMLA at Florence Spencer \u0026 Cazares \u0026 Rodríquez"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2943129,
+                "personId": 7034450,
+                "name": "Pam Savage",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236282,
+            "flight": 1,
+            "room": "303",
+            "affEntry": {
+              "id": 7529304,
+              "name": "BOMLA Booker \u0026 Fox \u0026 Casas-Bentley"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7532742,
+              "name": "Solar Prep for Girls Chambers \u0026 Hardin-Holt \u0026 Welch"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2943051,
+                "personId": 270113,
+                "name": "Margarita Valentín",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236305,
+            "flight": 1,
+            "room": "305",
+            "affEntry": {
+              "id": 7551575,
+              "name": "Reilly Boyle \u0026 Viera \u0026 Conrad"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7537397,
+              "name": "Irma Rangel YWLS Díaz \u0026 Morrow \u0026 Rael Lucero \u0026 Huber"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2921698,
+                "personId": 400800,
+                "name": "Michaela Horn",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236301,
+            "flight": 1,
+            "room": "308",
+            "affEntry": {
+              "id": 7540641,
+              "name": "Raul Quintanilla Almonte \u0026 Potter \u0026 Candelaria \u0026 Weeks \u0026 Zambrano"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7546104,
+              "name": "Mata Montessori Jacobson Carreón \u0026 Carmona \u0026 Huffman Burgess"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2937766,
+                "personId": 2060537,
+                "name": "Kelli Saunders",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236298,
+            "flight": 1,
+            "room": "309",
+            "affEntry": {
+              "id": 7545844,
+              "name": "Alex Sanger Prep Ybarra \u0026 Combs \u0026 Faulkner \u0026 Best"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7568417,
+              "name": "Young Women's STEAM Rodríquez \u0026 Andrade \u0026 Rodríquez \u0026 Roy"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2943025,
+                "personId": 884442,
+                "name": "Elvira Pope",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236300,
+            "flight": 1,
+            "room": "310",
+            "affEntry": {
+              "id": 7549548,
+              "name": "Henry W Longfellow Collier \u0026 Juárez \u0026 Ferguson \u0026 Riddle"
+            },
+            "affResult": "BYE",
+            "negEntry": {
+              "id": 7529659,
+              "name": "Seagoville Knox \u0026 Odonnell \u0026 Peralta \u0026 Bentley"
+            },
+            "negResult": "BYE",
+            "judges": [
+              {
+                "id": 2928913,
+                "personId": 197038,
+                "name": "Aldonza Chávez",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236285,
+            "flight": 1,
+            "room": "312",
+            "affEntry": {
+              "id": 7550004,
+              "name": "Solar Prep for Boys Peña \u0026 Salcedo \u0026 Pitts"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7532743,
+              "name": "Solar Prep for Girls Mcmillan \u0026 Mota \u0026 Villa"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2925667,
+                "personId": 278439,
+                "name": "Rosalva Richards",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236299,
+            "flight": 1,
+            "room": "313",
+            "affEntry": {
+              "id": 7546187,
+              "name": "Mata Montessori Calvillo \u0026 Prieto Lucero \u0026 Ewing \u0026 Rael"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7534208,
+              "name": "Seagoville Blanchard \u0026 Casas \u0026 Macdonald"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2937757,
+                "personId": 5340733,
+                "name": "Sean Zambrano",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236287,
+            "flight": 1,
+            "room": "314",
+            "affEntry": {
+              "id": 7532198,
+              "name": "Tom C Gooch Orosco \u0026 Prieto \u0026 Bustamante \u0026 Montero"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7563290,
+              "name": "PL Prep at JW Ray Apodaca \u0026 Corrales \u0026 Corrales"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2937768,
+                "personId": 9051765,
+                "name": "Zoraida Stephenson",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236281,
+            "flight": 1,
+            "room": "315",
+            "affEntry": {
+              "id": 7599228,
+              "name": "W.H. Gaston Lucero \u0026 Andersen \u0026 Estévez"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7541688,
+              "name": "Irma Rangel YWLS Jarvis \u0026 Munguía \u0026 Salcedo \u0026 Macías Candelaria"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2943039,
+                "personId": 116339,
+                "name": "Ashlee Almanza",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236308,
+            "flight": 1,
+            "room": "316",
+            "affEntry": {
+              "id": 7531120,
+              "name": "Martin Weiss Wiley \u0026 Calvillo \u0026 Saldivar"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7530757,
+              "name": "W.E. Greiner Exploratory Tejeda \u0026 Segura \u0026 Marroquín"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2918132,
+                "personId": 809148,
+                "name": "Melchor Berger",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236310,
+            "flight": 1,
+            "room": "318",
+            "affEntry": {
+              "id": 7568407,
+              "name": "Young Women's STEAM Bartlett \u0026 Bennett \u0026 Warner \u0026 Graham"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7536141,
+              "name": "BOMLA Newton \u0026 Oconnor \u0026 Marquez \u0026 Negrón-Burgos"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2937767,
+                "personId": 3906651,
+                "name": "Clotilde Nereida Klein",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236303,
+            "flight": 1,
+            "room": "319",
+            "affEntry": {
+              "id": 7530756,
+              "name": "W.E. Greiner Exploratory Saldivar \u0026 Lawson \u0026 Segura \u0026 Jimene"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7532624,
+              "name": "Adelle Turner Marks \u0026 Estévez \u0026 Hobbs \u0026 Rhodes"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2921747,
+                "personId": 477739,
+                "name": "Carlota Piña",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236292,
+            "flight": 1,
+            "room": "320",
+            "affEntry": {
+              "id": 7532745,
+              "name": "Solar Prep for Girls Montero \u0026 Hahn \u0026 Weaver"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7530759,
+              "name": "W.E. Greiner Exploratory Fitzpatrick \u0026 Calvillo \u0026 Zarate"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2943111,
+                "personId": 115949,
+                "name": "Dave Daugherty",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236280,
+            "flight": 1,
+            "room": "321",
+            "affEntry": {
+              "id": 7545845,
+              "name": "Alex Sanger Prep Casas \u0026 Becker \u0026 Bright"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7534215,
+              "name": "Seagoville Segura \u0026 Potts \u0026 Baca \u0026 Burton"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2937753,
+                "personId": 2264885,
+                "name": "Lauren Mota",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236304,
+            "flight": 1,
+            "room": "322",
+            "affEntry": {
+              "id": 7550117,
+              "name": "Billy Earl Dade Calhoun \u0026 Marquez \u0026 Bowers"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7549851,
+              "name": "Gabe P. Allen Haas \u0026 Galindo \u0026 Padilla"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2937765,
+                "personId": 3639637,
+                "name": "Rodney Colon",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236293,
+            "flight": 1,
+            "room": "324",
+            "affEntry": {
+              "id": 7550111,
+              "name": "Billy Earl Dade Gallardo \u0026 Dickson \u0026 Cordero"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7568589,
+              "name": "Mata Montessori Stevens \u0026 Moya \u0026 Black Tórrez"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2921746,
+                "personId": 306682,
+                "name": "Loida Gallagher",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236302,
+            "flight": 1,
+            "room": "328",
+            "affEntry": {
+              "id": 7551582,
+              "name": "Reilly Jaimes \u0026 Gaines \u0026 Conrad 2"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7532200,
+              "name": "Tom C Gooch Cook \u0026 Mccann \u0026 Peralta \u0026 Casares"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2938664,
+                "personId": 6987654,
+                "name": "Noelia Arnold",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236311,
+            "flight": 1,
+            "room": "332",
+            "affEntry": {
+              "id": 7549849,
+              "name": "Gabe P. Allen Carney \u0026 Valenzuela \u0026 Shah"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7530758,
+              "name": "W.E. Greiner Exploratory Benson \u0026 Apodaca \u0026 Villaseñor \u0026 Zarate"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2942385,
+                "personId": 6109116,
+                "name": "Nicanor Madden-Shaffer",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236291,
+            "flight": 1,
+            "room": "333",
+            "affEntry": {
+              "id": 7535257,
+              "name": "L.L. Hotchkiss Bruce \u0026 Pizarro Rosario \u0026 Estévez \u0026 Haro-Bar"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7546190,
+              "name": "Mata Montessori Arreola Salcido \u0026 Salcido \u0026 Fonseca \u0026 Stephens"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2942384,
+                "personId": 8231320,
+                "name": "Domingo Hatfield",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236284,
+            "flight": 1,
+            "room": "335",
+            "affEntry": {
+              "id": 7599226,
+              "name": "W.H. Gaston Benton \u0026 Kline \u0026 Salcido Saldivar \u0026 Salgado \u0026 Te"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7537696,
+              "name": "John Lewis School of Social Justice Hanna \u0026 Hogan \u0026 Bird"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2943082,
+                "personId": 376899,
+                "name": "Nicolasa Murphy",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236294,
+            "flight": 1,
+            "room": "336",
+            "affEntry": {
+              "id": 7545735,
+              "name": "Henry W Longfellow Estévez \u0026 Hogan \u0026 Zamora"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7532741,
+              "name": "Solar Prep for Girls Willis \u0026 Mcmillan \u0026 Higgins \u0026 Navarrete \u0026 Wi"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2925666,
+                "personId": 176147,
+                "name": "Luís Angélica",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236297,
+            "flight": 1,
+            "room": "337",
+            "affEntry": {
+              "id": 7529305,
+              "name": "BOMLA Lester \u0026 Moon \u0026 Marroquín"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7541686,
+              "name": "Irma Rangel YWLS Horn \u0026 Spears \u0026 Salcedo"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2921759,
+                "personId": 458497,
+                "name": "Adelina Le",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236289,
+            "flight": 1,
+            "room": "339",
+            "affEntry": {
+              "id": 7532202,
+              "name": "Tom C Gooch Yang \u0026 Whitehead \u0026 Caballero \u0026 Zambrano"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7563077,
+              "name": "Seagoville Mccarthy \u0026 Bowers \u0026 Salcido \u0026 Cohen \u0026 Luevano"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2937751,
+                "personId": 4414235,
+                "name": "Joann Salinas",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236309,
+            "flight": 1,
+            "room": "341",
+            "affEntry": {
+              "id": 7542396,
+              "name": "PL Prep at JW Ray Rios \u0026 Saldivar \u0026 Kramer"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7549387,
+              "name": "Henry W Longfellow Kari \u0026 Hawkins \u0026 Bowers \u0026 Mooney \u0026 Gutiérrez Sil"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2921694,
+                "personId": 522189,
+                "name": "Andres Lin",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236290,
+            "flight": 1,
+            "room": "342",
+            "affEntry": {
+              "id": 7549853,
+              "name": "Gabe P. Allen Peralta \u0026 Lucero \u0026 Haynes"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7548782,
+              "name": "YMLA at Florence Hoffman \u0026 Aranda \u0026 Gilmore"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2939012,
+                "personId": 513938,
+                "name": "Darren Nelson",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236283,
+            "flight": 1,
+            "room": "343",
+            "affEntry": {
+              "id": 7600368,
+              "name": "Irma Rangel YWLS Pérez Holguín \u0026 Zambrano \u0026 Zambrano"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7543742,
+              "name": "Benjamin Franklin Peralta \u0026 Proctor \u0026 Navarrete \u0026 Garibay \u0026 Char"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2939073,
+                "personId": 477921,
+                "name": "Omotayo Morse",
+                "started": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "CAD",
+        "number": 4,
+        "flighted": false,
+        "startTime": "1:45PM",
+        "pairings": [
+          {
+            "sectionId": 9236059,
+            "flight": 1,
+            "room": "102",
+            "affEntry": {
+              "id": 7568301,
+              "name": "Harry Stone Montessori Conrado \u0026 Reilly"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7529607,
+              "name": "Rosemont Barrett"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2940762,
+                "personId": 784886,
+                "name": "Macaria Casas",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236062,
+            "flight": 1,
+            "room": "105",
+            "affEntry": {
+              "id": 7568316,
+              "name": "Harry Stone Montessori Saldivar \u0026 Velasco"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7529568,
+              "name": "Rosemont Mcknight \u0026 Magaña"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2921751,
+                "personId": 239460,
+                "name": "Bethany Salomón Stokes",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236065,
+            "flight": 1,
+            "room": "106",
+            "affEntry": {
+              "id": 7608596,
+              "name": "West Dallas Fitzpatrick \u0026 Schneider"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7529592,
+              "name": "Rosemont Carreón \u0026 Orosco"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2939014,
+                "personId": 830927,
+                "name": "Soledad Donovan",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236056,
+            "flight": 1,
+            "room": "109",
+            "affEntry": {
+              "id": 7568303,
+              "name": "Harry Stone Montessori Terán \u0026 Weeks"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7608597,
+              "name": "West Dallas Rowe \u0026 Prince"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2925656,
+                "personId": 277684,
+                "name": "Sonya Cardenas",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236060,
+            "flight": 1,
+            "room": "112",
+            "affEntry": {
+              "id": 7608599,
+              "name": "West Dallas Navarrete \u0026 Greg"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7545951,
+              "name": "Royce West Leadership Flórez \u0026 Fitzgerald"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2941431,
+                "personId": 477348,
+                "name": "Rebeca Armas",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236057,
+            "flight": 1,
+            "room": "113",
+            "affEntry": {
+              "id": 7608593,
+              "name": "West Dallas Fitzpatrick \u0026 Maddox"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7529563,
+              "name": "Rosemont Webster \u0026 Lemus"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2921752,
+                "personId": 145683,
+                "name": "Nichole Carson",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236064,
+            "flight": 1,
+            "room": "114",
+            "affEntry": {
+              "id": 7545945,
+              "name": "Royce West Leadership Zambrano"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7608598,
+              "name": "West Dallas Mccann \u0026 Godoy"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2939067,
+                "personId": 160180,
+                "name": "Darrell Forbes",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236067,
+            "flight": 1,
+            "room": "115",
+            "affEntry": {
+              "id": 7545943,
+              "name": "Royce West Leadership Loya \u0026 Ritter"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7568314,
+              "name": "Harry Stone Montessori Collazo \u0026 Faulkner"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2921776,
+                "personId": 135971,
+                "name": "Walter Peralta",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236058,
+            "flight": 1,
+            "room": "118",
+            "affEntry": {
+              "id": 7529585,
+              "name": "Rosemont Sánchez \u0026 Mascareñas Casas"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7608602,
+              "name": "West Dallas Segura \u0026 Navarrete"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2939066,
+                "personId": 950361,
+                "name": "Travis Lowe",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236066,
+            "flight": 1,
+            "room": "119",
+            "affEntry": {
+              "id": 7530843,
+              "name": "West Dallas Cortés \u0026 Benton"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7568310,
+              "name": "Harry Stone Montessori Anunciación \u0026 Mayorga"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2925654,
+                "personId": 692678,
+                "name": "Tomasa Donovan",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236061,
+            "flight": 1,
+            "room": "138",
+            "affEntry": {
+              "id": 7529650,
+              "name": "Seagoville Romo \u0026 Quiñones Manzanares"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7549228,
+              "name": "Judge Louis A. Bedford Donovan \u0026 Fitzpatrick"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2921749,
+                "personId": 608759,
+                "name": "Vito Cardenas",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236063,
+            "flight": 1,
+            "room": null,
+            "affEntry": {
+              "id": 7568307,
+              "name": "Harry Stone Montessori Browning \u0026 Sevilla"
+            },
+            "affResult": "BYE",
+            "negEntry": null,
+            "negResult": null,
+            "judges": null
+          }
+        ]
+      },
+      {
+        "name": "Open Policy",
+        "number": 4,
+        "flighted": false,
+        "startTime": "1:45PM",
+        "pairings": [
+          {
+            "sectionId": 9236052,
+            "flight": 1,
+            "room": "A223",
+            "affEntry": {
+              "id": 7536314,
+              "name": "W.B. Travis Puga"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7541100,
+              "name": "Sudie L. Williams TAG Good \u0026 Cross"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2921689,
+                "personId": 59457,
+                "name": "Anabel Sepúlveda",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236055,
+            "flight": 1,
+            "room": "A224",
+            "affEntry": {
+              "id": 7536307,
+              "name": "W.B. Travis Kaiser \u0026 Hess"
+            },
+            "affResult": "LOSS",
+            "negEntry": {
+              "id": 7541093,
+              "name": "Sudie L. Williams TAG Fuller \u0026 Blevins"
+            },
+            "negResult": "WIN",
+            "judges": [
+              {
+                "id": 2926683,
+                "personId": 379398,
+                "name": "Samanta Maynard",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236054,
+            "flight": 1,
+            "room": "A225",
+            "affEntry": {
+              "id": 7545962,
+              "name": "Solar Prep for Boys Robbins \u0026 Newman"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7541087,
+              "name": "Sudie L. Williams TAG Gates \u0026 Duke"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2943050,
+                "personId": 787295,
+                "name": "Silvano Valentín",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236053,
+            "flight": 1,
+            "room": "A226",
+            "affEntry": {
+              "id": 7536304,
+              "name": "W.B. Travis Howe"
+            },
+            "affResult": "WIN",
+            "negEntry": {
+              "id": 7545971,
+              "name": "Solar Prep for Boys Roque \u0026 Zambrano"
+            },
+            "negResult": "LOSS",
+            "judges": [
+              {
+                "id": 2926285,
+                "personId": 752479,
+                "name": "Jim Atkins",
+                "started": true
+              }
+            ]
+          },
+          {
+            "sectionId": 9236051,
+            "flight": 1,
+            "room": null,
+            "affEntry": {
+              "id": 7545967,
+              "name": "Solar Prep for Boys Echeverría \u0026 Strickland"
+            },
+            "affResult": "BYE",
+            "negEntry": null,
+            "negResult": null,
+            "judges": null
+          }
+        ]
+      }
+    ]
+  },
+  "schoolsStatus": {
+    "name": "DUDA Middle School Tournament 2",
+    "updateTime": "2026-12-17 7:21PM",
+    "schoolsStatus": [
+      {
+        "id": 154919,
+        "schoolName": "Adelle Turner",
+        "checkedIn": true
+      },
+      {
+        "id": 46906,
+        "schoolName": "Alex Sanger Prep",
+        "checkedIn": true
+      },
+      {
+        "id": 40776,
+        "schoolName": "Ann Richards STEAM",
+        "checkedIn": false
+      },
+      {
+        "id": 82080,
+        "schoolName": "BOMLA MS",
+        "checkedIn": true
+      },
+      {
+        "id": 41176,
+        "schoolName": "Benjamin Franklin Academy",
+        "checkedIn": true
+      },
+      {
+        "id": 53016,
+        "schoolName": "Billy Earl Dade",
+        "checkedIn": true
+      },
+      {
+        "id": 150509,
+        "schoolName": "Charles A. Gill Elementary School",
+        "checkedIn": true
+      },
+      {
+        "id": 40536,
+        "schoolName": "DESA",
+        "checkedIn": true
+      },
+      {
+        "id": 44290,
+        "schoolName": "Dealey",
+        "checkedIn": true
+      },
+      {
+        "id": 135030,
+        "schoolName": "Downtown Montessori",
+        "checkedIn": true
+      },
+      {
+        "id": 42181,
+        "schoolName": "E.D. Walker Middle School",
+        "checkedIn": false
+      },
+      {
+        "id": 154620,
+        "schoolName": "Gabe P. Allen Middle",
+        "checkedIn": true
+      },
+      {
+        "id": 132355,
+        "schoolName": "George H.W. Bush MS",
+        "checkedIn": true
+      },
+      {
+        "id": 47043,
+        "schoolName": "Harry Stone Montessori Academy",
+        "checkedIn": true
+      },
+      {
+        "id": 46962,
+        "schoolName": "Henry W Longfellow",
+        "checkedIn": true
+      },
+      {
+        "id": 44756,
+        "schoolName": "Irma Rangel YWLS (MS)",
+        "checkedIn": true
+      },
+      {
+        "id": 41600,
+        "schoolName": "JL Long Middle School",
+        "checkedIn": true
+      },
+      {
+        "id": 79318,
+        "schoolName": "Jesus Moroles",
+        "checkedIn": false
+      },
+      {
+        "id": 44553,
+        "schoolName": "John Lewis School of Social Justice",
+        "checkedIn": true
+      },
+      {
+        "id": 118094,
+        "schoolName": "Judge Louis A. Bedford",
+        "checkedIn": true
+      },
+      {
+        "id": 150401,
+        "schoolName": "L.L. Hotchkiss",
+        "checkedIn": true
+      },
+      {
+        "id": 118146,
+        "schoolName": "Martin Weiss MS",
+        "checkedIn": true
+      },
+      {
+        "id": 46460,
+        "schoolName": "Mata Montessori (MS)",
+        "checkedIn": true
+      },
+      {
+        "id": 147693,
+        "schoolName": "Montessori Academy at Onesimo Hernandez",
+        "checkedIn": false
+      },
+      {
+        "id": 40964,
+        "schoolName": "PL Prep at JW Ray",
+        "checkedIn": true
+      },
+      {
+        "id": 46495,
+        "schoolName": "Raul Quintanilla MS",
+        "checkedIn": true
+      },
+      {
+        "id": 125306,
+        "schoolName": "Reilly Elementary",
+        "checkedIn": true
+      },
+      {
+        "id": 40758,
+        "schoolName": "Rosemont MS",
+        "checkedIn": true
+      },
+      {
+        "id": 41456,
+        "schoolName": "Royce West Leadership Academy",
+        "checkedIn": true
+      },
+      {
+        "id": 47031,
+        "schoolName": "STAG in Pleasant Grove",
+        "checkedIn": true
+      },
+      {
+        "id": 135062,
+        "schoolName": "Seagoville Elementary School",
+        "checkedIn": true
+      },
+      {
+        "id": 132106,
+        "schoolName": "Seagoville Middle School",
+        "checkedIn": true
+      },
+      {
+        "id": 118026,
+        "schoolName": "Solar Prep for Boys",
+        "checkedIn": true
+      },
+      {
+        "id": 79316,
+        "schoolName": "Solar Prep for Girls",
+        "checkedIn": true
+      },
+      {
+        "id": 46499,
+        "schoolName": "Sudie L. Williams TAG",
+        "checkedIn": true
+      },
+      {
+        "id": 154943,
+        "schoolName": "Tom C Gooch Elementary",
+        "checkedIn": true
+      },
+      {
+        "id": 110481,
+        "schoolName": "Trinity Heights TAG",
+        "checkedIn": false
+      },
+      {
+        "id": 41359,
+        "schoolName": "W.B. Travis Middle School",
+        "checkedIn": true
+      },
+      {
+        "id": 79416,
+        "schoolName": "W.E. Greiner Exploratory",
+        "checkedIn": true
+      },
+      {
+        "id": 40684,
+        "schoolName": "W.H. Gaston Middle School",
+        "checkedIn": true
+      },
+      {
+        "id": 147646,
+        "schoolName": "West Dallas Junior High",
+        "checkedIn": true
+      },
+      {
+        "id": 47562,
+        "schoolName": "YMLA at Florence",
+        "checkedIn": true
+      },
+      {
+        "id": 47531,
+        "schoolName": "Young Women's STEAM (MS)",
+        "checkedIn": true
+      }
+    ]
+  },
+  "eventSchoolCounts": {
+    "name": "DUDA Middle School Tournament 2",
+    "events": [
+      {
+        "id": 401171,
+        "name": "Advanced Policy",
+        "entryCount": 13,
+        "studentCount": 25,
+        "schools": [
+          {
+            "id": 40536,
+            "name": "DESA",
+            "entryCount": 2,
+            "studentCount": 4
+          },
+          {
+            "id": 41600,
+            "name": "JL Long Middle School",
+            "entryCount": 1,
+            "studentCount": 1
+          },
+          {
+            "id": 47031,
+            "name": "STAG in Pleasant Grove",
+            "entryCount": 1,
+            "studentCount": 2
+          },
+          {
+            "id": 118026,
+            "name": "Solar Prep for Boys",
+            "entryCount": 3,
+            "studentCount": 6
+          },
+          {
+            "id": 46499,
+            "name": "Sudie L. Williams TAG",
+            "entryCount": 1,
+            "studentCount": 2
+          },
+          {
+            "id": 41359,
+            "name": "W.B. Travis Middle School",
+            "entryCount": 5,
+            "studentCount": 10
+          }
+        ]
+      },
+      {
+        "id": 401172,
+        "name": "Advanced WS Debate",
+        "entryCount": 21,
+        "studentCount": 71,
+        "schools": [
+          {
+            "id": 46906,
+            "name": "Alex Sanger Prep",
+            "entryCount": 3,
+            "studentCount": 9
+          },
+          {
+            "id": 82080,
+            "name": "BOMLA MS",
+            "entryCount": 1,
+            "studentCount": 3
+          },
+          {
+            "id": 44290,
+            "name": "Dealey",
+            "entryCount": 1,
+            "studentCount": 3
+          },
+          {
+            "id": 135030,
+            "name": "Downtown Montessori",
+            "entryCount": 1,
+            "studentCount": 5
+          },
+          {
+            "id": 46962,
+            "name": "Henry W Longfellow",
+            "entryCount": 2,
+            "studentCount": 8
+          },
+          {
+            "id": 44756,
+            "name": "Irma Rangel YWLS (MS)",
+            "entryCount": 4,
+            "studentCount": 14
+          },
+          {
+            "id": 46460,
+            "name": "Mata Montessori (MS)",
+            "entryCount": 1,
+            "studentCount": 3
+          },
+          {
+            "id": 46495,
+            "name": "Raul Quintanilla MS",
+            "entryCount": 1,
+            "studentCount": 4
+          },
+          {
+            "id": 79316,
+            "name": "Solar Prep for Girls",
+            "entryCount": 7,
+            "studentCount": 22
+          }
+        ]
+      },
+      {
+        "id": 401173,
+        "name": "Beginner Policy",
+        "entryCount": 42,
+        "studentCount": 80,
+        "schools": [
+          {
+            "id": 82080,
+            "name": "BOMLA MS",
+            "entryCount": 3,
+            "studentCount": 6
+          },
+          {
+            "id": 40536,
+            "name": "DESA",
+            "entryCount": 5,
+            "studentCount": 10
+          },
+          {
+            "id": 44290,
+            "name": "Dealey",
+            "entryCount": 1,
+            "studentCount": 1
+          },
+          {
+            "id": 132355,
+            "name": "George H.W. Bush MS",
+            "entryCount": 4,
+            "studentCount": 8
+          },
+          {
+            "id": 44756,
+            "name": "Irma Rangel YWLS (MS)",
+            "entryCount": 5,
+            "studentCount": 10
+          },
+          {
+            "id": 41600,
+            "name": "JL Long Middle School",
+            "entryCount": 2,
+            "studentCount": 4
+          },
+          {
+            "id": 40964,
+            "name": "PL Prep at JW Ray",
+            "entryCount": 1,
+            "studentCount": 2
+          },
+          {
+            "id": 125306,
+            "name": "Reilly Elementary",
+            "entryCount": 2,
+            "studentCount": 4
+          },
+          {
+            "id": 47031,
+            "name": "STAG in Pleasant Grove",
+            "entryCount": 9,
+            "studentCount": 18
+          },
+          {
+            "id": 118026,
+            "name": "Solar Prep for Boys",
+            "entryCount": 2,
+            "studentCount": 4
+          },
+          {
+            "id": 41359,
+            "name": "W.B. Travis Middle School",
+            "entryCount": 7,
+            "studentCount": 12
+          },
+          {
+            "id": 79416,
+            "name": "W.E. Greiner Exploratory",
+            "entryCount": 1,
+            "studentCount": 1
+          }
+        ]
+      },
+      {
+        "id": 401174,
+        "name": "Beginning WS Debate",
+        "entryCount": 64,
+        "studentCount": 232,
+        "schools": [
+          {
+            "id": 154919,
+            "name": "Adelle Turner",
+            "entryCount": 1,
+            "studentCount": 4
+          },
+          {
+            "id": 46906,
+            "name": "Alex Sanger Prep",
+            "entryCount": 2,
+            "studentCount": 6
+          },
+          {
+            "id": 82080,
+            "name": "BOMLA MS",
+            "entryCount": 3,
+            "studentCount": 10
+          },
+          {
+            "id": 41176,
+            "name": "Benjamin Franklin Academy",
+            "entryCount": 3,
+            "studentCount": 15
+          },
+          {
+            "id": 53016,
+            "name": "Billy Earl Dade",
+            "entryCount": 3,
+            "studentCount": 9
+          },
+          {
+            "id": 150509,
+            "name": "Charles A. Gill Elementary School",
+            "entryCount": 1,
+            "studentCount": 3
+          },
+          {
+            "id": 154620,
+            "name": "Gabe P. Allen Middle",
+            "entryCount": 3,
+            "studentCount": 9
+          },
+          {
+            "id": 46962,
+            "name": "Henry W Longfellow",
+            "entryCount": 3,
+            "studentCount": 14
+          },
+          {
+            "id": 44756,
+            "name": "Irma Rangel YWLS (MS)",
+            "entryCount": 5,
+            "studentCount": 18
+          },
+          {
+            "id": 44553,
+            "name": "John Lewis School of Social Justice",
+            "entryCount": 1,
+            "studentCount": 3
+          },
+          {
+            "id": 150401,
+            "name": "L.L. Hotchkiss",
+            "entryCount": 1,
+            "studentCount": 4
+          },
+          {
+            "id": 118146,
+            "name": "Martin Weiss MS",
+            "entryCount": 2,
+            "studentCount": 6
+          },
+          {
+            "id": 46460,
+            "name": "Mata Montessori (MS)",
+            "entryCount": 4,
+            "studentCount": 14
+          },
+          {
+            "id": 40964,
+            "name": "PL Prep at JW Ray",
+            "entryCount": 3,
+            "studentCount": 9
+          },
+          {
+            "id": 46495,
+            "name": "Raul Quintanilla MS",
+            "entryCount": 1,
+            "studentCount": 5
+          },
+          {
+            "id": 125306,
+            "name": "Reilly Elementary",
+            "entryCount": 2,
+            "studentCount": 6
+          },
+          {
+            "id": 135062,
+            "name": "Seagoville Elementary School",
+            "entryCount": 2,
+            "studentCount": 10
+          },
+          {
+            "id": 132106,
+            "name": "Seagoville Middle School",
+            "entryCount": 3,
+            "studentCount": 11
+          },
+          {
+            "id": 118026,
+            "name": "Solar Prep for Boys",
+            "entryCount": 2,
+            "studentCount": 6
+          },
+          {
+            "id": 79316,
+            "name": "Solar Prep for Girls",
+            "entryCount": 5,
+            "studentCount": 18
+          },
+          {
+            "id": 154943,
+            "name": "Tom C Gooch Elementary",
+            "entryCount": 3,
+            "studentCount": 12
+          },
+          {
+            "id": 79416,
+            "name": "W.E. Greiner Exploratory",
+            "entryCount": 4,
+            "studentCount": 14
+          },
+          {
+            "id": 40684,
+            "name": "W.H. Gaston Middle School",
+            "entryCount": 2,
+            "studentCount": 8
+          },
+          {
+            "id": 47562,
+            "name": "YMLA at Florence",
+            "entryCount": 2,
+            "studentCount": 6
+          },
+          {
+            "id": 47531,
+            "name": "Young Women's STEAM (MS)",
+            "entryCount": 3,
+            "studentCount": 12
+          }
+        ]
+      },
+      {
+        "id": 401175,
+        "name": "CAD",
+        "entryCount": 23,
+        "studentCount": 44,
+        "schools": [
+          {
+            "id": 47043,
+            "name": "Harry Stone Montessori Academy",
+            "entryCount": 6,
+            "studentCount": 12
+          },
+          {
+            "id": 118094,
+            "name": "Judge Louis A. Bedford",
+            "entryCount": 1,
+            "studentCount": 2
+          },
+          {
+            "id": 40758,
+            "name": "Rosemont MS",
+            "entryCount": 5,
+            "studentCount": 9
+          },
+          {
+            "id": 41456,
+            "name": "Royce West Leadership Academy",
+            "entryCount": 3,
+            "studentCount": 5
+          },
+          {
+            "id": 132106,
+            "name": "Seagoville Middle School",
+            "entryCount": 1,
+            "studentCount": 2
+          },
+          {
+            "id": 147646,
+            "name": "West Dallas Junior High",
+            "entryCount": 7,
+            "studentCount": 14
+          }
+        ]
+      },
+      {
+        "id": 401176,
+        "name": "Open Policy",
+        "entryCount": 9,
+        "studentCount": 16,
+        "schools": [
+          {
+            "id": 118026,
+            "name": "Solar Prep for Boys",
+            "entryCount": 3,
+            "studentCount": 6
+          },
+          {
+            "id": 46499,
+            "name": "Sudie L. Williams TAG",
+            "entryCount": 3,
+            "studentCount": 6
+          },
+          {
+            "id": 41359,
+            "name": "W.B. Travis Middle School",
+            "entryCount": 3,
+            "studentCount": 4
+          }
+        ]
+      }
+    ]
+  },
+  "schools": [
+    {
+      "id": 154919,
+      "name": "Adelle Turner",
+      "tournamentCount": 1,
+      "studentCount": 6
+    },
+    {
+      "id": 46906,
+      "name": "Alex Sanger Prep",
+      "tournamentCount": 1,
+      "studentCount": 19
+    },
+    {
+      "id": 40776,
+      "name": "Ann Richards STEAM",
+      "tournamentCount": 0,
+      "studentCount": 11
+    },
+    {
+      "id": 82080,
+      "name": "BOMLA MS",
+      "tournamentCount": 1,
+      "studentCount": 19
+    },
+    {
+      "id": 41176,
+      "name": "Benjamin Franklin Academy",
+      "tournamentCount": 1,
+      "studentCount": 15
+    },
+    {
+      "id": 53016,
+      "name": "Billy Earl Dade",
+      "tournamentCount": 1,
+      "studentCount": 12
+    },
+    {
+      "id": 150509,
+      "name": "Charles A. Gill Elementary School",
+      "tournamentCount": 1,
+      "studentCount": 3
+    },
+    {
+      "id": 40536,
+      "name": "DESA",
+      "tournamentCount": 1,
+      "studentCount": 15
+    },
+    {
+      "id": 44290,
+      "name": "Dealey",
+      "tournamentCount": 1,
+      "studentCount": 14
+    },
+    {
+      "id": 135030,
+      "name": "Downtown Montessori",
+      "tournamentCount": 1,
+      "studentCount": 5
+    },
+    {
+      "id": 42181,
+      "name": "E.D. Walker Middle School",
+      "tournamentCount": 0,
+      "studentCount": 6
+    },
+    {
+      "id": 154620,
+      "name": "Gabe P. Allen Middle",
+      "tournamentCount": 1,
+      "studentCount": 12
+    },
+    {
+      "id": 132355,
+      "name": "George H.W. Bush MS",
+      "tournamentCount": 1,
+      "studentCount": 11
+    },
+    {
+      "id": 47043,
+      "name": "Harry Stone Montessori Academy",
+      "tournamentCount": 1,
+      "studentCount": 12
+    },
+    {
+      "id": 46962,
+      "name": "Henry W Longfellow",
+      "tournamentCount": 1,
+      "studentCount": 23
+    },
+    {
+      "id": 44756,
+      "name": "Irma Rangel YWLS (MS)",
+      "tournamentCount": 1,
+      "studentCount": 52
+    },
+    {
+      "id": 41600,
+      "name": "JL Long Middle School",
+      "tournamentCount": 1,
+      "studentCount": 10
+    },
+    {
+      "id": 79318,
+      "name": "Jesus Moroles",
+      "tournamentCount": 0,
+      "studentCount": 7
+    },
+    {
+      "id": 44553,
+      "name": "John Lewis School of Social Justice",
+      "tournamentCount": 1,
+      "studentCount": 3
+    },
+    {
+      "id": 118094,
+      "name": "Judge Louis A. Bedford",
+      "tournamentCount": 1,
+      "studentCount": 10
+    },
+    {
+      "id": 150401,
+      "name": "L.L. Hotchkiss",
+      "tournamentCount": 1,
+      "studentCount": 5
+    },
+    {
+      "id": 118146,
+      "name": "Martin Weiss MS",
+      "tournamentCount": 1,
+      "studentCount": 6
+    },
+    {
+      "id": 46460,
+      "name": "Mata Montessori (MS)",
+      "tournamentCount": 1,
+      "studentCount": 17
+    },
+    {
+      "id": 147693,
+      "name": "Montessori Academy at Onesimo Hernandez",
+      "tournamentCount": 0,
+      "studentCount": 8
+    },
+    {
+      "id": 40964,
+      "name": "PL Prep at JW Ray",
+      "tournamentCount": 1,
+      "studentCount": 12
+    },
+    {
+      "id": 46495,
+      "name": "Raul Quintanilla MS",
+      "tournamentCount": 1,
+      "studentCount": 10
+    },
+    {
+      "id": 125306,
+      "name": "Reilly Elementary",
+      "tournamentCount": 1,
+      "studentCount": 10
+    },
+    {
+      "id": 40758,
+      "name": "Rosemont MS",
+      "tournamentCount": 1,
+      "studentCount": 13
+    },
+    {
+      "id": 41456,
+      "name": "Royce West Leadership Academy",
+      "tournamentCount": 1,
+      "studentCount": 6
+    },
+    {
+      "id": 47031,
+      "name": "STAG in Pleasant Grove",
+      "tournamentCount": 1,
+      "studentCount": 25
+    },
+    {
+      "id": 135062,
+      "name": "Seagoville Elementary School",
+      "tournamentCount": 1,
+      "studentCount": 10
+    },
+    {
+      "id": 132106,
+      "name": "Seagoville Middle School",
+      "tournamentCount": 1,
+      "studentCount": 13
+    },
+    {
+      "id": 118026,
+      "name": "Solar Prep for Boys",
+      "tournamentCount": 1,
+      "studentCount": 27
+    },
+    {
+      "id": 79316,
+      "name": "Solar Prep for Girls",
+      "tournamentCount": 1,
+      "studentCount": 41
+    },
+    {
+      "id": 46499,
+      "name": "Sudie L. Williams TAG",
+      "tournamentCount": 1,
+      "studentCount": 8
+    },
+    {
+      "id": 154943,
+      "name": "Tom C Gooch Elementary",
+      "tournamentCount": 1,
+      "studentCount": 12
+    },
+    {
+      "id": 110481,
+      "name": "Trinity Heights TAG",
+      "tournamentCount": 0,
+      "studentCount": 14
+    },
+    {
+      "id": 41359,
+      "name": "W.B. Travis Middle School",
+      "tournamentCount": 1,
+      "studentCount": 26
+    },
+    {
+      "id": 79416,
+      "name": "W.E. Greiner Exploratory",
+      "tournamentCount": 1,
+      "studentCount": 16
+    },
+    {
+      "id": 40684,
+      "name": "W.H. Gaston Middle School",
+      "tournamentCount": 1,
+      "studentCount": 11
+    },
+    {
+      "id": 147646,
+      "name": "West Dallas Junior High",
+      "tournamentCount": 1,
+      "studentCount": 14
+    },
+    {
+      "id": 47562,
+      "name": "YMLA at Florence",
+      "tournamentCount": 1,
+      "studentCount": 14
+    },
+    {
+      "id": 47531,
+      "name": "Young Women's STEAM (MS)",
+      "tournamentCount": 1,
+      "studentCount": 12
+    }
+  ],
+  "events": [
+    {
+      "id": 401172,
+      "name": "Advanced WS Debate",
+      "speakerAwardsCount": 70,
+      "entryAwardsCount": 21
+    },
+    {
+      "id": 401174,
+      "name": "Beginning WS Debate",
+      "speakerAwardsCount": 213,
+      "entryAwardsCount": 64
+    },
+    {
+      "id": 401171,
+      "name": "Advanced Policy",
+      "speakerAwardsCount": 25,
+      "entryAwardsCount": 13
+    },
+    {
+      "id": 401173,
+      "name": "Beginner Policy",
+      "speakerAwardsCount": 80,
+      "entryAwardsCount": 42
+    },
+    {
+      "id": 401175,
+      "name": "CAD",
+      "speakerAwardsCount": 44,
+      "entryAwardsCount": 23
+    },
+    {
+      "id": 401176,
+      "name": "Open Policy",
+      "speakerAwardsCount": 16,
+      "entryAwardsCount": 9
+    }
+  ],
+  "summary": {
+    "tournamentCount": 1,
+    "roundCount": 336
+  },
+  "pairingsHTMLContains": [
+    "Advanced Policy Round #4 @ 1:45PM",
+    "JL Long Rush",
+    "Advanced WS Debate Round #4 @ 2:15PM",
+    "Raul Quintanilla Zambrano \u0026amp; Montero \u0026amp; Houston \u0026amp; Estévez",
+    "Beginner Policy Round #4 @ 1:45PM",
+    "Reilly Gamez \u0026amp; Golden",
+    "Beginning WS Debate Round #4 @ 2:15PM",
+    "Martin Weiss Malave \u0026amp; Zambrano \u0026amp; Gillespie",
+    "CAD Round #4 @ 1:45PM",
+    "Harry Stone Montessori Conrado \u0026amp; Reilly",
+    "Open Policy Round #4 @ 1:45PM",
+    "W.B. Travis Puga"
+  ],
+  "statusHTMLContains": [
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eAdelle Turner\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eAlex Sanger Prep\u003c/td\u003e",
+    "\u003ctd style=\"color: red; font-weight: bold;\"\u003eAnn Richards STEAM\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eBOMLA MS\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eBenjamin Franklin Academy\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eBilly Earl Dade\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eCharles A. Gill Elementary School\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eDESA\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eDealey\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eDowntown Montessori\u003c/td\u003e",
+    "\u003ctd style=\"color: red; font-weight: bold;\"\u003eE.D. Walker Middle School\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eGabe P. Allen Middle\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eGeorge H.W. Bush MS\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eHarry Stone Montessori Academy\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eHenry W Longfellow\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eIrma Rangel YWLS (MS)\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eJL Long Middle School\u003c/td\u003e",
+    "\u003ctd style=\"color: red; font-weight: bold;\"\u003eJesus Moroles\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eJohn Lewis School of Social Justice\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eJudge Louis A. Bedford\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eL.L. Hotchkiss\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eMartin Weiss MS\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eMata Montessori (MS)\u003c/td\u003e",
+    "\u003ctd style=\"color: red; font-weight: bold;\"\u003eMontessori Academy at Onesimo Hernandez\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003ePL Prep at JW Ray\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eRaul Quintanilla MS\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eReilly Elementary\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eRosemont MS\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eRoyce West Leadership Academy\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eSTAG in Pleasant Grove\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eSeagoville Elementary School\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eSeagoville Middle School\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eSolar Prep for Boys\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eSolar Prep for Girls\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eSudie L. Williams TAG\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eTom C Gooch Elementary\u003c/td\u003e",
+    "\u003ctd style=\"color: red; font-weight: bold;\"\u003eTrinity Heights TAG\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eW.B. Travis Middle School\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eW.E. Greiner Exploratory\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eW.H. Gaston Middle School\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eWest Dallas Junior High\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eYMLA at Florence\u003c/td\u003e",
+    "\u003ctd style=\"color: green; font-weight: bold;\"\u003eYoung Women\u0026#39;s STEAM (MS)\u003c/td\u003e"
+  ]
+}

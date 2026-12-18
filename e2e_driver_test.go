@@ -27,6 +27,9 @@ import (
 // across all tournaments in the DB, so only the last scenario's wantSummary
 // is checked, once, after every import has run; earlier scenarios' wantSummary
 // fields are ignored when composing a multi-tournament run.
+//
+// With UPDATE_E2E_GOLDENS=1, a scenario that has a goldenFile has its
+// responses written to that file instead of asserted (see e2e_golden_test.go).
 func runScenario(t *testing.T, scenarios ...e2eScenario) {
 	t.Helper()
 	if len(scenarios) == 0 {
@@ -73,27 +76,45 @@ func runScenario(t *testing.T, scenarios ...e2eScenario) {
 	}
 	defer storageClient.Close()
 
+	updating := updatingGoldens()
 	for _, sc := range scenarios {
 		postImport(t, fmt.Sprintf("%s/tournaments/%d/import", appServer.URL, sc.tournamentID))
 
 		var pairings TournamentPairings
 		getJSON(t, fmt.Sprintf("%s/tournaments/%d/pairings/latest", appServer.URL, sc.tournamentID), &pairings)
-		assertDeepEqual(t, "pairings", sc.wantPairings, pairings)
 
 		var status TournamentSchoolsStatus
 		getJSON(t, fmt.Sprintf("%s/tournaments/%d/schools/status", appServer.URL, sc.tournamentID), &status)
-		assertDeepEqual(t, "schools status", sc.wantSchoolsStatus, status)
 
 		var eventSchoolCounts TournamentEventSchoolCounts
 		getJSON(t, fmt.Sprintf("%s/tournaments/%d/events/schools", appServer.URL, sc.tournamentID), &eventSchoolCounts)
-		assertDeepEqual(t, "event school counts", sc.wantEventSchoolCounts, eventSchoolCounts)
 
 		var schools = make([]School, len(sc.wantSchools))
 		getJSON(t, fmt.Sprintf("%s/schools", appServer.URL), &schools)
-		assertDeepEqual(t, "schools", sc.wantSchools, schools)
 
 		var events = make([]Event, len(sc.wantEvents))
 		getJSON(t, fmt.Sprintf("%s/tournaments/%d/events", appServer.URL, sc.tournamentID), &events)
+
+		if updating && sc.goldenFile != "" {
+			// Summary is global, so record its cumulative value after this
+			// import; only the last scenario's is ever asserted.
+			var summary Summary
+			getJSON(t, appServer.URL+"/summary", &summary)
+			writeGolden(t, sc, goldenFile{
+				Pairings:          pairings,
+				SchoolsStatus:     status,
+				EventSchoolCounts: eventSchoolCounts,
+				Schools:           schools,
+				Events:            events,
+				Summary:           summary,
+			}, readGcsBlob(t, ctx, storageClient, "pairings.html"), readGcsBlob(t, ctx, storageClient, "status.html"))
+			continue
+		}
+
+		assertDeepEqual(t, "pairings", sc.wantPairings, pairings)
+		assertDeepEqual(t, "schools status", sc.wantSchoolsStatus, status)
+		assertDeepEqual(t, "event school counts", sc.wantEventSchoolCounts, eventSchoolCounts)
+		assertDeepEqual(t, "schools", sc.wantSchools, schools)
 		assertDeepEqual(t, "events", sc.wantEvents, events)
 
 		pairingsHTML := readGcsBlob(t, ctx, storageClient, "pairings.html")
@@ -111,9 +132,13 @@ func runScenario(t *testing.T, scenarios ...e2eScenario) {
 		}
 	}
 
+	last := scenarios[len(scenarios)-1]
+	if updating && last.goldenFile != "" {
+		return // its summary was just written to its golden file
+	}
 	var summary Summary
 	getJSON(t, appServer.URL+"/summary", &summary)
-	assertDeepEqual(t, "summary", scenarios[len(scenarios)-1].wantSummary, summary)
+	assertDeepEqual(t, "summary", last.wantSummary, summary)
 }
 
 // assertDeepEqual compares got against want and, on mismatch, prints both

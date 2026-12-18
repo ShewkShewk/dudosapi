@@ -164,6 +164,12 @@ behavior (a later import overwriting the previously published pages,
 sequence has its `wantSummary` checked, since summary counts reflect
 everything imported so far, not just that one scenario's own tournament.
 
+Full Tabroom exports (`testdata/e2e/duda_*.json`, `dudaSeasonScenario`) keep
+their expected values in `testdata/e2e/golden/*.want.json` instead of Go
+literals. Regenerate those with `UPDATE_E2E_GOLDENS=1 go test -tags=e2e -run
+TestImportScenarios ./...` only after an *intended* behavior change, and
+review the diff; never regenerate just to make a failing test pass.
+
 Write no new assertion code — `runScenario` and its `assertDeepEqual` helper
 already run every scenario end to end (import → read back pairings/status/
 event-school-counts/summary JSON → check published GCS HTML); only the expected values change per
