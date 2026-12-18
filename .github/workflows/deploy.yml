@@ -63,7 +63,7 @@ jobs:
       - name: Build and push image
         run: |
           gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
-          docker build --provenance=false -t "$IMAGE" .
+          docker build --provenance=false --build-arg VERSION="$GITHUB_SHA" -t "$IMAGE" .
           docker push "$IMAGE"
 
       - name: Deploy to Cloud Run

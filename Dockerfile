@@ -1,4 +1,4 @@
-FROM golang:1.25
+FROM golang:1.26
 
 WORKDIR /app
 
@@ -10,7 +10,10 @@ COPY *.go ./
 
 COPY internal/ ./internal
 
-RUN CGO_ENABLED=0 GOOS=linux go build -o /dudosapi
+# Commit SHA, reported as the service.version telemetry attribute.
+ARG VERSION=dev
+
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags "-X main.version=${VERSION}" -o /dudosapi
 
 EXPOSE 8080
 

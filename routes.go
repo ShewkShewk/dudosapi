@@ -14,6 +14,7 @@ import (
 	"github.com/ShewkShewk/dudosapi/internal/db/sqlc"
 	"github.com/ShewkShewk/tbapi"
 	"github.com/a-h/templ"
+	"github.com/exaring/otelpgx"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -53,7 +54,7 @@ func NewServer(config *Config) (http.Handler, error) {
 	mux.Handle("POST /students/district-ids/sync", handleSyncStudentDistrictIds(tb, queries))
 	mux.Handle("POST /tournaments/{id}/students/district-ids/sync", handleSyncTournamentStudentDistrictIds(tb, queries))
 	mux.Handle("GET /tournaments/{id}/reports/students/active", handleGetTournamentActiveStudents(queries))
-	return mux, nil
+	return instrumentHandler(mux), nil
 }
 
 func handleGetStudentParticipationAwards(queries *sqlc.Queries) http.HandlerFunc {
@@ -267,9 +268,17 @@ func getTabroomApi(config *Config) (*tbapi.TabroomApi, error) {
 }
 
 func getDbExecutor(ctx context.Context, config *Config) (*pgxpool.Pool, error) {
-	conn, err := pgxpool.New(ctx, config.dbConnectionString)
+	poolConfig, err := pgxpool.ParseConfig(config.dbConnectionString)
 	if err != nil {
 		return nil, err
+	}
+	poolConfig.ConnConfig.Tracer = newPgxTracer()
+	conn, err := pgxpool.NewWithConfig(ctx, poolConfig)
+	if err != nil {
+		return nil, err
+	}
+	if err := otelpgx.RecordStats(conn); err != nil {
+		log.Printf("unable to record db pool stats %v", err)
 	}
 	return conn, nil
 }

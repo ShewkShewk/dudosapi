@@ -30,15 +30,55 @@ access, and must stay that way since it runs on PRs.
 - `github-deployer` holds only `run.developer` on the service,
   `artifactregistry.writer` on the `cloud-run-source-deploy` repo, and
   `serviceAccountUser` on the runtime account `dudos-507@`. No project-level roles.
-- **Runtime config is not in the workflow.** The four env vars are Secret Manager
-  references on the service and survive deploys because only the image changes.
-  Change them in Cloud Run, not here.
+- **Runtime config is not in the workflow.** The four app env vars are Secret
+  Manager references on the service, and the `OTEL_*` telemetry vars (see
+  "Telemetry") are set on it too; all survive deploys because only the image
+  changes. Change them in Cloud Run, not here.
+- The image is built with `--build-arg VERSION=<commit SHA>`, which becomes the
+  `service.version` telemetry attribute.
 - The workflow reads `GCP_PROJECT_ID`, `GCP_WIF_PROVIDER` and `GCP_DEPLOYER_SA`
   from the `prod` environment's variables.
 - The Artifact Registry repo has a cleanup policy keeping the 10 most recent
   versions, so only the last ~10 deploys can be rolled back to by image.
 - **Migrations are not run by CI.** Run `./migrate_db.sh prod up` by hand, and
   keep migrations compatible with the code version still serving.
+
+## Telemetry (OpenTelemetry → Grafana Cloud)
+
+`telemetry.go` exports traces and metrics over OTLP/HTTP. It is **off unless
+`OTEL_EXPORTER_OTLP_ENDPOINT` is set**, so local runs and the test suite need no
+configuration and export nothing; `OTEL_SDK_DISABLED=true` turns it off even with
+an endpoint. Everything else is the standard `OTEL_*` variables read by the SDK
+and exporters themselves — don't add custom config for what they already cover:
+
+- `OTEL_EXPORTER_OTLP_ENDPOINT` — Grafana Cloud's OTLP gateway URL.
+- `OTEL_EXPORTER_OTLP_HEADERS` — `Authorization=Basic <base64 instanceID:token>`.
+  A credential: keep it a Secret Manager reference on the service, never in the
+  repo or a GitHub secret.
+- `OTEL_METRIC_EXPORT_INTERVAL` (ms, default 60000), `OTEL_TRACES_SAMPLER`,
+  `OTEL_SERVICE_NAME`, `OTEL_RESOURCE_ATTRIBUTES` as needed.
+
+What is instrumented: every route (`otelhttp`, span name and `http.route` are
+the `ServeMux` pattern, never the raw path), Postgres (`otelpgx`, spans named
+after the sqlc query), the pgx pool stats, Go runtime metrics, and GCS (the
+storage client traces itself once a global provider is set). Tabroom calls are
+**not** traced yet: `tbapi` takes no `context.Context` and offers no transport
+hook.
+
+Deliberate choices, don't undo them without a reason:
+
+- **No global propagator.** Cloud Run's front end injects a `traceparent`
+  sampled at Cloud Trace's rate; honoring it would make the parent-based sampler
+  drop most traces. Every request is a root span.
+- **No per-statement batch spans** (`pgxTracer.TraceBatchQuery` is a no-op). An
+  import queues thousands of inserts; the batch itself is still a span.
+- **SQL parameters are never recorded**, only statement text: parameters carry
+  student names and judge emails, and telemetry leaves GCP. The same goes for
+  any attribute or metric label you add — entry codes and ids are fine.
+- **Graceful shutdown** in `main.go`: on SIGTERM, drain requests, then flush
+  telemetry, inside Cloud Run's 10-second window. With request-based billing,
+  CPU is throttled between requests, so periodic metric exports can lag; the
+  flush on shutdown is what guarantees the last batch arrives.
 
 ## Auth is enforced by Cloud Run IAM, not by this code
 
