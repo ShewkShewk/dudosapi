@@ -24,7 +24,7 @@ type fakeStudentDataGetter struct {
 	calls []int32
 }
 
-func (f *fakeStudentDataGetter) GetStudentData(studentId int) (*tbapi.StudentData, error) {
+func (f *fakeStudentDataGetter) GetStudentData(_ context.Context, studentId int) (*tbapi.StudentData, error) {
 	f.mu.Lock()
 	f.calls = append(f.calls, int32(studentId))
 	f.mu.Unlock()

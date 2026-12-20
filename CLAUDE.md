@@ -61,9 +61,9 @@ and exporters themselves — don't add custom config for what they already cover
 What is instrumented: every route (`otelhttp`, span name and `http.route` are
 the `ServeMux` pattern, never the raw path), Postgres (`otelpgx`, spans named
 after the sqlc query), the pgx pool stats, Go runtime metrics, and GCS (the
-storage client traces itself once a global provider is set). Tabroom calls are
-**not** traced yet: `tbapi` takes no `context.Context` and offers no transport
-hook.
+storage client traces itself once a global provider is set), and Tabroom (`tbapi`
+instruments its own HTTP client with the global providers; pass the request's
+`context.Context` to its methods so its spans nest under the route's).
 
 Deliberate choices, don't undo them without a reason:
 

@@ -3,6 +3,7 @@
 package main
 
 import (
+	"context"
 	"os"
 	"testing"
 	"time"
@@ -37,7 +38,7 @@ func TestFakeTabroomServer(t *testing.T) {
 		t.Fatalf("unable to build tbapi client: %v", err)
 	}
 
-	tournaments, err := api.GetTournaments()
+	tournaments, err := api.GetTournaments(context.Background())
 	if err != nil {
 		t.Fatalf("GetTournaments: %v", err)
 	}
@@ -56,7 +57,7 @@ func TestFakeTabroomServer(t *testing.T) {
 		t.Errorf("GetTournaments: Date = %v, want %v", got.Date, wantDate)
 	}
 
-	data, err := api.GetTournamentData(99001)
+	data, err := api.GetTournamentData(context.Background(), 99001)
 	if err != nil {
 		t.Fatalf("GetTournamentData: %v", err)
 	}

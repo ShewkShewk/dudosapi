@@ -300,7 +300,7 @@ func handleGetTournaments(tb *tbapi.TabroomApi, queries *sqlc.Queries) http.Hand
 		for _, t := range dbtourns {
 			loadedTourns[t.ID] = t.UpdatedTime.String
 		}
-		tbtourns, err := tb.GetTournaments()
+		tbtourns, err := tb.GetTournaments(r.Context())
 		if err != nil {
 			log.Printf("handleGetTournaments error from tbapi GetTournaments: %v", err)
 			w.WriteHeader(http.StatusInternalServerError)
@@ -334,7 +334,7 @@ func handleImportTournament(tb *tbapi.TabroomApi, conn *pgxpool.Pool, queries *s
 			http.Error(w, "invalid tournament id", http.StatusBadRequest)
 			return
 		}
-		tournament, err := tb.GetTournamentData(id)
+		tournament, err := tb.GetTournamentData(r.Context(), id)
 		if err != nil {
 			log.Printf("handleImportTournaments: unable to download tournament %v %v", tournId, err)
 			w.WriteHeader(http.StatusInternalServerError)
