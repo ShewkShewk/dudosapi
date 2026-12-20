@@ -384,7 +384,7 @@ const districtIdSyncConcurrency = 15
 // studentDataGetter is the part of *tbapi.TabroomApi the district id sync uses,
 // so tests can substitute a fake.
 type studentDataGetter interface {
-	GetStudentData(studentId int) (*tbapi.StudentData, error)
+	GetStudentData(ctx context.Context, studentId int) (*tbapi.StudentData, error)
 }
 
 type studentLookup struct {
@@ -454,7 +454,7 @@ func fetchDistrictIdsForSchools(ctx context.Context, tb studentDataGetter, needs
 			if skip || gctx.Err() != nil {
 				return nil
 			}
-			studentData, err := tb.GetStudentData(int(lookup.studentId))
+			studentData, err := tb.GetStudentData(gctx, int(lookup.studentId))
 			mu.Lock()
 			defer mu.Unlock()
 			switch {
