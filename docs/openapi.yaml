@@ -83,7 +83,7 @@ paths:
       tags: [tournaments]
       operationId: deleteTournament
       summary: Delete an imported tournament and everything that belongs to it
-      description: Cascades to the tournament's events, entries, rounds, judges, school check-ins, speaker awards and entry awards. Deleting a tournament that was never imported also succeeds. Published GCS pages are not touched.
+      description: Cascades to the tournament's events, entries, rounds, judges, school check-ins, speaker awards and entry awards. Students with no remaining entries, and schools left with no tournament and no students, are removed too. Deleting a tournament that was never imported also succeeds. Published GCS pages are not touched.
       parameters:
         - $ref: "#/components/parameters/TournamentId"
       responses:
@@ -383,10 +383,12 @@ paths:
       operationId: listSchools
       summary: List every school with its check-in and student counts
       description: |
-        Returns every school in the database, including schools with no
-        remaining tournament (for example, after the only tournament they
-        attended was deleted) - those report `0` for both counts rather than
-        being omitted. Counts are global, not scoped to a single tournament.
+        Returns every school in the database. A school is removed once no
+        imported tournament lists it and it has no students left, so deleting
+        the only tournament it attended normally drops it from this list. A
+        school that is still listed reports `0`, rather than being omitted,
+        for a count with nothing to count. Counts are global, not scoped to a
+        single tournament.
       responses:
         "200":
           description: |
