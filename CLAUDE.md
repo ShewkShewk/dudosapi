@@ -241,6 +241,17 @@ from its binary) are the reason this suite's GCS setup works at all; an
 earlier version of this code used an undocumented internal endpoint instead
 and was corrected.
 
+## Git conventions
+
+- **Use [Conventional Commits](https://www.conventionalcommits.org/)** for every
+  commit message: `<type>[(scope)][!]: <description>`, e.g.
+  `feat(db): add cleanup trigger for schools`. Common types: `feat`, `fix`,
+  `docs`, `test`, `refactor`, `chore`, `ci`.
+- **`git add` every file you create**, by path, as soon as it is created, so new
+  files are not left untracked and missed from a commit. The exceptions are
+  scratch files and anything that must never be committed (see "Local
+  development"). Staging is not committing: still commit only when asked.
+
 ## Local development
 
 `.env` supplies config through `godotenv/autoload` (blank-imported in `main.go`),
