@@ -381,6 +381,19 @@ func (q *Queries) GetPairingsWithBallots(ctx context.Context, dollar_1 []int32) 
 	return items, nil
 }
 
+const getSchool = `-- name: GetSchool :one
+SELECT id, name
+FROM schools
+WHERE id = $1
+`
+
+func (q *Queries) GetSchool(ctx context.Context, id int32) (School, error) {
+	row := q.db.QueryRow(ctx, getSchool, id)
+	var i School
+	err := row.Scan(&i.ID, &i.Name)
+	return i, err
+}
+
 const getSchoolStatus = `-- name: GetSchoolStatus :many
 SELECT s.id       AS school_id,
        s.name     AS school_name,
@@ -407,6 +420,57 @@ func (q *Queries) GetSchoolStatus(ctx context.Context, tournamentID int32) ([]Ge
 	for rows.Next() {
 		var i GetSchoolStatusRow
 		if err := rows.Scan(&i.SchoolID, &i.SchoolName, &i.CheckedIn); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const getSchoolStudents = `-- name: GetSchoolStudents :many
+SELECT students.id,
+       students.first_name,
+       students.middle_name,
+       students.last_name,
+       students.grad_year,
+       student_metadata.metadata
+FROM students
+         LEFT JOIN student_metadata ON student_metadata.id = students.id
+WHERE students.school_id = $1
+ORDER BY students.last_name, students.first_name, students.id
+`
+
+type GetSchoolStudentsRow struct {
+	ID         int32
+	FirstName  string
+	MiddleName string
+	LastName   string
+	GradYear   int32
+	Metadata   []byte
+}
+
+// Every stored student of the school, whether or not they have an active entry.
+// metadata is NULL when there is none.
+func (q *Queries) GetSchoolStudents(ctx context.Context, schoolID pgtype.Int4) ([]GetSchoolStudentsRow, error) {
+	rows, err := q.db.Query(ctx, getSchoolStudents, schoolID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []GetSchoolStudentsRow
+	for rows.Next() {
+		var i GetSchoolStudentsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.FirstName,
+			&i.MiddleName,
+			&i.LastName,
+			&i.GradYear,
+			&i.Metadata,
+		); err != nil {
 			return nil, err
 		}
 		items = append(items, i)

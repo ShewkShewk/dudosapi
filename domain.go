@@ -1,5 +1,7 @@
 package main
 
+import "encoding/json"
+
 type Tournament struct {
 	Id          int    `json:"id"`
 	Date        string `json:"date"`
@@ -97,6 +99,17 @@ type School struct {
 	Name            string `json:"name"`
 	TournamentCount int    `json:"tournamentCount"`
 	StudentCount    int    `json:"studentCount"`
+}
+
+type SchoolStudent struct {
+	TabroomId  int32  `json:"tabroomId"`
+	FirstName  string `json:"firstName"`
+	MiddleName string `json:"middleName"`
+	LastName   string `json:"lastName"`
+	GradYear   int32  `json:"gradYear"`
+	// Metadata is the whole metadata document, district id included, or null if
+	// none is stored.
+	Metadata json.RawMessage `json:"metadata"`
 }
 
 type Event struct {
