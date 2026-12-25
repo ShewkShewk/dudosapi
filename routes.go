@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"log"
 	"net/http"
 	"strconv"
@@ -54,6 +55,8 @@ func NewServer(config *Config) (http.Handler, error) {
 	mux.Handle("POST /students/district-ids/sync", handleSyncStudentDistrictIds(tb, queries))
 	mux.Handle("POST /tournaments/{id}/students/district-ids/sync", handleSyncTournamentStudentDistrictIds(tb, queries))
 	mux.Handle("GET /tournaments/{id}/reports/students/active", handleGetTournamentActiveStudents(queries))
+	mux.Handle("GET /students/{id}/metadata", handleGetStudentMetadata(queries))
+	mux.Handle("PATCH /students/{id}/metadata", handlePatchStudentMetadata(queries))
 	return instrumentHandler(mux), nil
 }
 
@@ -533,6 +536,80 @@ func handleGetTournamentActiveStudents(queries *sqlc.Queries) http.HandlerFunc {
 			log.Printf("handleGetTournamentActiveStudents error encoding result %v", err)
 			w.WriteHeader(http.StatusInternalServerError)
 			return
+		}
+	}
+}
+
+// parseStudentId reads the student id in the request's path. Ids that do not fit
+// in 32 bits are rejected rather than wrapped to another student's id.
+func parseStudentId(r *http.Request) (int32, error) {
+	id, err := strconv.ParseInt(r.PathValue("id"), 10, 32)
+	return int32(id), err
+}
+
+func handleGetStudentMetadata(queries *sqlc.Queries) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		studentId, err := parseStudentId(r)
+		if err != nil {
+			http.Error(w, "invalid student id", http.StatusBadRequest)
+			return
+		}
+		metadata, err := queries.GetStudentMetadata(r.Context(), studentId)
+		if errors.Is(err, pgx.ErrNoRows) {
+			http.Error(w, "student metadata not found", http.StatusNotFound)
+			return
+		}
+		if err != nil {
+			log.Printf("handleGetStudentMetadata: unable to get metadata of student %v: %v", studentId, err)
+			http.Error(w, "handleGetStudentMetadata: unable to get student metadata", http.StatusInternalServerError)
+			return
+		}
+		if err := encode(w, r, http.StatusOK, json.RawMessage(metadata)); err != nil {
+			log.Printf("handleGetStudentMetadata error encoding result %v", err)
+		}
+	}
+}
+
+// handlePatchStudentMetadata never logs the body, or quotes it in an error: it
+// can hold anything about a student.
+func handlePatchStudentMetadata(queries *sqlc.Queries) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		studentId, err := parseStudentId(r)
+		if err != nil {
+			http.Error(w, "invalid student id", http.StatusBadRequest)
+			return
+		}
+		body, err := io.ReadAll(http.MaxBytesReader(w, r.Body, maxStudentMetadataPatchBytes))
+		if err != nil {
+			var tooLarge *http.MaxBytesError
+			if errors.As(err, &tooLarge) {
+				http.Error(w, "body too large", http.StatusRequestEntityTooLarge)
+				return
+			}
+			http.Error(w, "unable to read body", http.StatusBadRequest)
+			return
+		}
+		patch, err := parseStudentMetadataPatch(studentId, body)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
+		metadata, err := queries.PatchStudentMetadata(r.Context(), patch)
+		if errors.Is(err, pgx.ErrNoRows) {
+			http.Error(w, "student not found", http.StatusNotFound)
+			return
+		}
+		if isUnstorableJSON(err) {
+			http.Error(w, "body contains JSON that cannot be stored", http.StatusBadRequest)
+			return
+		}
+		if err != nil {
+			log.Printf("handlePatchStudentMetadata: unable to update metadata of student %v: %v", studentId, err)
+			http.Error(w, "handlePatchStudentMetadata: unable to update student metadata", http.StatusInternalServerError)
+			return
+		}
+		if err := encode(w, r, http.StatusOK, json.RawMessage(metadata)); err != nil {
+			log.Printf("handlePatchStudentMetadata error encoding result %v", err)
 		}
 	}
 }

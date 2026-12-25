@@ -418,9 +418,14 @@ SELECT metadata
 FROM student_metadata
 WHERE id = $1;
 
--- name: UpsertStudentMetadata :exec
--- Replaces the whole document; it does not merge keys.
+-- name: PatchStudentMetadata :one
+-- Sets the keys in changes, then removes removed_keys (which must not be NULL),
+-- leaving the student's other keys alone. Returns no row, and stores nothing,
+-- for a student who neither exists nor already has metadata.
 INSERT INTO student_metadata(id, metadata)
-VALUES ($1, $2)
+SELECT sqlc.arg(id)::int, sqlc.arg(changes)::jsonb
+WHERE EXISTS (SELECT 1 FROM students WHERE students.id = sqlc.arg(id)::int)
+   OR EXISTS (SELECT 1 FROM student_metadata existing WHERE existing.id = sqlc.arg(id)::int)
 ON CONFLICT (id) DO UPDATE
-    SET metadata = EXCLUDED.metadata;
+    SET metadata = (student_metadata.metadata || EXCLUDED.metadata) - sqlc.arg(removed_keys)::text[]
+RETURNING metadata;

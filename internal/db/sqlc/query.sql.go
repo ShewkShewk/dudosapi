@@ -861,20 +861,28 @@ func (q *Queries) LoadTournament(ctx context.Context, arg LoadTournamentParams) 
 	return err
 }
 
-const upsertStudentMetadata = `-- name: UpsertStudentMetadata :exec
+const patchStudentMetadata = `-- name: PatchStudentMetadata :one
 INSERT INTO student_metadata(id, metadata)
-VALUES ($1, $2)
+SELECT $1::int, $2::jsonb
+WHERE EXISTS (SELECT 1 FROM students WHERE students.id = $1::int)
+   OR EXISTS (SELECT 1 FROM student_metadata existing WHERE existing.id = $1::int)
 ON CONFLICT (id) DO UPDATE
-    SET metadata = EXCLUDED.metadata
+    SET metadata = (student_metadata.metadata || EXCLUDED.metadata) - $3::text[]
+RETURNING metadata
 `
 
-type UpsertStudentMetadataParams struct {
-	ID       int32
-	Metadata []byte
+type PatchStudentMetadataParams struct {
+	ID          int32
+	Changes     []byte
+	RemovedKeys []string
 }
 
-// Replaces the whole document; it does not merge keys.
-func (q *Queries) UpsertStudentMetadata(ctx context.Context, arg UpsertStudentMetadataParams) error {
-	_, err := q.db.Exec(ctx, upsertStudentMetadata, arg.ID, arg.Metadata)
-	return err
+// Sets the keys in changes, then removes removed_keys (which must not be NULL),
+// leaving the student's other keys alone. Returns no row, and stores nothing,
+// for a student who neither exists nor already has metadata.
+func (q *Queries) PatchStudentMetadata(ctx context.Context, arg PatchStudentMetadataParams) ([]byte, error) {
+	row := q.db.QueryRow(ctx, patchStudentMetadata, arg.ID, arg.Changes, arg.RemovedKeys)
+	var metadata []byte
+	err := row.Scan(&metadata)
+	return metadata, err
 }
