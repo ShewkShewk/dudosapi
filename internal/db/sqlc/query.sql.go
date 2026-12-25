@@ -577,6 +577,63 @@ func (q *Queries) GetSpeakerAwards(ctx context.Context, arg GetSpeakerAwardsPara
 	return items, nil
 }
 
+const getStudent = `-- name: GetStudent :one
+SELECT students.id,
+       students.first_name,
+       students.middle_name,
+       students.last_name,
+       students.grad_year,
+       schools.id   AS school_id,
+       schools.name AS school_name,
+       student_metadata.metadata,
+       (SELECT COALESCE(JSON_AGG(JSON_BUILD_OBJECT('tournamentId', tournaments.id,
+                                                   'tournamentName', tournaments.name,
+                                                   'active', st.active)
+                                 ORDER BY tournaments.date, tournaments.id), '[]')
+        FROM (SELECT entries.tournament_id,
+                     BOOL_OR(entries.active) AS active -- active if any of their entries there is active
+              FROM student_entries
+                       JOIN entries ON student_entries.entry_id = entries.id
+              WHERE student_entries.student_id = students.id
+              GROUP BY entries.tournament_id) st
+                 JOIN tournaments ON tournaments.id = st.tournament_id)::json AS tournaments
+FROM students
+         JOIN schools ON schools.id = students.school_id
+         LEFT JOIN student_metadata ON student_metadata.id = students.id
+WHERE students.id = $1
+`
+
+type GetStudentRow struct {
+	ID          int32
+	FirstName   string
+	MiddleName  string
+	LastName    string
+	GradYear    int32
+	SchoolID    int32
+	SchoolName  pgtype.Text
+	Metadata    []byte
+	Tournaments []byte
+}
+
+// metadata is NULL when there is none. tournaments has one element per
+// tournament the student has an entry in, and is [] when there are none.
+func (q *Queries) GetStudent(ctx context.Context, id int32) (GetStudentRow, error) {
+	row := q.db.QueryRow(ctx, getStudent, id)
+	var i GetStudentRow
+	err := row.Scan(
+		&i.ID,
+		&i.FirstName,
+		&i.MiddleName,
+		&i.LastName,
+		&i.GradYear,
+		&i.SchoolID,
+		&i.SchoolName,
+		&i.Metadata,
+		&i.Tournaments,
+	)
+	return i, err
+}
+
 const getStudentMetadata = `-- name: GetStudentMetadata :one
 SELECT metadata
 FROM student_metadata

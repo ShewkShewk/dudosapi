@@ -56,6 +56,7 @@ func NewServer(config *Config) (http.Handler, error) {
 	mux.Handle("POST /students/district-ids/sync", handleSyncStudentDistrictIds(tb, queries))
 	mux.Handle("POST /tournaments/{id}/students/district-ids/sync", handleSyncTournamentStudentDistrictIds(tb, queries))
 	mux.Handle("GET /tournaments/{id}/reports/students/active", handleGetTournamentActiveStudents(queries))
+	mux.Handle("GET /students/{id}", handleGetStudent(queries))
 	mux.Handle("GET /students/{id}/metadata", handleGetStudentMetadata(queries))
 	mux.Handle("PATCH /students/{id}/metadata", handlePatchStudentMetadata(queries))
 	return instrumentHandler(mux), nil
@@ -572,6 +573,29 @@ func handleGetSchoolStudents(queries *sqlc.Queries) http.HandlerFunc {
 		}
 		if err := encode(w, r, http.StatusOK, students); err != nil {
 			log.Printf("handleGetSchoolStudents error encoding result %v", err)
+		}
+	}
+}
+
+func handleGetStudent(queries *sqlc.Queries) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		studentId, err := parsePathId(r)
+		if err != nil {
+			http.Error(w, "invalid student id", http.StatusBadRequest)
+			return
+		}
+		student, err := getStudent(r.Context(), queries, studentId)
+		if errors.Is(err, pgx.ErrNoRows) {
+			http.Error(w, "student not found", http.StatusNotFound)
+			return
+		}
+		if err != nil {
+			log.Printf("handleGetStudent: unable to get student %v: %v", studentId, err)
+			http.Error(w, "handleGetStudent: unable to get student", http.StatusInternalServerError)
+			return
+		}
+		if err := encode(w, r, http.StatusOK, student); err != nil {
+			log.Printf("handleGetStudent error encoding result %v", err)
 		}
 	}
 }

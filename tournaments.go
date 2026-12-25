@@ -351,6 +351,31 @@ func getSchoolStudents(ctx context.Context, queries *sqlc.Queries, schoolId int3
 	return toReturn, nil
 }
 
+// getStudent returns the student with their metadata and the tournaments they
+// were entered in, ordered by date and id. Tournaments is always non-nil. The
+// error is pgx.ErrNoRows if the student is not stored.
+func getStudent(ctx context.Context, queries *sqlc.Queries, studentId int32) (*Student, error) {
+	row, err := queries.GetStudent(ctx, studentId)
+	if err != nil {
+		return nil, err
+	}
+	var tournaments []TournamentParticipationEntry
+	if err := json.Unmarshal(row.Tournaments, &tournaments); err != nil {
+		return nil, fmt.Errorf("getStudent: unable to deserialize tournaments: %w", err)
+	}
+	return &Student{
+		TabroomId:   row.ID,
+		FirstName:   row.FirstName,
+		MiddleName:  row.MiddleName,
+		LastName:    row.LastName,
+		GradYear:    row.GradYear,
+		SchoolId:    row.SchoolID,
+		SchoolName:  row.SchoolName.String,
+		Metadata:    row.Metadata,
+		Tournaments: tournaments,
+	}, nil
+}
+
 // districtIdOrNil turns a district id read from the database, where "" means
 // unset, into the nil the API reports for that.
 func districtIdOrNil(districtId string) *string {

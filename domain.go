@@ -112,6 +112,20 @@ type SchoolStudent struct {
 	Metadata json.RawMessage `json:"metadata"`
 }
 
+type Student struct {
+	TabroomId  int32  `json:"tabroomId"`
+	FirstName  string `json:"firstName"`
+	MiddleName string `json:"middleName"`
+	LastName   string `json:"lastName"`
+	GradYear   int32  `json:"gradYear"`
+	SchoolId   int32  `json:"schoolId"`
+	SchoolName string `json:"schoolName"`
+	// Metadata is the whole metadata document, district id included, or null if
+	// none is stored.
+	Metadata    json.RawMessage                `json:"metadata"`
+	Tournaments []TournamentParticipationEntry `json:"tournaments"`
+}
+
 type Event struct {
 	Id                 int32  `json:"id"`
 	Name               string `json:"name"`
