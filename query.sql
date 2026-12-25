@@ -283,6 +283,33 @@ FROM students
 WHERE students.school_id = $1
 ORDER BY students.last_name, students.first_name, students.id;
 
+-- name: GetStudent :one
+-- metadata is NULL when there is none. tournaments has one element per
+-- tournament the student has an entry in, and is [] when there are none.
+SELECT students.id,
+       students.first_name,
+       students.middle_name,
+       students.last_name,
+       students.grad_year,
+       schools.id   AS school_id,
+       schools.name AS school_name,
+       student_metadata.metadata,
+       (SELECT COALESCE(JSON_AGG(JSON_BUILD_OBJECT('tournamentId', tournaments.id,
+                                                   'tournamentName', tournaments.name,
+                                                   'active', st.active)
+                                 ORDER BY tournaments.date, tournaments.id), '[]')
+        FROM (SELECT entries.tournament_id,
+                     BOOL_OR(entries.active) AS active -- active if any of their entries there is active
+              FROM student_entries
+                       JOIN entries ON student_entries.entry_id = entries.id
+              WHERE student_entries.student_id = students.id
+              GROUP BY entries.tournament_id) st
+                 JOIN tournaments ON tournaments.id = st.tournament_id)::json AS tournaments
+FROM students
+         JOIN schools ON schools.id = students.school_id
+         LEFT JOIN student_metadata ON student_metadata.id = students.id
+WHERE students.id = $1;
+
 -- name: GetEvents :many
 SELECT id,
        name                                                                            AS event_name,

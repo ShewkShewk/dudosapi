@@ -33,7 +33,7 @@ tags:
   - name: reports
     description: Reports computed across every imported tournament.
   - name: students
-    description: Student metadata, and maintenance of stored student records.
+    description: Individual students and their metadata, and maintenance of stored student records.
 
 paths:
   /tournaments:
@@ -673,6 +673,41 @@ paths:
                   - "handleGetSchoolStudents: unable to look up school"
                   - "handleGetSchoolStudents: unable to get students"
 
+  /students/{id}:
+    get:
+      tags: [students]
+      operationId: getStudent
+      summary: Get a student, with their metadata and tournaments
+      description: |
+        The student must be in an imported tournament's data. Metadata outlives
+        the student, so an id that is a `404` here can still have metadata at
+        `GET /students/{id}/metadata`.
+      parameters:
+        - $ref: "#/components/parameters/StudentId"
+      responses:
+        "200":
+          description: The student.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Student"
+        "400":
+          $ref: "#/components/responses/InvalidStudentId"
+        "404":
+          description: No student with this id is stored.
+          content:
+            text/plain:
+              schema:
+                type: string
+                const: student not found
+        "500":
+          description: Reading the student failed.
+          content:
+            text/plain:
+              schema:
+                type: string
+                const: "handleGetStudent: unable to get student"
+
   /students/{id}/metadata:
     parameters:
       - $ref: "#/components/parameters/StudentId"
@@ -1258,6 +1293,50 @@ components:
           oneOf:
             - $ref: "#/components/schemas/StudentMetadata"
             - type: "null"
+
+    Student:
+      type: object
+      required: [tabroomId, firstName, middleName, lastName, gradYear, schoolId, schoolName, metadata, tournaments]
+      properties:
+        tabroomId:
+          type: integer
+          format: int32
+          description: The student's Tabroom student id.
+        firstName:
+          type: string
+        middleName:
+          type: string
+          description: '`""` when the student has no middle name.'
+        lastName:
+          type: string
+        gradYear:
+          type: integer
+          format: int32
+        schoolId:
+          type: integer
+          format: int32
+          description: Tabroom id of the student's current school.
+        schoolName:
+          type: string
+          description: The student's current school. `""` when the school has no stored name.
+        metadata:
+          description: |
+            The student's whole metadata document, as returned by
+            `GET /students/{id}/metadata`, including their `districtId` if set.
+            `null` when none is stored.
+          oneOf:
+            - $ref: "#/components/schemas/StudentMetadata"
+            - type: "null"
+        tournaments:
+          type: array
+          description: |
+            The imported tournaments the student was entered in, one element
+            each, even when they had more than one entry there or none of their
+            entries is active. Ordered by the tournament's start date, then
+            `tournamentId`; tournaments with no stored start date come last.
+            Empty when the student has no entries.
+          items:
+            $ref: "#/components/schemas/TournamentParticipationEntry"
 
     StudentMetadata:
       type: object
