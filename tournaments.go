@@ -293,15 +293,11 @@ func getStudentParticipationReport(ctx context.Context, queries *sqlc.Queries) (
 		if err := json.Unmarshal(row.TournamentParticipation, &tps); err != nil {
 			return nil, fmt.Errorf("getStudentParticipationReport, unable to deserialize tournaments: %w", err)
 		}
-		var districtId *string
-		if row.DistrictID.Valid {
-			districtId = &row.DistrictID.String
-		}
 		toReturn[i] = StudentParticipationReport{
 			StudentId:               row.StudentID,
 			StudentFirstName:        row.StudentFirstName,
 			StudentLastName:         row.StudentLastName,
-			DistrictId:              districtId,
+			DistrictId:              districtIdOrNil(row.DistrictID),
 			SchoolName:              row.SchoolName.String,
 			TournamentCount:         int(row.TournamentCount),
 			TournamentParticipation: tps,
@@ -321,13 +317,9 @@ func getTournamentActiveStudents(ctx context.Context, queries *sqlc.Queries, tou
 	}
 	toReturn := make([]TournamentActiveStudent, len(results))
 	for i, row := range results {
-		var districtId *string
-		if row.DistrictID.Valid {
-			districtId = &row.DistrictID.String
-		}
 		toReturn[i] = TournamentActiveStudent{
 			TabroomId:  row.ID,
-			DistrictId: districtId,
+			DistrictId: districtIdOrNil(row.DistrictID),
 			FirstName:  row.FirstName,
 			MiddleName: row.MiddleName,
 			LastName:   row.LastName,
@@ -335,6 +327,15 @@ func getTournamentActiveStudents(ctx context.Context, queries *sqlc.Queries, tou
 		}
 	}
 	return toReturn, nil
+}
+
+// districtIdOrNil turns a district id read from the database, where "" means
+// unset, into the nil the API reports for that.
+func districtIdOrNil(districtId string) *string {
+	if districtId == "" {
+		return nil
+	}
+	return &districtId
 }
 
 func GetStudentsWithNoDistrictIdBySchool(ctx context.Context, queries *sqlc.Queries) (map[int32][]int32, error) {
@@ -497,11 +498,8 @@ func InsertDistrictIdsForStudents(ctx context.Context, queries *sqlc.Queries, to
 	i := 0
 	for key, value := range toInsert {
 		bulkInsert[i] = sqlc.InsertDistrictIdForStudentParams{
-			ID: key,
-			DistrictID: pgtype.Text{
-				String: strconv.Itoa(int(value)),
-				Valid:  true,
-			},
+			ID:         key,
+			DistrictID: strconv.Itoa(int(value)),
 		}
 		i++
 	}

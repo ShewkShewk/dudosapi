@@ -37,7 +37,7 @@ CREATE TABLE students
     middle_name TEXT NOT NULL,
     last_name   TEXT NOT NULL,
     grad_year   INT  NOT NULL,
-    district_id TEXT
+    district_id TEXT -- unused, to be dropped: now student_metadata.metadata ->> 'districtId'
 );
 
 CREATE TABLE student_entries
@@ -134,4 +134,5 @@ CREATE TABLE student_metadata
 (
     id       INTEGER PRIMARY KEY,
     metadata JSONB NOT NULL DEFAULT '{}'
+        CONSTRAINT student_metadata_is_object CHECK (jsonb_typeof(metadata) = 'object')
 );
