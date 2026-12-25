@@ -436,7 +436,12 @@ SELECT students.id,
        students.middle_name,
        students.last_name,
        students.grad_year,
-       student_metadata.metadata
+       student_metadata.metadata,
+       (SELECT COUNT(DISTINCT entries.tournament_id)
+        FROM student_entries
+                 JOIN entries ON student_entries.entry_id = entries.id
+        WHERE student_entries.student_id = students.id
+          AND entries.active) AS tournament_count
 FROM students
          LEFT JOIN student_metadata ON student_metadata.id = students.id
 WHERE students.school_id = $1
@@ -444,16 +449,18 @@ ORDER BY students.last_name, students.first_name, students.id
 `
 
 type GetSchoolStudentsRow struct {
-	ID         int32
-	FirstName  string
-	MiddleName string
-	LastName   string
-	GradYear   int32
-	Metadata   []byte
+	ID              int32
+	FirstName       string
+	MiddleName      string
+	LastName        string
+	GradYear        int32
+	Metadata        []byte
+	TournamentCount int64
 }
 
 // Every stored student of the school, whether or not they have an active entry.
-// metadata is NULL when there is none.
+// metadata is NULL when there is none. tournament_count only counts tournaments
+// where the student has an active entry.
 func (q *Queries) GetSchoolStudents(ctx context.Context, schoolID pgtype.Int4) ([]GetSchoolStudentsRow, error) {
 	rows, err := q.db.Query(ctx, getSchoolStudents, schoolID)
 	if err != nil {
@@ -470,6 +477,7 @@ func (q *Queries) GetSchoolStudents(ctx context.Context, schoolID pgtype.Int4) (
 			&i.LastName,
 			&i.GradYear,
 			&i.Metadata,
+			&i.TournamentCount,
 		); err != nil {
 			return nil, err
 		}
