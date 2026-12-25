@@ -127,3 +127,11 @@ CREATE TABLE school_entries
     on_site       BOOLEAN,
     PRIMARY KEY (tournament_id, school_id)
 );
+
+-- id is a students.id, deliberately without a foreign key: metadata must
+-- outlive the student, who is deleted and re-inserted on every import.
+CREATE TABLE student_metadata
+(
+    id       INTEGER PRIMARY KEY,
+    metadata JSONB NOT NULL DEFAULT '{}'
+);
