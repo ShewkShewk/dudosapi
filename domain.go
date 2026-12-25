@@ -107,6 +107,9 @@ type SchoolStudent struct {
 	MiddleName string `json:"middleName"`
 	LastName   string `json:"lastName"`
 	GradYear   int32  `json:"gradYear"`
+	// TournamentCount only counts tournaments where the student has an active
+	// entry.
+	TournamentCount int `json:"tournamentCount"`
 	// Metadata is the whole metadata document, district id included, or null if
 	// none is stored.
 	Metadata json.RawMessage `json:"metadata"`

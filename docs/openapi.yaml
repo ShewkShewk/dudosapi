@@ -1269,7 +1269,7 @@ components:
 
     SchoolStudent:
       type: object
-      required: [tabroomId, firstName, middleName, lastName, gradYear, metadata]
+      required: [tabroomId, firstName, middleName, lastName, gradYear, tournamentCount, metadata]
       properties:
         tabroomId:
           type: integer
@@ -1285,6 +1285,14 @@ components:
         gradYear:
           type: integer
           format: int32
+        tournamentCount:
+          type: integer
+          minimum: 0
+          description: |
+            Distinct imported tournaments where at least one of the student's
+            entries is active. Unlike `tournamentCount` in
+            `GET /reports/students/participation`, tournaments where none of
+            their entries is active are not counted.
         metadata:
           description: |
             The student's whole metadata document, as returned by

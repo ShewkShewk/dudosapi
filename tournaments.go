@@ -340,12 +340,13 @@ func getSchoolStudents(ctx context.Context, queries *sqlc.Queries, schoolId int3
 	toReturn := make([]SchoolStudent, len(results))
 	for i, row := range results {
 		toReturn[i] = SchoolStudent{
-			TabroomId:  row.ID,
-			FirstName:  row.FirstName,
-			MiddleName: row.MiddleName,
-			LastName:   row.LastName,
-			GradYear:   row.GradYear,
-			Metadata:   row.Metadata,
+			TabroomId:       row.ID,
+			FirstName:       row.FirstName,
+			MiddleName:      row.MiddleName,
+			LastName:        row.LastName,
+			GradYear:        row.GradYear,
+			Metadata:        row.Metadata,
+			TournamentCount: int(row.TournamentCount),
 		}
 	}
 	return toReturn, nil

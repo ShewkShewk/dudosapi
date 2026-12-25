@@ -271,13 +271,19 @@ WHERE id = $1;
 
 -- name: GetSchoolStudents :many
 -- Every stored student of the school, whether or not they have an active entry.
--- metadata is NULL when there is none.
+-- metadata is NULL when there is none. tournament_count only counts tournaments
+-- where the student has an active entry.
 SELECT students.id,
        students.first_name,
        students.middle_name,
        students.last_name,
        students.grad_year,
-       student_metadata.metadata
+       student_metadata.metadata,
+       (SELECT COUNT(DISTINCT entries.tournament_id)
+        FROM student_entries
+                 JOIN entries ON student_entries.entry_id = entries.id
+        WHERE student_entries.student_id = students.id
+          AND entries.active) AS tournament_count
 FROM students
          LEFT JOIN student_metadata ON student_metadata.id = students.id
 WHERE students.school_id = $1
