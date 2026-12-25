@@ -27,3 +27,5 @@ tournament-day displays to poll.
 | GET    | `/tournaments/{id}/pairings/latest`   | Latest pairings for a tournament, as JSON                 |
 | GET    | `/tournaments/{id}/schools/status`    | School check-in status for a tournament, as JSON          |
 | GET    | `/summary`                            | Tournament and completed-round counts                     |
+| GET    | `/students/{id}/metadata`             | A student's free-form metadata, as JSON                   |
+| PATCH  | `/students/{id}/metadata`             | Set top-level metadata keys, or remove them with `null`   |

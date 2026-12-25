@@ -87,6 +87,7 @@ tournaments.go         pairings/school-status read logic
 domain.go              API response types
 encode.go               JSON encode/decode helpers
 summary.go              /summary handler logic
+student_metadata.go      student metadata patch validation
 pairings.templ, schools.templ   published HTML pages
 db/migrations/           schema migrations (source of truth for the DB schema)
 schema.sql, query.sql     sqlc input (schema.sql must be kept in sync with migrations)

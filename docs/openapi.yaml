@@ -33,7 +33,7 @@ tags:
   - name: reports
     description: Reports computed across every imported tournament.
   - name: students
-    description: Maintenance of stored student records.
+    description: Student metadata, and maintenance of stored student records.
 
 paths:
   /tournaments:
@@ -622,6 +622,122 @@ paths:
                 type: string
                 const: "handleSyncTournamentStudentDistrictIds: Tabroom rejected the session, sync stopped early"
 
+  /students/{id}/metadata:
+    parameters:
+      - $ref: "#/components/parameters/StudentId"
+    get:
+      tags: [students]
+      operationId: getStudentMetadata
+      summary: Get a student's metadata
+      description: |
+        Returns the student's free-form metadata document. Metadata is kept when
+        the student is deleted, so this also works for a student who is no
+        longer in any imported tournament.
+      responses:
+        "200":
+          description: The metadata document. `{}` when every key has been removed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentMetadata"
+        "400":
+          $ref: "#/components/responses/InvalidStudentId"
+        "404":
+          description: No metadata is stored for this id, whether or not the student exists.
+          content:
+            text/plain:
+              schema:
+                type: string
+                const: student metadata not found
+        "500":
+          description: Reading the metadata failed.
+          content:
+            text/plain:
+              schema:
+                type: string
+                const: "handleGetStudentMetadata: unable to get student metadata"
+    patch:
+      tags: [students]
+      operationId: patchStudentMetadata
+      summary: Change some of a student's metadata
+      description: |
+        Sets each top-level key in the body, and removes each one whose value is
+        `null`; removing a key that is not there is not an error. Other keys are
+        left alone. Only top-level keys are merged: a nested object replaces the
+        stored one whole, and a `null` inside it is stored as is. If a key is
+        repeated in the body, the last one counts. The change is atomic, so
+        concurrent calls and district id syncs do not undo each other's changes
+        to other keys.
+
+        The student must be in an imported tournament or already have metadata.
+        If they have none yet, it is created, even if the body only removes keys.
+
+        `districtId` is the district id returned by the student reports. Once
+        set, it is only overwritten by
+        `POST /tournaments/{id}/students/district-ids/sync` with `force=true`.
+        Once removed, the next sync that covers the student looks it up again.
+
+        The request's `Content-Type` is not checked.
+      requestBody:
+        required: true
+        description: At most 65536 bytes.
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                districtId:
+                  type: [string, "null"]
+                  minLength: 1
+              additionalProperties: true
+            example:
+              shirt: L
+              diet: null
+      responses:
+        "200":
+          description: The whole metadata document after the change.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentMetadata"
+        "400":
+          description: |
+            The `id` path segment is not a 32-bit integer, the body could not be
+            read or is not a single JSON object, `districtId` is neither a
+            non-empty string nor `null`, or the body is valid JSON that Postgres
+            cannot store (e.g. a string containing `\u0000`). Nothing is changed.
+          content:
+            text/plain:
+              schema:
+                type: string
+                enum:
+                  - invalid student id
+                  - unable to read body
+                  - body must be a JSON object
+                  - districtId must be a non-empty string or null
+                  - body contains JSON that cannot be stored
+        "404":
+          description: The student is not in the database and has no metadata.
+          content:
+            text/plain:
+              schema:
+                type: string
+                const: student not found
+        "413":
+          description: The body is over 65536 bytes.
+          content:
+            text/plain:
+              schema:
+                type: string
+                const: body too large
+        "500":
+          description: Updating the metadata failed.
+          content:
+            text/plain:
+              schema:
+                type: string
+                const: "handlePatchStudentMetadata: unable to update student metadata"
+
 components:
   securitySchemes:
     cloudRunIdentityToken:
@@ -640,8 +756,23 @@ components:
         type: integer
         format: int32
         example: 40950
+    StudentId:
+      name: id
+      in: path
+      required: true
+      description: Tabroom student id, as returned by the student reports (`tabroomId` or `studentId`).
+      schema:
+        type: integer
+        format: int32
 
   responses:
+    InvalidStudentId:
+      description: The `id` path segment is not a 32-bit integer.
+      content:
+        text/plain:
+          schema:
+            type: string
+            const: invalid student id
     InvalidTournamentId:
       description: The `id` path segment is not an integer.
       content:
@@ -1028,9 +1159,10 @@ components:
         districtId:
           type: [string, "null"]
           description: |
-            The student's district id, as stored by a district id sync. `null`
-            until a sync (`POST /students/district-ids/sync` or
-            `POST /tournaments/{id}/students/district-ids/sync`) has filled it in.
+            The student's district id: the `districtId` key of their metadata.
+            `null` until a sync (`POST /students/district-ids/sync` or
+            `POST /tournaments/{id}/students/district-ids/sync`) or
+            `PATCH /students/{id}/metadata` has set it.
         schoolName:
           type: string
           description: The student's current school. `""` when the school has no stored name.
@@ -1049,6 +1181,18 @@ components:
           items:
             $ref: "#/components/schemas/TournamentParticipationEntry"
 
+    StudentMetadata:
+      type: object
+      description: Free-form. `districtId` is the only key this service itself uses.
+      properties:
+        districtId:
+          type: string
+          description: The student's district id. Absent when unset.
+      additionalProperties: true
+      example:
+        shirt: L
+        districtId: "5001"
+
     TournamentActiveStudent:
       type: object
       required: [tabroomId, districtId, firstName, middleName, lastName, schoolName]
@@ -1060,9 +1204,10 @@ components:
         districtId:
           type: [string, "null"]
           description: |
-            The student's district id, as stored by a district id sync. `null`
-            until a sync (`POST /students/district-ids/sync` or
-            `POST /tournaments/{id}/students/district-ids/sync`) has filled it in.
+            The student's district id: the `districtId` key of their metadata.
+            `null` until a sync (`POST /students/district-ids/sync` or
+            `POST /tournaments/{id}/students/district-ids/sync`) or
+            `PATCH /students/{id}/metadata` has set it.
         firstName:
           type: string
         middleName:
