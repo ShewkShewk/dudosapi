@@ -7,9 +7,12 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
+	"slices"
 	"testing"
 
 	"github.com/ShewkShewk/dudosapi/internal/db/sqlc"
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -34,13 +37,18 @@ INSERT INTO entries (id, tournament_id, event_id, code, active) VALUES
     (1002, 1, 100, 'B', false),
     (2001, 2, 200, 'C', true),
     (3001, 3, 300, 'D', true);
-INSERT INTO students (id, school_id, first_name, middle_name, last_name, grad_year, district_id) VALUES
-    (1, 10, 'f', '', 'l', 2027, NULL),
-    (2, 20, 'f', '', 'l', 2027, NULL),
-    (3, 10, 'f', '', 'l', 2027, '999'),
-    (4, 10, 'f', '', 'l', 2027, NULL),
-    (5, 20, 'f', '', 'l', 2027, NULL),
-    (6, 20, 'f', '', 'l', 2027, '998');
+INSERT INTO students (id, school_id, first_name, middle_name, last_name, grad_year) VALUES
+    (1, 10, 'f', '', 'l', 2027),
+    (2, 20, 'f', '', 'l', 2027),
+    (3, 10, 'f', '', 'l', 2027),
+    (4, 10, 'f', '', 'l', 2027),
+    (5, 20, 'f', '', 'l', 2027),
+    (6, 20, 'f', '', 'l', 2027);
+INSERT INTO student_metadata (id, metadata) VALUES
+    (2, '{"other": 1}'), -- metadata, but no district id in it
+    (3, '{"districtId": "999", "other": 1}'),
+    (5, '{"districtId": null}'),
+    (6, '{"districtId": "998"}');
 INSERT INTO student_entries (student_id, entry_id) VALUES
     (1, 1001), (1, 1002),
     (2, 1002),
@@ -131,4 +139,169 @@ func TestSyncTournamentStudentDistrictIdsRequests(t *testing.T) {
 			t.Errorf("POST %s: status = %d, want %d", c.path, resp.StatusCode, c.want)
 		}
 	}
+}
+
+// queryStrings returns the single text column sql selects, in row order.
+func queryStrings(t *testing.T, ctx context.Context, pool *pgxpool.Pool, sql string) []string {
+	t.Helper()
+	rows, err := pool.Query(ctx, sql)
+	if err != nil {
+		t.Fatalf("%s: %v", sql, err)
+	}
+	values, err := pgx.CollectRows(rows, pgx.RowTo[string])
+	if err != nil {
+		t.Fatalf("%s: %v", sql, err)
+	}
+	return values
+}
+
+// TestInsertDistrictIdsForStudents checks that storing district ids creates or
+// updates only the districtId key, and that the participation report and the
+// unforced syncs see the result.
+func TestInsertDistrictIdsForStudents(t *testing.T) {
+	resetDB(t)
+	ctx := context.Background()
+	pool, err := pgxpool.New(ctx, pgDSN(ctx))
+	if err != nil {
+		t.Fatalf("pgxpool.New: %v", err)
+	}
+	defer pool.Close()
+	seedDistrictIdSyncData(t, ctx, pool)
+	queries := sqlc.New(pool)
+
+	assertReport := func(label string, want map[int32]*string) {
+		t.Helper()
+		report, err := getStudentParticipationReport(ctx, queries)
+		if err != nil {
+			t.Fatalf("%s: getStudentParticipationReport: %v", label, err)
+		}
+		got := make(map[int32]*string)
+		for _, row := range report {
+			got[row.StudentId] = row.DistrictId
+		}
+		assertDeepEqual(t, label, want, got)
+	}
+	assertMissing := func(label string, want map[int32][]int32) {
+		t.Helper()
+		got, err := GetStudentsWithNoDistrictIdBySchool(ctx, queries)
+		if err != nil {
+			t.Fatalf("%s: GetStudentsWithNoDistrictIdBySchool: %v", label, err)
+		}
+		for _, ids := range got {
+			slices.Sort(ids)
+		}
+		assertDeepEqual(t, label, want, got)
+	}
+
+	assertReport("report before", map[int32]*string{1: nil, 2: nil, 3: ptr("999"), 4: nil, 5: nil, 6: ptr("998")})
+	assertMissing("missing before", map[int32][]int32{10: {1, 4}, 20: {2, 5}})
+
+	// 1 has no metadata yet, 2 has another key only, 3 has both, 5 has a null.
+	err = InsertDistrictIdsForStudents(ctx, queries, map[int32]int32{1: 1001, 2: 1002, 3: 1003, 5: 1005})
+	if err != nil {
+		t.Fatalf("InsertDistrictIdsForStudents: %v", err)
+	}
+	assertDeepEqual(t, "metadata", []string{
+		`1 {"districtId": "1001"}`,
+		`2 {"other": 1, "districtId": "1002"}`,
+		`3 {"other": 1, "districtId": "1003"}`,
+		`5 {"districtId": "1005"}`,
+		`6 {"districtId": "998"}`,
+	}, queryStrings(t, ctx, pool, "SELECT id || ' ' || metadata::text FROM student_metadata ORDER BY id"))
+	assertReport("report after", map[int32]*string{1: ptr("1001"), 2: ptr("1002"), 3: ptr("1003"), 4: nil, 5: ptr("1005"), 6: ptr("998")})
+	assertMissing("missing after", map[int32][]int32{10: {4}})
+
+	// A deleted student who is inserted again still has their district id.
+	_, err = pool.Exec(ctx, `
+DELETE FROM students WHERE id = 1;
+INSERT INTO students (id, school_id, first_name, middle_name, last_name, grad_year) VALUES (1, 10, 'f', '', 'l', 2027);
+INSERT INTO student_entries (student_id, entry_id) VALUES (1, 1001);`)
+	if err != nil {
+		t.Fatalf("re-insert student: %v", err)
+	}
+	assertReport("report after re-insert", map[int32]*string{1: ptr("1001"), 2: ptr("1002"), 3: ptr("1003"), 4: nil, 5: ptr("1005"), 6: ptr("998")})
+	assertMissing("missing after re-insert", map[int32][]int32{10: {4}})
+}
+
+// TestDistrictIdMigration runs migration 23 up and down over existing rows, in
+// a database of its own: the shared one is migrated while still empty.
+func TestDistrictIdMigration(t *testing.T) {
+	const dbName = "district_id_migration"
+	ctx := context.Background()
+	admin, err := pgxpool.New(ctx, pgDSN(ctx))
+	if err != nil {
+		t.Fatalf("pgxpool.New: %v", err)
+	}
+	defer admin.Close()
+	if _, err := admin.Exec(ctx, "CREATE DATABASE "+dbName); err != nil {
+		t.Fatalf("create database: %v", err)
+	}
+	defer func() {
+		if _, err := admin.Exec(ctx, "DROP DATABASE "+dbName+" WITH (FORCE)"); err != nil {
+			t.Errorf("drop database: %v", err)
+		}
+	}()
+
+	dsn, err := url.Parse(pgDSN(ctx))
+	if err != nil {
+		t.Fatalf("parse dsn: %v", err)
+	}
+	dsn.Path = "/" + dbName
+	m, err := newMigrate(dsn.String())
+	if err != nil {
+		t.Fatalf("newMigrate: %v", err)
+	}
+	defer m.Close()
+	migrateTo := func(version uint) {
+		t.Helper()
+		if err := m.Migrate(version); err != nil {
+			t.Fatalf("migrate to %d: %v", version, err)
+		}
+	}
+	migrateTo(22)
+
+	pool, err := pgxpool.New(ctx, dsn.String())
+	if err != nil {
+		t.Fatalf("pgxpool.New: %v", err)
+	}
+	defer pool.Close()
+	exec := func(sql string) {
+		t.Helper()
+		if _, err := pool.Exec(ctx, sql); err != nil {
+			t.Fatalf("%s: %v", sql, err)
+		}
+	}
+	const selectMetadata = "SELECT id || ' ' || metadata::text FROM student_metadata ORDER BY id"
+
+	// Student 3's metadata already has a district id, which must win; 9 is a
+	// deleted student.
+	exec(`
+INSERT INTO schools (id, name) VALUES (10, 'School Ten');
+INSERT INTO students (id, school_id, first_name, middle_name, last_name, grad_year, district_id) VALUES
+    (1, 10, 'f', '', 'l', 2027, '101'),
+    (2, 10, 'f', '', 'l', 2027, '102'),
+    (3, 10, 'f', '', 'l', 2027, '103'),
+    (4, 10, 'f', '', 'l', 2027, NULL);
+INSERT INTO student_metadata (id, metadata) VALUES
+    (2, '{"other": 1}'),
+    (3, '{"districtId": "903"}'),
+    (9, '{"other": 9}');`)
+	migrateTo(23)
+	assertDeepEqual(t, "metadata after up", []string{
+		`1 {"districtId": "101"}`,
+		`2 {"other": 1, "districtId": "102"}`,
+		`3 {"districtId": "903"}`,
+		`9 {"other": 9}`,
+	}, queryStrings(t, ctx, pool, selectMetadata))
+	if _, err := pool.Exec(ctx, `INSERT INTO student_metadata (id, metadata) VALUES (5, '[]')`); err == nil {
+		t.Error("inserting non-object metadata succeeded, want a constraint violation")
+	}
+
+	// Synced by the new version, so only in metadata until rolled back.
+	exec(`INSERT INTO student_metadata (id, metadata) VALUES (4, '{"districtId": "104"}')`)
+	before := queryStrings(t, ctx, pool, selectMetadata)
+	migrateTo(22)
+	assertDeepEqual(t, "students after down", []string{"1 101", "2 102", "3 903", "4 104"},
+		queryStrings(t, ctx, pool, "SELECT id || ' ' || district_id FROM students ORDER BY id"))
+	assertDeepEqual(t, "metadata after down", before, queryStrings(t, ctx, pool, selectMetadata))
 }

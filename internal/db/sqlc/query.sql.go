@@ -536,7 +536,7 @@ WITH student_tournaments AS (SELECT student_entries.student_id,
 SELECT students.id                                         AS student_id,
        students.first_name                                 AS student_first_name,
        students.last_name                                  AS student_last_name,
-       students.district_id                                AS district_id,
+       COALESCE(student_metadata.metadata ->> 'districtId', '')::text AS district_id,
        schools.name                                        AS school_name,
        COUNT(*)                                            AS tournament_count,
        JSON_AGG(JSON_BUILD_OBJECT('tournamentId', tournaments.id,
@@ -547,7 +547,8 @@ FROM student_tournaments st
          JOIN students ON st.student_id = students.id
          JOIN tournaments ON st.tournament_id = tournaments.id
          JOIN schools ON students.school_id = schools.id
-GROUP BY students.id, students.first_name, students.last_name, students.district_id, schools.name
+         LEFT JOIN student_metadata ON student_metadata.id = students.id
+GROUP BY students.id, students.first_name, students.last_name, student_metadata.id, schools.name
 ORDER BY schools.name, students.last_name, students.first_name, students.id
 `
 
@@ -555,12 +556,13 @@ type GetStudentParticipationReportRow struct {
 	StudentID               int32
 	StudentFirstName        string
 	StudentLastName         string
-	DistrictID              pgtype.Text
+	DistrictID              string
 	SchoolName              pgtype.Text
 	TournamentCount         int64
 	TournamentParticipation []byte
 }
 
+// district_id is the empty string when unset.
 func (q *Queries) GetStudentParticipationReport(ctx context.Context) ([]GetStudentParticipationReportRow, error) {
 	rows, err := q.db.Query(ctx, getStudentParticipationReport)
 	if err != nil {
@@ -590,9 +592,10 @@ func (q *Queries) GetStudentParticipationReport(ctx context.Context) ([]GetStude
 }
 
 const getStudentsWithNoDistrictIds = `-- name: GetStudentsWithNoDistrictIds :many
-SELECT id, school_id
+SELECT students.id, students.school_id
 FROM students
-WHERE district_id IS NULL
+         LEFT JOIN student_metadata ON student_metadata.id = students.id
+WHERE COALESCE(student_metadata.metadata ->> 'districtId', '') = ''
 `
 
 type GetStudentsWithNoDistrictIdsRow struct {
@@ -650,12 +653,13 @@ SELECT DISTINCT students.id,
                 students.first_name,
                 students.middle_name,
                 students.last_name,
-                students.district_id,
+                COALESCE(student_metadata.metadata ->> 'districtId', '')::text AS district_id,
                 schools.name AS school_name
 FROM students
          JOIN student_entries ON student_entries.student_id = students.id
          JOIN entries ON entries.id = student_entries.entry_id
          JOIN schools ON schools.id = students.school_id
+         LEFT JOIN student_metadata ON student_metadata.id = students.id
 WHERE entries.tournament_id = $1
   AND entries.active
 ORDER BY schools.name, students.last_name, students.first_name, students.id
@@ -666,11 +670,12 @@ type GetTournamentActiveStudentsRow struct {
 	FirstName  string
 	MiddleName string
 	LastName   string
-	DistrictID pgtype.Text
+	DistrictID string
 	SchoolName pgtype.Text
 }
 
 // Every student on at least one active entry in the tournament, once each.
+// district_id is the empty string when unset.
 func (q *Queries) GetTournamentActiveStudents(ctx context.Context, tournamentID pgtype.Int4) ([]GetTournamentActiveStudentsRow, error) {
 	rows, err := q.db.Query(ctx, getTournamentActiveStudents, tournamentID)
 	if err != nil {
@@ -801,8 +806,9 @@ SELECT DISTINCT students.id, students.school_id
 FROM students
          JOIN student_entries ON student_entries.student_id = students.id
          JOIN entries ON entries.id = student_entries.entry_id
+         LEFT JOIN student_metadata ON student_metadata.id = students.id
 WHERE entries.tournament_id = $1
-  AND ($2::boolean OR students.district_id IS NULL)
+  AND ($2::boolean OR COALESCE(student_metadata.metadata ->> 'districtId', '') = '')
 ORDER BY students.school_id, students.id
 `
 

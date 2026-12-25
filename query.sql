@@ -345,6 +345,7 @@ FROM school_counts sc
                    ON sr.school_id = sc.school_id AND sr.event_id = sc.event_id;
 
 -- name: GetStudentParticipationReport :many
+-- district_id is the empty string when unset.
 WITH student_tournaments AS (SELECT student_entries.student_id,
                                     entries.tournament_id,
                                     BOOL_OR(entries.active) AS active -- active if any of their entries there is active
@@ -354,7 +355,7 @@ WITH student_tournaments AS (SELECT student_entries.student_id,
 SELECT students.id                                         AS student_id,
        students.first_name                                 AS student_first_name,
        students.last_name                                  AS student_last_name,
-       students.district_id                                AS district_id,
+       COALESCE(student_metadata.metadata ->> 'districtId', '')::text AS district_id,
        schools.name                                        AS school_name,
        COUNT(*)                                            AS tournament_count,
        JSON_AGG(JSON_BUILD_OBJECT('tournamentId', tournaments.id,
@@ -365,18 +366,22 @@ FROM student_tournaments st
          JOIN students ON st.student_id = students.id
          JOIN tournaments ON st.tournament_id = tournaments.id
          JOIN schools ON students.school_id = schools.id
-GROUP BY students.id, students.first_name, students.last_name, students.district_id, schools.name
+         LEFT JOIN student_metadata ON student_metadata.id = students.id
+GROUP BY students.id, students.first_name, students.last_name, student_metadata.id, schools.name
 ORDER BY schools.name, students.last_name, students.first_name, students.id;
 
 -- name: GetStudentsWithNoDistrictIds :many
-SELECT id, school_id
+SELECT students.id, students.school_id
 FROM students
-WHERE district_id IS NULL;
+         LEFT JOIN student_metadata ON student_metadata.id = students.id
+WHERE COALESCE(student_metadata.metadata ->> 'districtId', '') = '';
 
 -- name: InsertDistrictIdForStudent :batchexec
-UPDATE students
-SET district_id = $2
-WHERE id = $1;
+-- Sets only the districtId key, keeping the rest of the student's metadata.
+INSERT INTO student_metadata(id, metadata)
+VALUES (sqlc.arg(id), jsonb_build_object('districtId', sqlc.arg(district_id)::text))
+ON CONFLICT (id) DO UPDATE
+    SET metadata = student_metadata.metadata || EXCLUDED.metadata;
 
 -- name: GetTournamentStudentsForDistrictIdSync :many
 -- Every student with at least one entry (active or not) in the tournament.
@@ -385,22 +390,25 @@ SELECT DISTINCT students.id, students.school_id
 FROM students
          JOIN student_entries ON student_entries.student_id = students.id
          JOIN entries ON entries.id = student_entries.entry_id
+         LEFT JOIN student_metadata ON student_metadata.id = students.id
 WHERE entries.tournament_id = sqlc.arg(tournament_id)
-  AND (sqlc.arg(force)::boolean OR students.district_id IS NULL)
+  AND (sqlc.arg(force)::boolean OR COALESCE(student_metadata.metadata ->> 'districtId', '') = '')
 ORDER BY students.school_id, students.id;
 
 -- name: GetTournamentActiveStudents :many
 -- Every student on at least one active entry in the tournament, once each.
+-- district_id is the empty string when unset.
 SELECT DISTINCT students.id,
                 students.first_name,
                 students.middle_name,
                 students.last_name,
-                students.district_id,
+                COALESCE(student_metadata.metadata ->> 'districtId', '')::text AS district_id,
                 schools.name AS school_name
 FROM students
          JOIN student_entries ON student_entries.student_id = students.id
          JOIN entries ON entries.id = student_entries.entry_id
          JOIN schools ON schools.id = students.school_id
+         LEFT JOIN student_metadata ON student_metadata.id = students.id
 WHERE entries.tournament_id = $1
   AND entries.active
 ORDER BY schools.name, students.last_name, students.first_name, students.id;

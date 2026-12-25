@@ -491,7 +491,9 @@ paths:
         Finds every stored student whose district id is still unset, across all
         imported tournaments, and looks each one up in Tabroom, one request per
         student, so a call can take a long time. The district id Tabroom returns
-        is stored on the student. No request body.
+        is stored in the student's metadata, which is kept even if the student
+        is deleted, so it still applies if a later import adds them again. No
+        request body.
 
         Up to 15 lookups run concurrently, across all schools. Students are
         taken round-robin: the first student of every school (in ascending

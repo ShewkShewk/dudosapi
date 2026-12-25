@@ -77,17 +77,24 @@ func pgDSN(ctx context.Context) string {
 	return dsn
 }
 
-func runMigrations(ctx context.Context) error {
-	dsn := pgDSN(ctx)
+// newMigrate returns a migrate instance applying db/migrations/ to the
+// database at dsn, a postgres:// connection string.
+func newMigrate(dsn string) (*migrate.Migrate, error) {
 	rest, ok := strings.CutPrefix(dsn, "postgres://")
 	if !ok {
-		return fmt.Errorf("unexpected dsn scheme, want postgres://: %s", dsn)
+		return nil, fmt.Errorf("unexpected dsn scheme, want postgres://: %s", dsn)
 	}
-	migrateDSN := "pgx5://" + rest
-
-	m, err := migrate.New("file://db/migrations", migrateDSN)
+	m, err := migrate.New("file://db/migrations", "pgx5://"+rest)
 	if err != nil {
-		return fmt.Errorf("migrate.New: %w", err)
+		return nil, fmt.Errorf("migrate.New: %w", err)
+	}
+	return m, nil
+}
+
+func runMigrations(ctx context.Context) error {
+	m, err := newMigrate(pgDSN(ctx))
+	if err != nil {
+		return err
 	}
 	defer m.Close()
 

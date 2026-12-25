@@ -39,13 +39,17 @@ INSERT INTO entries (id, tournament_id, event_id, code, active) VALUES
     (1004, 1, 100, 'D', true),
     (2001, 2, 200, 'E', true),
     (3001, 3, 300, 'F', false);
-INSERT INTO students (id, school_id, first_name, middle_name, last_name, grad_year, district_id) VALUES
-    (1, 10, 'Ana', '', 'Zamora', 2027, '5001'),
-    (2, 10, 'Ben', 'Q', 'Young', 2027, NULL),
-    (3, 10, 'Cal', '', 'Adams', 2027, NULL),
-    (4, 20, 'Dee', '', 'Moss', 2027, NULL),
-    (5, 20, 'Abe', '', 'Moss', 2027, '5005'),
-    (6, 20, 'Eve', '', 'Park', 2027, NULL);
+INSERT INTO students (id, school_id, first_name, middle_name, last_name, grad_year) VALUES
+    (1, 10, 'Ana', '', 'Zamora', 2027),
+    (2, 10, 'Ben', 'Q', 'Young', 2027),
+    (3, 10, 'Cal', '', 'Adams', 2027),
+    (4, 20, 'Dee', '', 'Moss', 2027),
+    (5, 20, 'Abe', '', 'Moss', 2027),
+    (6, 20, 'Eve', '', 'Park', 2027);
+INSERT INTO student_metadata (id, metadata) VALUES
+    (1, '{"districtId": "5001"}'),
+    (2, '{"other": 1}'), -- metadata, but no district id in it
+    (5, '{"districtId": "5005"}');
 INSERT INTO student_entries (student_id, entry_id) VALUES
     (1, 1001), (1, 1002),
     (2, 1002), (2, 1003),

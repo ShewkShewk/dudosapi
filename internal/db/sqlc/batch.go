@@ -85,9 +85,10 @@ func (b *InsertBallotsBatchResults) Close() error {
 }
 
 const insertDistrictIdForStudent = `-- name: InsertDistrictIdForStudent :batchexec
-UPDATE students
-SET district_id = $2
-WHERE id = $1
+INSERT INTO student_metadata(id, metadata)
+VALUES ($1, jsonb_build_object('districtId', $2::text))
+ON CONFLICT (id) DO UPDATE
+    SET metadata = student_metadata.metadata || EXCLUDED.metadata
 `
 
 type InsertDistrictIdForStudentBatchResults struct {
@@ -98,9 +99,10 @@ type InsertDistrictIdForStudentBatchResults struct {
 
 type InsertDistrictIdForStudentParams struct {
 	ID         int32
-	DistrictID pgtype.Text
+	DistrictID string
 }
 
+// Sets only the districtId key, keeping the rest of the student's metadata.
 func (q *Queries) InsertDistrictIdForStudent(ctx context.Context, arg []InsertDistrictIdForStudentParams) *InsertDistrictIdForStudentBatchResults {
 	batch := &pgx.Batch{}
 	for _, a := range arg {
