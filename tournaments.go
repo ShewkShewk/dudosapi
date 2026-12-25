@@ -329,6 +329,28 @@ func getTournamentActiveStudents(ctx context.Context, queries *sqlc.Queries, tou
 	return toReturn, nil
 }
 
+// getSchoolStudents returns every stored student of the school, ordered by last
+// name, first name and student id. Always non-nil.
+func getSchoolStudents(ctx context.Context, queries *sqlc.Queries, schoolId int32) ([]SchoolStudent, error) {
+	results, err := queries.GetSchoolStudents(ctx, pgtype.Int4{Int32: schoolId, Valid: true})
+	if err != nil {
+		log.Printf("getSchoolStudents: unable to get students of school %v: %v", schoolId, err)
+		return nil, err
+	}
+	toReturn := make([]SchoolStudent, len(results))
+	for i, row := range results {
+		toReturn[i] = SchoolStudent{
+			TabroomId:  row.ID,
+			FirstName:  row.FirstName,
+			MiddleName: row.MiddleName,
+			LastName:   row.LastName,
+			GradYear:   row.GradYear,
+			Metadata:   row.Metadata,
+		}
+	}
+	return toReturn, nil
+}
+
 // districtIdOrNil turns a district id read from the database, where "" means
 // unset, into the nil the API reports for that.
 func districtIdOrNil(districtId string) *string {

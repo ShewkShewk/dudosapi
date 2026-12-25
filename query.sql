@@ -264,6 +264,25 @@ FROM schools
                    ON schools.id = school_student_count.id
 ORDER BY school_name;
 
+-- name: GetSchool :one
+SELECT *
+FROM schools
+WHERE id = $1;
+
+-- name: GetSchoolStudents :many
+-- Every stored student of the school, whether or not they have an active entry.
+-- metadata is NULL when there is none.
+SELECT students.id,
+       students.first_name,
+       students.middle_name,
+       students.last_name,
+       students.grad_year,
+       student_metadata.metadata
+FROM students
+         LEFT JOIN student_metadata ON student_metadata.id = students.id
+WHERE students.school_id = $1
+ORDER BY students.last_name, students.first_name, students.id;
+
 -- name: GetEvents :many
 SELECT id,
        name                                                                            AS event_name,

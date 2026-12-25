@@ -52,6 +52,7 @@ func NewServer(config *Config) (http.Handler, error) {
 	mux.Handle("GET /tournaments/{id}/pairings/latest", handleGetLatestPairings(dbConn, queries))
 	mux.Handle("GET /summary", handleGetSummary(queries))
 	mux.Handle("GET /schools", handleGetSchools(queries))
+	mux.Handle("GET /schools/{id}/students", handleGetSchoolStudents(queries))
 	mux.Handle("POST /students/district-ids/sync", handleSyncStudentDistrictIds(tb, queries))
 	mux.Handle("POST /tournaments/{id}/students/district-ids/sync", handleSyncTournamentStudentDistrictIds(tb, queries))
 	mux.Handle("GET /tournaments/{id}/reports/students/active", handleGetTournamentActiveStudents(queries))
@@ -540,16 +541,44 @@ func handleGetTournamentActiveStudents(queries *sqlc.Queries) http.HandlerFunc {
 	}
 }
 
-// parseStudentId reads the student id in the request's path. Ids that do not fit
-// in 32 bits are rejected rather than wrapped to another student's id.
-func parseStudentId(r *http.Request) (int32, error) {
+// parsePathId reads the {id} in the request's path. Ids that do not fit in 32
+// bits are rejected rather than wrapped to the id of something else.
+func parsePathId(r *http.Request) (int32, error) {
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 32)
 	return int32(id), err
 }
 
+func handleGetSchoolStudents(queries *sqlc.Queries) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		schoolId, err := parsePathId(r)
+		if err != nil {
+			http.Error(w, "invalid school id", http.StatusBadRequest)
+			return
+		}
+		_, err = queries.GetSchool(r.Context(), schoolId)
+		if errors.Is(err, pgx.ErrNoRows) {
+			http.Error(w, "school not found", http.StatusNotFound)
+			return
+		}
+		if err != nil {
+			log.Printf("handleGetSchoolStudents: unable to look up school %v: %v", schoolId, err)
+			http.Error(w, "handleGetSchoolStudents: unable to look up school", http.StatusInternalServerError)
+			return
+		}
+		students, err := getSchoolStudents(r.Context(), queries, schoolId)
+		if err != nil {
+			http.Error(w, "handleGetSchoolStudents: unable to get students", http.StatusInternalServerError)
+			return
+		}
+		if err := encode(w, r, http.StatusOK, students); err != nil {
+			log.Printf("handleGetSchoolStudents error encoding result %v", err)
+		}
+	}
+}
+
 func handleGetStudentMetadata(queries *sqlc.Queries) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		studentId, err := parseStudentId(r)
+		studentId, err := parsePathId(r)
 		if err != nil {
 			http.Error(w, "invalid student id", http.StatusBadRequest)
 			return
@@ -574,7 +603,7 @@ func handleGetStudentMetadata(queries *sqlc.Queries) http.HandlerFunc {
 // can hold anything about a student.
 func handlePatchStudentMetadata(queries *sqlc.Queries) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		studentId, err := parseStudentId(r)
+		studentId, err := parsePathId(r)
 		if err != nil {
 			http.Error(w, "invalid student id", http.StatusBadRequest)
 			return

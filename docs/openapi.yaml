@@ -622,6 +622,57 @@ paths:
                 type: string
                 const: "handleSyncTournamentStudentDistrictIds: Tabroom rejected the session, sync stopped early"
 
+  /schools/{id}/students:
+    get:
+      tags: [schools]
+      operationId: listSchoolStudents
+      summary: List a school's students, with their metadata
+      description: |
+        Every stored student whose current school is this one, across all
+        imported tournaments, whether or not they are on an active entry: as
+        many as the school's `studentCount` in `GET /schools`. Ordered by last
+        name, then first name, then `tabroomId`.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Tabroom school id, as returned by `GET /schools`.
+          schema:
+            type: integer
+            format: int32
+      responses:
+        "200":
+          description: The school's students. Empty array when it has none.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SchoolStudent"
+        "400":
+          description: The `id` path segment is not a 32-bit integer.
+          content:
+            text/plain:
+              schema:
+                type: string
+                const: invalid school id
+        "404":
+          description: No school with this id is stored.
+          content:
+            text/plain:
+              schema:
+                type: string
+                const: school not found
+        "500":
+          description: Looking up the school or reading its students failed.
+          content:
+            text/plain:
+              schema:
+                type: string
+                enum:
+                  - "handleGetSchoolStudents: unable to look up school"
+                  - "handleGetSchoolStudents: unable to get students"
+
   /students/{id}/metadata:
     parameters:
       - $ref: "#/components/parameters/StudentId"
@@ -1180,6 +1231,33 @@ components:
             come last.
           items:
             $ref: "#/components/schemas/TournamentParticipationEntry"
+
+    SchoolStudent:
+      type: object
+      required: [tabroomId, firstName, middleName, lastName, gradYear, metadata]
+      properties:
+        tabroomId:
+          type: integer
+          format: int32
+          description: The student's Tabroom student id.
+        firstName:
+          type: string
+        middleName:
+          type: string
+          description: '`""` when the student has no middle name.'
+        lastName:
+          type: string
+        gradYear:
+          type: integer
+          format: int32
+        metadata:
+          description: |
+            The student's whole metadata document, as returned by
+            `GET /students/{id}/metadata`, including their `districtId` if set.
+            `null` when none is stored.
+          oneOf:
+            - $ref: "#/components/schemas/StudentMetadata"
+            - type: "null"
 
     StudentMetadata:
       type: object
