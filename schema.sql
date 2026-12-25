@@ -36,8 +36,7 @@ CREATE TABLE students
     first_name  TEXT NOT NULL,
     middle_name TEXT NOT NULL,
     last_name   TEXT NOT NULL,
-    grad_year   INT  NOT NULL,
-    district_id TEXT -- unused, to be dropped: now student_metadata.metadata ->> 'districtId'
+    grad_year   INT  NOT NULL
 );
 
 CREATE TABLE student_entries
