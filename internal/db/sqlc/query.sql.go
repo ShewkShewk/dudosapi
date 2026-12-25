@@ -513,6 +513,19 @@ func (q *Queries) GetSpeakerAwards(ctx context.Context, arg GetSpeakerAwardsPara
 	return items, nil
 }
 
+const getStudentMetadata = `-- name: GetStudentMetadata :one
+SELECT metadata
+FROM student_metadata
+WHERE id = $1
+`
+
+func (q *Queries) GetStudentMetadata(ctx context.Context, id int32) ([]byte, error) {
+	row := q.db.QueryRow(ctx, getStudentMetadata, id)
+	var metadata []byte
+	err := row.Scan(&metadata)
+	return metadata, err
+}
+
 const getStudentParticipationReport = `-- name: GetStudentParticipationReport :many
 WITH student_tournaments AS (SELECT student_entries.student_id,
                                     entries.tournament_id,
@@ -839,5 +852,23 @@ type LoadTournamentParams struct {
 
 func (q *Queries) LoadTournament(ctx context.Context, arg LoadTournamentParams) error {
 	_, err := q.db.Exec(ctx, loadTournament, arg.ID, arg.Raw)
+	return err
+}
+
+const upsertStudentMetadata = `-- name: UpsertStudentMetadata :exec
+INSERT INTO student_metadata(id, metadata)
+VALUES ($1, $2)
+ON CONFLICT (id) DO UPDATE
+    SET metadata = EXCLUDED.metadata
+`
+
+type UpsertStudentMetadataParams struct {
+	ID       int32
+	Metadata []byte
+}
+
+// Replaces the whole document; it does not merge keys.
+func (q *Queries) UpsertStudentMetadata(ctx context.Context, arg UpsertStudentMetadataParams) error {
+	_, err := q.db.Exec(ctx, upsertStudentMetadata, arg.ID, arg.Metadata)
 	return err
 }

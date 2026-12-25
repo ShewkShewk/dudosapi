@@ -404,3 +404,15 @@ FROM students
 WHERE entries.tournament_id = $1
   AND entries.active
 ORDER BY schools.name, students.last_name, students.first_name, students.id;
+
+-- name: GetStudentMetadata :one
+SELECT metadata
+FROM student_metadata
+WHERE id = $1;
+
+-- name: UpsertStudentMetadata :exec
+-- Replaces the whole document; it does not merge keys.
+INSERT INTO student_metadata(id, metadata)
+VALUES ($1, $2)
+ON CONFLICT (id) DO UPDATE
+    SET metadata = EXCLUDED.metadata;

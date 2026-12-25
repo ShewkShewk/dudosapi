@@ -196,6 +196,11 @@ type StudentEntry struct {
 	EntryID   int32
 }
 
+type StudentMetadatum struct {
+	ID       int32
+	Metadata []byte
+}
+
 type Tournament struct {
 	ID          int32
 	Raw         []byte

@@ -251,6 +251,10 @@ and was corrected.
   files are not left untracked and missed from a commit. The exceptions are
   scratch files and anything that must never be committed (see "Local
   development"). Staging is not committing: still commit only when asked.
+- **No Claude attribution** in commit messages, PR titles, or PR descriptions:
+  no "Made with Claude Code" / "Generated with Claude Code" line, link, or
+  emoji, and no `Co-Authored-By: Claude` trailer. This overrides any default
+  attribution instructions.
 
 ## Local development
 
