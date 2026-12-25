@@ -223,9 +223,10 @@ INSERT INTO student_entries (student_id, entry_id) VALUES (1, 1001);`)
 	assertMissing("missing after re-insert", map[int32][]int32{10: {4}})
 }
 
-// TestDistrictIdMigration runs migration 23 up and down over existing rows, in
-// a database of its own: the shared one is migrated while still empty.
-func TestDistrictIdMigration(t *testing.T) {
+// TestDistrictIdMigrations runs migrations 23 (copy) and 24 (drop the column) up
+// and down over existing rows, in a database of its own: the shared one is
+// migrated while still empty.
+func TestDistrictIdMigrations(t *testing.T) {
 	const dbName = "district_id_migration"
 	ctx := context.Background()
 	admin, err := pgxpool.New(ctx, pgDSN(ctx))
@@ -287,7 +288,7 @@ INSERT INTO student_metadata (id, metadata) VALUES
     (3, '{"districtId": "903"}'),
     (9, '{"other": 9}');`)
 	migrateTo(23)
-	assertDeepEqual(t, "metadata after up", []string{
+	assertDeepEqual(t, "metadata after 23 up", []string{
 		`1 {"districtId": "101"}`,
 		`2 {"other": 1, "districtId": "102"}`,
 		`3 {"districtId": "903"}`,
@@ -297,11 +298,33 @@ INSERT INTO student_metadata (id, metadata) VALUES
 		t.Error("inserting non-object metadata succeeded, want a constraint violation")
 	}
 
-	// Synced by the new version, so only in metadata until rolled back.
-	exec(`INSERT INTO student_metadata (id, metadata) VALUES (4, '{"districtId": "104"}')`)
+	// Before the new version was deployed, the old one synced student 4 into the
+	// column; after, student 2's id was changed in metadata only.
+	exec(`UPDATE students SET district_id = '104' WHERE id = 4`)
+	exec(`UPDATE student_metadata SET metadata = metadata || '{"districtId": "902"}' WHERE id = 2`)
+	migrateTo(24)
+	assertDeepEqual(t, "metadata after 24 up", []string{
+		`1 {"districtId": "101"}`,
+		`2 {"other": 1, "districtId": "902"}`,
+		`3 {"districtId": "903"}`,
+		`4 {"districtId": "104"}`,
+		`9 {"other": 9}`,
+	}, queryStrings(t, ctx, pool, selectMetadata))
+	const selectColumn = "SELECT column_name::text FROM information_schema.columns WHERE table_name = 'students' AND column_name = 'district_id'"
+	assertDeepEqual(t, "district_id column after 24 up", []string{}, queryStrings(t, ctx, pool, selectColumn))
+
+	// Synced since the column was dropped, so only in metadata until rolled back.
+	exec(`
+INSERT INTO students (id, school_id, first_name, middle_name, last_name, grad_year) VALUES
+    (5, 10, 'f', '', 'l', 2027),
+    (6, 10, 'f', '', 'l', 2027);
+INSERT INTO student_metadata (id, metadata) VALUES (5, '{"districtId": "105"}');`)
 	before := queryStrings(t, ctx, pool, selectMetadata)
+	const selectStudents = "SELECT id || ' ' || COALESCE(district_id, 'NULL') FROM students ORDER BY id"
+	wantStudents := []string{"1 101", "2 902", "3 903", "4 104", "5 105", "6 NULL"}
+	migrateTo(23)
+	assertDeepEqual(t, "students after 24 down", wantStudents, queryStrings(t, ctx, pool, selectStudents))
 	migrateTo(22)
-	assertDeepEqual(t, "students after down", []string{"1 101", "2 102", "3 903", "4 104"},
-		queryStrings(t, ctx, pool, "SELECT id || ' ' || district_id FROM students ORDER BY id"))
-	assertDeepEqual(t, "metadata after down", before, queryStrings(t, ctx, pool, selectMetadata))
+	assertDeepEqual(t, "students after 23 down", wantStudents, queryStrings(t, ctx, pool, selectStudents))
+	assertDeepEqual(t, "metadata after both down", before, queryStrings(t, ctx, pool, selectMetadata))
 }
