@@ -18,6 +18,7 @@ import (
 	"github.com/exaring/otelpgx"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
+	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -463,12 +464,14 @@ func handleGetLatestPairings(conn *pgxpool.Pool, queries *sqlc.Queries) http.Han
 func handleSyncStudentDistrictIds(tb *tbapi.TabroomApi, queries *sqlc.Queries) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		ctx := r.Context()
-		needsUpdate, err := GetStudentsWithNoDistrictIdBySchool(ctx, queries)
+		needsUpdate, err := getStudentsForDistrictIdSync(ctx, queries, sqlc.GetStudentsForDistrictIdSyncParams{})
 		if err != nil {
 			http.Error(w, "handleSyncStudentDistrictIds: unable to get students with no district ids", http.StatusInternalServerError)
 			return
 		}
-		syncDistrictIds(w, r, tb, queries, needsUpdate, "handleSyncStudentDistrictIds")
+		if _, ok := syncDistrictIds(w, r, tb, queries, needsUpdate, "handleSyncStudentDistrictIds"); ok {
+			w.WriteHeader(http.StatusOK)
+		}
 	}
 }
 
@@ -481,23 +484,25 @@ func handleSyncTournamentStudentDistrictIds(tb *tbapi.TabroomApi, queries *sqlc.
 			return
 		}
 		tournId := int32(id)
-		force := false
-		if raw := r.URL.Query().Get("force"); raw != "" {
-			force, err = strconv.ParseBool(raw)
-			if err != nil {
-				http.Error(w, "invalid force value", http.StatusBadRequest)
-				return
-			}
+		force, err := parseForce(r)
+		if err != nil {
+			http.Error(w, "invalid force value", http.StatusBadRequest)
+			return
 		}
 		if !requireTournament(w, r, queries, tournId, "handleSyncTournamentStudentDistrictIds") {
 			return
 		}
-		needsUpdate, err := GetTournamentStudentsForDistrictIdSyncBySchool(ctx, queries, tournId, force)
+		needsUpdate, err := getStudentsForDistrictIdSync(ctx, queries, sqlc.GetStudentsForDistrictIdSyncParams{
+			TournamentID: pgtype.Int4{Int32: tournId, Valid: true},
+			Force:        force,
+		})
 		if err != nil {
 			http.Error(w, "handleSyncTournamentStudentDistrictIds: unable to get students of tournament", http.StatusInternalServerError)
 			return
 		}
-		syncDistrictIds(w, r, tb, queries, needsUpdate, "handleSyncTournamentStudentDistrictIds")
+		if _, ok := syncDistrictIds(w, r, tb, queries, needsUpdate, "handleSyncTournamentStudentDistrictIds"); ok {
+			w.WriteHeader(http.StatusOK)
+		}
 	}
 }
 
@@ -513,6 +518,21 @@ func requireTournament(w http.ResponseWriter, r *http.Request, queries *sqlc.Que
 	if err != nil {
 		log.Printf("%s: unable to look up tournament %v: %v", logPrefix, tournId, err)
 		http.Error(w, logPrefix+": unable to look up tournament", http.StatusInternalServerError)
+		return false
+	}
+	return true
+}
+
+// requireSchool is requireTournament for school schoolId.
+func requireSchool(w http.ResponseWriter, r *http.Request, queries *sqlc.Queries, schoolId int32, logPrefix string) bool {
+	_, err := queries.GetSchool(r.Context(), schoolId)
+	if errors.Is(err, pgx.ErrNoRows) {
+		http.Error(w, "school not found", http.StatusNotFound)
+		return false
+	}
+	if err != nil {
+		log.Printf("%s: unable to look up school %v: %v", logPrefix, schoolId, err)
+		http.Error(w, logPrefix+": unable to look up school", http.StatusInternalServerError)
 		return false
 	}
 	return true
@@ -550,6 +570,16 @@ func parsePathId(r *http.Request) (int32, error) {
 	return int32(id), err
 }
 
+// parseForce reads the force query parameter, which is false when absent or
+// empty.
+func parseForce(r *http.Request) (bool, error) {
+	raw := r.URL.Query().Get("force")
+	if raw == "" {
+		return false, nil
+	}
+	return strconv.ParseBool(raw)
+}
+
 func handleGetSchoolStudents(queries *sqlc.Queries) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		schoolId, err := parsePathId(r)
@@ -557,14 +587,7 @@ func handleGetSchoolStudents(queries *sqlc.Queries) http.HandlerFunc {
 			http.Error(w, "invalid school id", http.StatusBadRequest)
 			return
 		}
-		_, err = queries.GetSchool(r.Context(), schoolId)
-		if errors.Is(err, pgx.ErrNoRows) {
-			http.Error(w, "school not found", http.StatusNotFound)
-			return
-		}
-		if err != nil {
-			log.Printf("handleGetSchoolStudents: unable to look up school %v: %v", schoolId, err)
-			http.Error(w, "handleGetSchoolStudents: unable to look up school", http.StatusInternalServerError)
+		if !requireSchool(w, r, queries, schoolId, "handleGetSchoolStudents") {
 			return
 		}
 		students, err := getSchoolStudents(r.Context(), queries, schoolId)
@@ -598,6 +621,18 @@ func handleGetStudent(queries *sqlc.Queries) http.HandlerFunc {
 		if err := encode(w, r, http.StatusOK, student); err != nil {
 			log.Printf("handleGetStudent error encoding result %v", err)
 		}
+	}
+}
+
+// tabroomFailure says, for a 502 body, why a Tabroom student lookup failed.
+func tabroomFailure(err error) string {
+	switch {
+	case errors.Is(err, tbapi.ErrNotAuthenticated):
+		return "Tabroom rejected the session"
+	case errors.Is(err, tbapi.ErrAccessDenied):
+		return "Tabroom denied access to the student's school"
+	default:
+		return "unable to look up student in Tabroom"
 	}
 }
 
@@ -635,12 +670,8 @@ func handleSyncStudentDistrictId(tb studentDataGetter, queries *sqlc.Queries) ht
 		case errors.Is(err, pgx.ErrNoRows):
 			// Deleted since the check above.
 			http.Error(w, "student not found", http.StatusNotFound)
-		case errors.Is(err, tbapi.ErrNotAuthenticated):
-			http.Error(w, "handleSyncStudentDistrictId: Tabroom rejected the session", http.StatusBadGateway)
-		case errors.Is(err, tbapi.ErrAccessDenied):
-			http.Error(w, "handleSyncStudentDistrictId: Tabroom denied access to the student's school", http.StatusBadGateway)
 		case errors.Is(err, errTabroomLookup):
-			http.Error(w, "handleSyncStudentDistrictId: unable to look up student in Tabroom", http.StatusBadGateway)
+			http.Error(w, "handleSyncStudentDistrictId: "+tabroomFailure(err), http.StatusBadGateway)
 		default:
 			http.Error(w, "handleSyncStudentDistrictId: unable to write districtId for student", http.StatusInternalServerError)
 		}
@@ -715,30 +746,33 @@ func handlePatchStudentMetadata(queries *sqlc.Queries) http.HandlerFunc {
 }
 
 // syncDistrictIds looks up the district ids of needsUpdate (school id ->
-// student ids) in Tabroom, stores the ones fetched, and writes the response.
-// logPrefix starts its log lines and its error bodies.
-func syncDistrictIds(w http.ResponseWriter, r *http.Request, tb *tbapi.TabroomApi, queries *sqlc.Queries, needsUpdate map[int32][]int32, logPrefix string) {
+// student ids) in Tabroom and stores the ones fetched. If the sync got through
+// every school it returns true, with the error of each school it skipped, and
+// leaves the response to the caller. Otherwise it writes the error response, if
+// the client is still there, and returns false. logPrefix starts its log lines
+// and its error bodies.
+func syncDistrictIds(w http.ResponseWriter, r *http.Request, tb *tbapi.TabroomApi, queries *sqlc.Queries, needsUpdate map[int32][]int32, logPrefix string) (skippedSchools map[int32]error, ok bool) {
 	ctx := r.Context()
 	log.Printf("%s: Retrieving studentIds for %v schools, %v lookups at a time", logPrefix, len(needsUpdate), districtIdSyncConcurrency)
-	studentIdToDistrictId, fetchErr := fetchDistrictIdsForSchools(ctx, tb, needsUpdate, districtIdSyncConcurrency)
+	studentIdToDistrictId, skippedSchools, fetchErr := fetchDistrictIdsForSchools(ctx, tb, needsUpdate, districtIdSyncConcurrency)
 	log.Printf("%s: Able to get district Ids for %v students", logPrefix, len(studentIdToDistrictId))
 	// Keep whatever was fetched even if the sync was stopped early.
 	err := InsertDistrictIdsForStudents(ctx, queries, studentIdToDistrictId)
 	if err != nil {
 		log.Printf("%s: unable to write districtIds for students: %v", logPrefix, err)
 		http.Error(w, logPrefix+": unable to write districtIds for students", http.StatusInternalServerError)
-		return
+		return nil, false
 	}
 	if errors.Is(fetchErr, tbapi.ErrNotAuthenticated) {
-		http.Error(w, logPrefix+": Tabroom rejected the session, sync stopped early", http.StatusBadGateway)
-		return
+		http.Error(w, logPrefix+": "+tabroomFailure(fetchErr)+", sync stopped early", http.StatusBadGateway)
+		return nil, false
 	}
 	if fetchErr != nil {
 		// Only cancellation of the request itself gets here; the client is gone.
 		log.Printf("%s: sync stopped early: %v", logPrefix, fetchErr)
-		return
+		return nil, false
 	}
-	w.WriteHeader(http.StatusOK)
+	return skippedSchools, true
 }
 
 func handleGetSummary(queries *sqlc.Queries) http.HandlerFunc {

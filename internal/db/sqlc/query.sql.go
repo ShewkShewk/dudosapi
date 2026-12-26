@@ -720,27 +720,44 @@ func (q *Queries) GetStudentParticipationReport(ctx context.Context) ([]GetStude
 	return items, nil
 }
 
-const getStudentsWithNoDistrictIds = `-- name: GetStudentsWithNoDistrictIds :many
+const getStudentsForDistrictIdSync = `-- name: GetStudentsForDistrictIdSync :many
 SELECT students.id, students.school_id
 FROM students
          LEFT JOIN student_metadata ON student_metadata.id = students.id
-WHERE COALESCE(student_metadata.metadata ->> 'districtId', '') = ''
+WHERE ($1::int IS NULL
+    OR EXISTS (SELECT 1
+               FROM student_entries
+                        JOIN entries ON entries.id = student_entries.entry_id
+               WHERE student_entries.student_id = students.id
+                 AND entries.tournament_id = $1::int))
+  AND ($2::int IS NULL OR students.school_id = $2::int)
+  AND ($3::boolean OR COALESCE(student_metadata.metadata ->> 'districtId', '') = '')
+ORDER BY students.school_id, students.id
 `
 
-type GetStudentsWithNoDistrictIdsRow struct {
+type GetStudentsForDistrictIdSyncParams struct {
+	TournamentID pgtype.Int4
+	SchoolID     pgtype.Int4
+	Force        bool
+}
+
+type GetStudentsForDistrictIdSyncRow struct {
 	ID       int32
 	SchoolID pgtype.Int4
 }
 
-func (q *Queries) GetStudentsWithNoDistrictIds(ctx context.Context) ([]GetStudentsWithNoDistrictIdsRow, error) {
-	rows, err := q.db.Query(ctx, getStudentsWithNoDistrictIds)
+// Every stored student, narrowed to those with at least one entry (active or
+// not) in tournament_id and to those of school_id, for each that is not NULL.
+// Unless force is true, only those whose district id is still unset.
+func (q *Queries) GetStudentsForDistrictIdSync(ctx context.Context, arg GetStudentsForDistrictIdSyncParams) ([]GetStudentsForDistrictIdSyncRow, error) {
+	rows, err := q.db.Query(ctx, getStudentsForDistrictIdSync, arg.TournamentID, arg.SchoolID, arg.Force)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	var items []GetStudentsWithNoDistrictIdsRow
+	var items []GetStudentsForDistrictIdSyncRow
 	for rows.Next() {
-		var i GetStudentsWithNoDistrictIdsRow
+		var i GetStudentsForDistrictIdSyncRow
 		if err := rows.Scan(&i.ID, &i.SchoolID); err != nil {
 			return nil, err
 		}
@@ -920,49 +937,6 @@ func (q *Queries) GetTournamentSchoolResults(ctx context.Context, tournamentID p
 			&i.Wins,
 			&i.Losses,
 		); err != nil {
-			return nil, err
-		}
-		items = append(items, i)
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-	return items, nil
-}
-
-const getTournamentStudentsForDistrictIdSync = `-- name: GetTournamentStudentsForDistrictIdSync :many
-SELECT DISTINCT students.id, students.school_id
-FROM students
-         JOIN student_entries ON student_entries.student_id = students.id
-         JOIN entries ON entries.id = student_entries.entry_id
-         LEFT JOIN student_metadata ON student_metadata.id = students.id
-WHERE entries.tournament_id = $1
-  AND ($2::boolean OR COALESCE(student_metadata.metadata ->> 'districtId', '') = '')
-ORDER BY students.school_id, students.id
-`
-
-type GetTournamentStudentsForDistrictIdSyncParams struct {
-	TournamentID pgtype.Int4
-	Force        bool
-}
-
-type GetTournamentStudentsForDistrictIdSyncRow struct {
-	ID       int32
-	SchoolID pgtype.Int4
-}
-
-// Every student with at least one entry (active or not) in the tournament.
-// Unless force is true, only those whose district id is still unset.
-func (q *Queries) GetTournamentStudentsForDistrictIdSync(ctx context.Context, arg GetTournamentStudentsForDistrictIdSyncParams) ([]GetTournamentStudentsForDistrictIdSyncRow, error) {
-	rows, err := q.db.Query(ctx, getTournamentStudentsForDistrictIdSync, arg.TournamentID, arg.Force)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	var items []GetTournamentStudentsForDistrictIdSyncRow
-	for rows.Next() {
-		var i GetTournamentStudentsForDistrictIdSyncRow
-		if err := rows.Scan(&i.ID, &i.SchoolID); err != nil {
 			return nil, err
 		}
 		items = append(items, i)

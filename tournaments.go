@@ -386,42 +386,23 @@ func districtIdOrNil(districtId string) *string {
 	return &districtId
 }
 
-func GetStudentsWithNoDistrictIdBySchool(ctx context.Context, queries *sqlc.Queries) (map[int32][]int32, error) {
-	results, err := queries.GetStudentsWithNoDistrictIds(ctx)
+// getStudentsForDistrictIdSync returns school id -> student ids for the students
+// scope selects: see the GetStudentsForDistrictIdSync query.
+func getStudentsForDistrictIdSync(ctx context.Context, queries *sqlc.Queries, scope sqlc.GetStudentsForDistrictIdSyncParams) (map[int32][]int32, error) {
+	rows, err := queries.GetStudentsForDistrictIdSync(ctx, scope)
 	if err != nil {
-		log.Printf("getStudentsWithNoDistrictId unable to get students with no district ID %v", err)
+		log.Printf("getStudentsForDistrictIdSync: unable to get students (%+v): %v", scope, err)
 		return nil, err
 	}
-	return groupStudentIdsBySchool(results, func(v sqlc.GetStudentsWithNoDistrictIdsRow) (int32, int32) {
-		return v.SchoolID.Int32, v.ID
-	}), nil
-}
-
-// GetTournamentStudentsForDistrictIdSyncBySchool returns school id -> student
-// ids for every student with at least one entry, active or not, in the
-// tournament. Unless force is true, only students whose district id is still
-// unset are included.
-func GetTournamentStudentsForDistrictIdSyncBySchool(ctx context.Context, queries *sqlc.Queries, tournId int32, force bool) (map[int32][]int32, error) {
-	results, err := queries.GetTournamentStudentsForDistrictIdSync(ctx, sqlc.GetTournamentStudentsForDistrictIdSyncParams{
-		TournamentID: pgtype.Int4{Int32: tournId, Valid: true},
-		Force:        force,
-	})
-	if err != nil {
-		log.Printf("GetTournamentStudentsForDistrictIdSyncBySchool: unable to get students of tournament %v (force=%v): %v", tournId, force, err)
-		return nil, err
-	}
-	return groupStudentIdsBySchool(results, func(v sqlc.GetTournamentStudentsForDistrictIdSyncRow) (int32, int32) {
-		return v.SchoolID.Int32, v.ID
-	}), nil
+	return groupStudentIdsBySchool(rows), nil
 }
 
 // groupStudentIdsBySchool turns rows into school id -> student ids, in row
-// order. ids returns a row's school id and student id.
-func groupStudentIdsBySchool[R any](rows []R, ids func(R) (schoolId, studentId int32)) map[int32][]int32 {
+// order.
+func groupStudentIdsBySchool(rows []sqlc.GetStudentsForDistrictIdSyncRow) map[int32][]int32 {
 	grouped := make(map[int32][]int32)
 	for _, row := range rows {
-		schoolId, studentId := ids(row)
-		grouped[schoolId] = append(grouped[schoolId], studentId)
+		grouped[row.SchoolID.Int32] = append(grouped[row.SchoolID.Int32], row.ID)
 	}
 	return grouped
 }
@@ -467,7 +448,8 @@ func roundRobinStudentLookups(needsUpdate map[int32][]int32) []studentLookup {
 // fetchDistrictIdsForSchools looks up the district id of every student in
 // needsUpdate (school id -> student ids), up to concurrency lookups at a time
 // across all schools, in roundRobinStudentLookups order. It returns student
-// id -> district id for every lookup that succeeded and found a district id.
+// id -> district id for every lookup that succeeded and found a district id, and
+// school id -> the first error of every school that was skipped.
 //
 // A student Tabroom has no district id for is left out of the result, and the
 // school's other students are still looked up.
@@ -482,9 +464,9 @@ func roundRobinStudentLookups(needsUpdate map[int32][]int32) []studentLookup {
 // still rejected the session, so every lookup would fail: it stops the whole
 // sync and is returned. Cancelling ctx stops the sync too, and returns
 // ctx.Err(). Either way the district ids fetched before the stop are returned.
-func fetchDistrictIdsForSchools(ctx context.Context, tb studentDataGetter, needsUpdate map[int32][]int32, concurrency int) (map[int32]int32, error) {
+func fetchDistrictIdsForSchools(ctx context.Context, tb studentDataGetter, needsUpdate map[int32][]int32, concurrency int) (map[int32]int32, map[int32]error, error) {
 	studentIdToDistrictId := make(map[int32]int32)
-	skippedSchools := make(map[int32]bool)
+	skippedSchools := make(map[int32]error)
 	var accessDeniedSchools, failedSchools, missingDistrictIds int
 	var mu sync.Mutex
 	g, gctx := errgroup.WithContext(ctx)
@@ -496,7 +478,7 @@ func fetchDistrictIdsForSchools(ctx context.Context, tb studentDataGetter, needs
 		// Go blocks while concurrency lookups are already running.
 		g.Go(func() error {
 			mu.Lock()
-			skip := skippedSchools[lookup.schoolId]
+			skip := skippedSchools[lookup.schoolId] != nil
 			mu.Unlock()
 			// The school may have been skipped, or the sync stopped, while this
 			// lookup waited for a slot.
@@ -518,15 +500,15 @@ func fetchDistrictIdsForSchools(ctx context.Context, tb studentDataGetter, needs
 			case errors.Is(err, tbapi.ErrNotAuthenticated):
 				log.Printf("districtIdSync: Tabroom rejected the session for student %v, stopping the sync: %v", lookup.studentId, err)
 				return fmt.Errorf("student %v: %w", lookup.studentId, err)
-			case skippedSchools[lookup.schoolId]:
+			case skippedSchools[lookup.schoolId] != nil:
 				// Another lookup for this school already failed and was counted.
 			case errors.Is(err, tbapi.ErrAccessDenied):
 				log.Printf("districtIdSync: No access to school %v in Tabroom, skipping it: %v", lookup.schoolId, err)
-				skippedSchools[lookup.schoolId] = true
+				skippedSchools[lookup.schoolId] = err
 				accessDeniedSchools++
 			default:
 				log.Printf("districtIdSync: Unable to get student metadata for student %v, skipping the rest of school %v: %v", lookup.studentId, lookup.schoolId, err)
-				skippedSchools[lookup.schoolId] = true
+				skippedSchools[lookup.schoolId] = err
 				failedSchools++
 			}
 			return nil
@@ -538,7 +520,7 @@ func fetchDistrictIdsForSchools(ctx context.Context, tb studentDataGetter, needs
 		err = ctx.Err()
 	}
 	log.Printf("districtIdSync: %v schools denied access, %v schools stopped by another error, %v students with no district id in Tabroom", accessDeniedSchools, failedSchools, missingDistrictIds)
-	return studentIdToDistrictId, err
+	return studentIdToDistrictId, skippedSchools, err
 }
 
 var (
