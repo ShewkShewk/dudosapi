@@ -20,6 +20,13 @@ import (
 // seedSchoolCleanupData, whose students are 1, 2 and 3.
 func startStudentMetadataTest(t *testing.T) (context.Context, *pgxpool.Pool, string) {
 	t.Helper()
+	return startStudentTest(t, nil)
+}
+
+// startStudentTest is startStudentMetadataTest with a fake Tabroom that serves
+// the given students' edit pages.
+func startStudentTest(t *testing.T, tabroomStudents map[int]fakeTabroomStudent) (context.Context, *pgxpool.Pool, string) {
+	t.Helper()
 	resetDB(t)
 	ctx := context.Background()
 	pool, err := pgxpool.New(ctx, pgDSN(ctx))
@@ -29,7 +36,7 @@ func startStudentMetadataTest(t *testing.T) (context.Context, *pgxpool.Pool, str
 	t.Cleanup(pool.Close)
 	seedSchoolCleanupData(t, ctx, pool)
 
-	tabroomServer := newFakeTabroomServer()
+	tabroomServer := newFakeTabroomServerWithStudents(tabroomStudents)
 	t.Cleanup(tabroomServer.Close)
 	handler, err := NewServer(&Config{
 		tabroomConfig:      &TabroomConfig{hostname: tabroomServer.URL, username: "test-user", password: "test-password"},

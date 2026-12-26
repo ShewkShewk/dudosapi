@@ -57,6 +57,7 @@ func NewServer(config *Config) (http.Handler, error) {
 	mux.Handle("POST /tournaments/{id}/students/district-ids/sync", handleSyncTournamentStudentDistrictIds(tb, queries))
 	mux.Handle("GET /tournaments/{id}/reports/students/active", handleGetTournamentActiveStudents(queries))
 	mux.Handle("GET /students/{id}", handleGetStudent(queries))
+	mux.Handle("POST /students/{id}/district-id/sync", handleSyncStudentDistrictId(tb, queries))
 	mux.Handle("GET /students/{id}/metadata", handleGetStudentMetadata(queries))
 	mux.Handle("PATCH /students/{id}/metadata", handlePatchStudentMetadata(queries))
 	return instrumentHandler(mux), nil
@@ -596,6 +597,52 @@ func handleGetStudent(queries *sqlc.Queries) http.HandlerFunc {
 		}
 		if err := encode(w, r, http.StatusOK, student); err != nil {
 			log.Printf("handleGetStudent error encoding result %v", err)
+		}
+	}
+}
+
+// handleSyncStudentDistrictId answers every Tabroom failure with a 502, access
+// denied included: a 403 from the deployed service always means Cloud Run
+// rejected the caller.
+func handleSyncStudentDistrictId(tb studentDataGetter, queries *sqlc.Queries) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		studentId, err := parsePathId(r)
+		if err != nil {
+			http.Error(w, "invalid student id", http.StatusBadRequest)
+			return
+		}
+		_, err = queries.GetStudent(r.Context(), studentId)
+		if errors.Is(err, pgx.ErrNoRows) {
+			http.Error(w, "student not found", http.StatusNotFound)
+			return
+		}
+		if err != nil {
+			log.Printf("handleSyncStudentDistrictId: unable to look up student %v: %v", studentId, err)
+			http.Error(w, "handleSyncStudentDistrictId: unable to look up student", http.StatusInternalServerError)
+			return
+		}
+		metadata, err := syncStudentDistrictId(r.Context(), tb, queries, studentId)
+		if err != nil {
+			log.Printf("handleSyncStudentDistrictId: unable to sync student %v: %v", studentId, err)
+		}
+		switch {
+		case err == nil:
+			if err := encode(w, r, http.StatusOK, json.RawMessage(metadata)); err != nil {
+				log.Printf("handleSyncStudentDistrictId error encoding result %v", err)
+			}
+		case errors.Is(err, errNoTabroomDistrictId):
+			http.Error(w, "Tabroom has no district id for this student", http.StatusNotFound)
+		case errors.Is(err, pgx.ErrNoRows):
+			// Deleted since the check above.
+			http.Error(w, "student not found", http.StatusNotFound)
+		case errors.Is(err, tbapi.ErrNotAuthenticated):
+			http.Error(w, "handleSyncStudentDistrictId: Tabroom rejected the session", http.StatusBadGateway)
+		case errors.Is(err, tbapi.ErrAccessDenied):
+			http.Error(w, "handleSyncStudentDistrictId: Tabroom denied access to the student's school", http.StatusBadGateway)
+		case errors.Is(err, errTabroomLookup):
+			http.Error(w, "handleSyncStudentDistrictId: unable to look up student in Tabroom", http.StatusBadGateway)
+		default:
+			http.Error(w, "handleSyncStudentDistrictId: unable to write districtId for student", http.StatusInternalServerError)
 		}
 	}
 }
