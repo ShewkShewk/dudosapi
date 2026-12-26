@@ -622,6 +622,88 @@ paths:
                 type: string
                 const: "handleSyncTournamentStudentDistrictIds: Tabroom rejected the session, sync stopped early"
 
+  /schools/{id}/students/district-ids/sync:
+    post:
+      tags: [students]
+      operationId: syncSchoolStudentDistrictIds
+      summary: Fill in (or refresh) the district ids of one school's students from Tabroom
+      description: |
+        Like `POST /students/district-ids/sync`, but only for students whose
+        current school is this one, across all imported tournaments, whether or
+        not they are on an active entry. No request body.
+
+        By default only students whose district id is still unset are looked
+        up. With `force=true`, every student of the school is looked up again
+        and the stored district id is overwritten with Tabroom's. A failed
+        lookup, or a student whose Tabroom record has no district id, leaves
+        the student's existing district id as it was: a forced refresh never
+        clears a district id. A missing district id is not an error.
+
+        Unlike the syncs that span schools, any failed lookup is reported as a
+        `502`, including Tabroom denying access to the school. The school's
+        students not yet looked up are then skipped, but the district ids that
+        were fetched are still written. Up to 15 lookups run concurrently, so a
+        school the login cannot see can cost up to 15 lookups.
+
+        A stored school with no students to look up returns `200` without
+        contacting Tabroom.
+      parameters:
+        - $ref: "#/components/parameters/SchoolId"
+        - name: force
+          in: query
+          required: false
+          description: |
+            Look up every student of the school, including those that already
+            have a district id. Parsed with Go's `strconv.ParseBool` (`1`, `t`,
+            `T`, `TRUE`, `true`, `True`, `0`, `f`, `F`, `FALSE`, `false`,
+            `False`). Absent or empty means `false`.
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: Every lookup finished. Empty body.
+        "400":
+          description: The `id` path segment is not a 32-bit integer, or `force` is not a boolean.
+          content:
+            text/plain:
+              schema:
+                type: string
+                enum:
+                  - invalid school id
+                  - invalid force value
+        "404":
+          description: No school with this id is stored.
+          content:
+            text/plain:
+              schema:
+                type: string
+                const: school not found
+        "500":
+          description: Looking up the school, reading its students, or writing the fetched district ids failed.
+          content:
+            text/plain:
+              schema:
+                type: string
+                enum:
+                  - "handleSyncSchoolStudentDistrictIds: unable to look up school"
+                  - "handleSyncSchoolStudentDistrictIds: unable to get students of school"
+                  - "handleSyncSchoolStudentDistrictIds: unable to write districtIds for students"
+        "502":
+          description: |
+            A Tabroom lookup failed, so the sync stopped early: Tabroom rejected
+            the session even after logging in again, denied access to the
+            school, or failed in some other way. District ids fetched before
+            that were written.
+          content:
+            text/plain:
+              schema:
+                type: string
+                enum:
+                  - "handleSyncSchoolStudentDistrictIds: Tabroom rejected the session, sync stopped early"
+                  - "handleSyncSchoolStudentDistrictIds: Tabroom denied access to the student's school, sync stopped early"
+                  - "handleSyncSchoolStudentDistrictIds: unable to look up student in Tabroom, sync stopped early"
+
   /schools/{id}/students:
     get:
       tags: [schools]
@@ -633,13 +715,7 @@ paths:
         many as the school's `studentCount` in `GET /schools`. Ordered by last
         name, then first name, then `tabroomId`.
       parameters:
-        - name: id
-          in: path
-          required: true
-          description: Tabroom school id, as returned by `GET /schools`.
-          schema:
-            type: integer
-            format: int32
+        - $ref: "#/components/parameters/SchoolId"
       responses:
         "200":
           description: The school's students. Empty array when it has none.
@@ -822,8 +898,9 @@ paths:
 
         `districtId` is the district id returned by the student reports. Once
         set, a sync only overwrites it if it is
-        `POST /students/{id}/district-id/sync`, or
-        `POST /tournaments/{id}/students/district-ids/sync` with `force=true`.
+        `POST /students/{id}/district-id/sync`, or, with `force=true`,
+        `POST /tournaments/{id}/students/district-ids/sync` or
+        `POST /schools/{id}/students/district-ids/sync`.
         Once removed, the next sync that covers the student looks it up again.
 
         The request's `Content-Type` is not checked.
@@ -896,6 +973,14 @@ components:
       description: Enforced by Cloud Run IAM at the edge, e.g. `gcloud auth print-identity-token`. Tokens expire after one hour.
 
   parameters:
+    SchoolId:
+      name: id
+      in: path
+      required: true
+      description: Tabroom school id, as returned by `GET /schools`.
+      schema:
+        type: integer
+        format: int32
     TournamentId:
       name: id
       in: path
@@ -1310,7 +1395,8 @@ components:
           description: |
             The student's district id: the `districtId` key of their metadata.
             `null` until a sync (`POST /students/district-ids/sync`,
-            `POST /tournaments/{id}/students/district-ids/sync` or
+            `POST /tournaments/{id}/students/district-ids/sync`,
+            `POST /schools/{id}/students/district-ids/sync` or
             `POST /students/{id}/district-id/sync`) or
             `PATCH /students/{id}/metadata` has set it.
         schoolName:
@@ -1435,7 +1521,8 @@ components:
           description: |
             The student's district id: the `districtId` key of their metadata.
             `null` until a sync (`POST /students/district-ids/sync`,
-            `POST /tournaments/{id}/students/district-ids/sync` or
+            `POST /tournaments/{id}/students/district-ids/sync`,
+            `POST /schools/{id}/students/district-ids/sync` or
             `POST /students/{id}/district-id/sync`) or
             `PATCH /students/{id}/metadata` has set it.
         firstName:

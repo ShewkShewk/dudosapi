@@ -422,12 +422,6 @@ FROM student_tournaments st
 GROUP BY students.id, students.first_name, students.last_name, student_metadata.id, schools.name
 ORDER BY schools.name, students.last_name, students.first_name, students.id;
 
--- name: GetStudentsWithNoDistrictIds :many
-SELECT students.id, students.school_id
-FROM students
-         LEFT JOIN student_metadata ON student_metadata.id = students.id
-WHERE COALESCE(student_metadata.metadata ->> 'districtId', '') = '';
-
 -- name: InsertDistrictIdForStudent :batchexec
 -- Sets only the districtId key, keeping the rest of the student's metadata.
 INSERT INTO student_metadata(id, metadata)
@@ -435,15 +429,20 @@ VALUES (sqlc.arg(id), jsonb_build_object('districtId', sqlc.arg(district_id)::te
 ON CONFLICT (id) DO UPDATE
     SET metadata = student_metadata.metadata || EXCLUDED.metadata;
 
--- name: GetTournamentStudentsForDistrictIdSync :many
--- Every student with at least one entry (active or not) in the tournament.
+-- name: GetStudentsForDistrictIdSync :many
+-- Every stored student, narrowed to those with at least one entry (active or
+-- not) in tournament_id and to those of school_id, for each that is not NULL.
 -- Unless force is true, only those whose district id is still unset.
-SELECT DISTINCT students.id, students.school_id
+SELECT students.id, students.school_id
 FROM students
-         JOIN student_entries ON student_entries.student_id = students.id
-         JOIN entries ON entries.id = student_entries.entry_id
          LEFT JOIN student_metadata ON student_metadata.id = students.id
-WHERE entries.tournament_id = sqlc.arg(tournament_id)
+WHERE (sqlc.narg(tournament_id)::int IS NULL
+    OR EXISTS (SELECT 1
+               FROM student_entries
+                        JOIN entries ON entries.id = student_entries.entry_id
+               WHERE student_entries.student_id = students.id
+                 AND entries.tournament_id = sqlc.narg(tournament_id)::int))
+  AND (sqlc.narg(school_id)::int IS NULL OR students.school_id = sqlc.narg(school_id)::int)
   AND (sqlc.arg(force)::boolean OR COALESCE(student_metadata.metadata ->> 'districtId', '') = '')
 ORDER BY students.school_id, students.id;
 

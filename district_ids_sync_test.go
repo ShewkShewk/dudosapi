@@ -9,7 +9,9 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/ShewkShewk/dudosapi/internal/db/sqlc"
 	"github.com/ShewkShewk/tbapi"
+	"github.com/jackc/pgx/v5/pgtype"
 )
 
 // fakeStudentDataGetter answers GetStudentData from errs (student id -> error),
@@ -82,9 +84,12 @@ func TestFetchDistrictIdsSkipsFailedSchools(t *testing.T) {
 		32: errors.New("unable to find student data in response"),
 	}}
 
-	got, err := fetchDistrictIdsForSchools(context.Background(), fake, needsUpdate, 1)
+	got, skipped, err := fetchDistrictIdsForSchools(context.Background(), fake, needsUpdate, 1)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
+	}
+	if len(skipped) != 2 || !errors.Is(skipped[2], tbapi.ErrAccessDenied) || skipped[3] != fake.errs[32] {
+		t.Errorf("skipped schools: got %v, want 2 denied access and 3 with its own error", skipped)
 	}
 	if want := districtIdsFor(11, 12, 13, 31); !maps.Equal(got, want) {
 		t.Errorf("district ids: got %v, want %v", got, want)
@@ -101,9 +106,12 @@ func TestFetchDistrictIdsLeavesOutMissingDistrictIds(t *testing.T) {
 	}
 	fake := &fakeStudentDataGetter{noDistrictId: map[int32]bool{11: true}}
 
-	got, err := fetchDistrictIdsForSchools(context.Background(), fake, needsUpdate, 1)
+	got, skipped, err := fetchDistrictIdsForSchools(context.Background(), fake, needsUpdate, 1)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
+	}
+	if len(skipped) != 0 {
+		t.Errorf("skipped schools: got %v, want none", skipped)
 	}
 	if want := districtIdsFor(12, 13, 21); !maps.Equal(got, want) {
 		t.Errorf("district ids: got %v, want %v", got, want)
@@ -122,9 +130,12 @@ func TestFetchDistrictIdsStopsWhenNotAuthenticated(t *testing.T) {
 		12: fmt.Errorf("%w: session rejected after logging in again", tbapi.ErrNotAuthenticated),
 	}}
 
-	got, err := fetchDistrictIdsForSchools(context.Background(), fake, needsUpdate, 1)
+	got, skipped, err := fetchDistrictIdsForSchools(context.Background(), fake, needsUpdate, 1)
 	if !errors.Is(err, tbapi.ErrNotAuthenticated) {
 		t.Fatalf("error: got %v, want one matching tbapi.ErrNotAuthenticated", err)
+	}
+	if len(skipped) != 0 {
+		t.Errorf("skipped schools: got %v, want none", skipped)
 	}
 	if want := districtIdsFor(11, 21); !maps.Equal(got, want) {
 		t.Errorf("district ids fetched before the stop: got %v, want %v", got, want)
@@ -147,9 +158,12 @@ func TestFetchDistrictIdsStopsWhenCancelled(t *testing.T) {
 		}
 	}}
 
-	got, err := fetchDistrictIdsForSchools(ctx, fake, needsUpdate, 1)
+	got, skipped, err := fetchDistrictIdsForSchools(ctx, fake, needsUpdate, 1)
 	if !errors.Is(err, context.Canceled) {
 		t.Fatalf("error: got %v, want context.Canceled", err)
+	}
+	if len(skipped) != 0 {
+		t.Errorf("skipped schools: got %v, want none", skipped)
 	}
 	if want := districtIdsFor(11, 21); !maps.Equal(got, want) {
 		t.Errorf("district ids fetched before the stop: got %v, want %v", got, want)
@@ -171,9 +185,12 @@ func TestFetchDistrictIdsConcurrently(t *testing.T) {
 	}
 	fake := &fakeStudentDataGetter{}
 
-	got, err := fetchDistrictIdsForSchools(context.Background(), fake, needsUpdate, 15)
+	got, skipped, err := fetchDistrictIdsForSchools(context.Background(), fake, needsUpdate, 15)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
+	}
+	if len(skipped) != 0 {
+		t.Errorf("skipped schools: got %v, want none", skipped)
 	}
 	if want := districtIdsFor(all...); !maps.Equal(got, want) {
 		t.Errorf("got %v district ids, want %v", len(got), len(want))
@@ -184,10 +201,10 @@ func TestFetchDistrictIdsConcurrently(t *testing.T) {
 }
 
 func TestGroupStudentIdsBySchool(t *testing.T) {
-	type row struct{ school, student int32 }
-	got := groupStudentIdsBySchool([]row{{10, 1}, {20, 2}, {10, 3}}, func(r row) (int32, int32) {
-		return r.school, r.student
-	})
+	row := func(schoolId, studentId int32) sqlc.GetStudentsForDistrictIdSyncRow {
+		return sqlc.GetStudentsForDistrictIdSyncRow{ID: studentId, SchoolID: pgtype.Int4{Int32: schoolId, Valid: true}}
+	}
+	got := groupStudentIdsBySchool([]sqlc.GetStudentsForDistrictIdSyncRow{row(10, 1), row(20, 2), row(10, 3)})
 	want := map[int32][]int32{10: {1, 3}, 20: {2}}
 	if !maps.EqualFunc(got, want, slices.Equal[[]int32]) {
 		t.Errorf("got %v, want %v", got, want)

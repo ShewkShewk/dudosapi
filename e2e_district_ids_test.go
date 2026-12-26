@@ -8,11 +8,11 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
-	"slices"
 	"testing"
 
 	"github.com/ShewkShewk/dudosapi/internal/db/sqlc"
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -61,7 +61,7 @@ INSERT INTO student_entries (student_id, entry_id) VALUES
 	}
 }
 
-func TestTournamentStudentsForDistrictIdSync(t *testing.T) {
+func TestStudentsForDistrictIdSync(t *testing.T) {
 	resetDB(t)
 	ctx := context.Background()
 	pool, err := pgxpool.New(ctx, pgDSN(ctx))
@@ -72,23 +72,35 @@ func TestTournamentStudentsForDistrictIdSync(t *testing.T) {
 	seedDistrictIdSyncData(t, ctx, pool)
 	queries := sqlc.New(pool)
 
+	// 0 means every tournament, or every school.
 	cases := []struct {
-		tournId int32
-		force   bool
-		want    map[int32][]int32
+		tournId, schoolId int32
+		force             bool
+		want              map[int32][]int32
 	}{
-		{1, false, map[int32][]int32{10: {1}, 20: {2, 5}}},
-		{1, true, map[int32][]int32{10: {1, 3}, 20: {2, 5}}},
-		{2, false, map[int32][]int32{10: {4}, 20: {5}}},
-		{3, false, map[int32][]int32{}},
-		{3, true, map[int32][]int32{20: {6}}},
+		{0, 0, false, map[int32][]int32{10: {1, 4}, 20: {2, 5}}},
+		{0, 0, true, map[int32][]int32{10: {1, 3, 4}, 20: {2, 5, 6}}},
+		{1, 0, false, map[int32][]int32{10: {1}, 20: {2, 5}}},
+		{1, 0, true, map[int32][]int32{10: {1, 3}, 20: {2, 5}}},
+		{2, 0, false, map[int32][]int32{10: {4}, 20: {5}}},
+		{3, 0, false, map[int32][]int32{}},
+		{3, 0, true, map[int32][]int32{20: {6}}},
+		{0, 10, false, map[int32][]int32{10: {1, 4}}},
+		{0, 10, true, map[int32][]int32{10: {1, 3, 4}}},
+		{0, 404, true, map[int32][]int32{}},
+		{1, 10, true, map[int32][]int32{10: {1, 3}}},
 	}
 	for _, c := range cases {
-		got, err := GetTournamentStudentsForDistrictIdSyncBySchool(ctx, queries, c.tournId, c.force)
+		label := fmt.Sprintf("tournament %d school %d force=%v", c.tournId, c.schoolId, c.force)
+		got, err := getStudentsForDistrictIdSync(ctx, queries, sqlc.GetStudentsForDistrictIdSyncParams{
+			TournamentID: pgtype.Int4{Int32: c.tournId, Valid: c.tournId != 0},
+			SchoolID:     pgtype.Int4{Int32: c.schoolId, Valid: c.schoolId != 0},
+			Force:        c.force,
+		})
 		if err != nil {
-			t.Fatalf("tournament %d force=%v: %v", c.tournId, c.force, err)
+			t.Fatalf("%s: %v", label, err)
 		}
-		assertDeepEqual(t, fmt.Sprintf("tournament %d force=%v", c.tournId, c.force), c.want, got)
+		assertDeepEqual(t, label, c.want, got)
 	}
 }
 
@@ -183,12 +195,9 @@ func TestInsertDistrictIdsForStudents(t *testing.T) {
 	}
 	assertMissing := func(label string, want map[int32][]int32) {
 		t.Helper()
-		got, err := GetStudentsWithNoDistrictIdBySchool(ctx, queries)
+		got, err := getStudentsForDistrictIdSync(ctx, queries, sqlc.GetStudentsForDistrictIdSyncParams{})
 		if err != nil {
-			t.Fatalf("%s: GetStudentsWithNoDistrictIdBySchool: %v", label, err)
-		}
-		for _, ids := range got {
-			slices.Sort(ids)
+			t.Fatalf("%s: getStudentsForDistrictIdSync: %v", label, err)
 		}
 		assertDeepEqual(t, label, want, got)
 	}
@@ -327,4 +336,37 @@ INSERT INTO student_metadata (id, metadata) VALUES (5, '{"districtId": "105"}');
 	migrateTo(22)
 	assertDeepEqual(t, "students after 23 down", wantStudents, queryStrings(t, ctx, pool, selectStudents))
 	assertDeepEqual(t, "metadata after both down", before, queryStrings(t, ctx, pool, selectMetadata))
+}
+
+// TestBulkDistrictIdSyncResponses checks what the syncs that span schools answer
+// when Tabroom lookups fail: a school that is denied, or that fails in another
+// way, is skipped without an error, but a rejected session is a 502.
+func TestBulkDistrictIdSyncResponses(t *testing.T) {
+	// Students 1, 2 and 3 are in schools 10, 20 and 30, and all in tournament 1.
+	const selectMetadata = "SELECT id || ' ' || metadata::text FROM student_metadata ORDER BY id"
+	for _, c := range []struct{ path, logPrefix string }{
+		{"/students/district-ids/sync", "handleSyncStudentDistrictIds"},
+		{"/tournaments/1/students/district-ids/sync", "handleSyncTournamentStudentDistrictIds"},
+	} {
+		t.Run(c.logPrefix+"/schools skipped", func(t *testing.T) {
+			ctx, pool, baseURL := startStudentTest(t, map[int]fakeTabroomStudent{
+				1: {errMessage: "You do not have access to that chapter"},
+				2: {districtId: "5002"},
+				// 3 has no page in Tabroom, which is a generic failure.
+			})
+			status, body := request(t, http.MethodPost, baseURL+c.path, "")
+			if status != http.StatusOK || body != "" {
+				t.Errorf("got %d %q, want 200 with an empty body", status, body)
+			}
+			assertDeepEqual(t, "stored metadata", []string{`2 {"districtId": "5002"}`}, queryStrings(t, ctx, pool, selectMetadata))
+		})
+		t.Run(c.logPrefix+"/session rejected", func(t *testing.T) {
+			rejected := fakeTabroomStudent{errMessage: "You are not logged in"}
+			_, _, baseURL := startStudentTest(t, map[int]fakeTabroomStudent{1: rejected, 2: rejected, 3: rejected})
+			status, body := request(t, http.MethodPost, baseURL+c.path, "")
+			if want := c.logPrefix + ": Tabroom rejected the session, sync stopped early\n"; status != http.StatusBadGateway || body != want {
+				t.Errorf("got %d %q, want 502 %q", status, body, want)
+			}
+		})
+	}
 }
