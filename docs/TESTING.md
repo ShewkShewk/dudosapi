@@ -35,11 +35,12 @@ something that speaks the same protocol, so the real `NewServer(config)`
 handler runs completely unmodified against them:
 
 - **Tabroom** — a plain `httptest.Server` (`e2e_tabroom_fake_test.go`)
-  implementing the four endpoints `tbapi.TabroomApi` actually calls: the
+  implementing the five endpoints `tbapi.TabroomApi` actually calls: the
   login page (scraped for a salt/sha form), the login POST (sets a
-  `TabroomToken` cookie), the tournament listing (scraped HTML), and
-  `download_data.mhtml` (returns a fixture's JSON verbatim). No real Tabroom
-  account is needed, and results are deterministic.
+  `TabroomToken` cookie), the tournament listing (scraped HTML),
+  `download_data.mhtml` (returns a fixture's JSON verbatim), and the student
+  edit page (scraped for the district id). No real Tabroom account is
+  needed, and results are deterministic.
 - **Postgres** — a real `postgres:16-alpine` container
   (`e2e_postgres_test.go`), started once per test binary run in `TestMain`.
   `db/migrations/` is applied through the `golang-migrate` Go library

@@ -708,6 +708,68 @@ paths:
                 type: string
                 const: "handleGetStudent: unable to get student"
 
+  /students/{id}/district-id/sync:
+    post:
+      tags: [students]
+      operationId: syncStudentDistrictId
+      summary: Fill in or refresh one student's district id from Tabroom
+      description: |
+        Looks the student up in Tabroom and stores the district id found there
+        as `districtId` in their metadata, overwriting any existing one. Other
+        metadata keys are left alone. No request body.
+
+        Unlike the bulk syncs, a lookup that fails or finds no district id is
+        reported as an error. The stored metadata is then left as it was: a sync
+        never clears a district id.
+
+        The student must be in an imported tournament. Otherwise the call
+        returns `404` without contacting Tabroom, even if metadata is still
+        stored for them.
+      parameters:
+        - $ref: "#/components/parameters/StudentId"
+      responses:
+        "200":
+          description: The district id was stored. The whole metadata document after the change.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentMetadata"
+        "400":
+          $ref: "#/components/responses/InvalidStudentId"
+        "404":
+          description: |
+            No student with this id is stored, or their Tabroom record has no
+            district id (`school_sid` missing, empty, or not a 32-bit integer).
+          content:
+            text/plain:
+              schema:
+                type: string
+                enum:
+                  - student not found
+                  - Tabroom has no district id for this student
+        "500":
+          description: Looking up the stored student, or writing the district id, failed.
+          content:
+            text/plain:
+              schema:
+                type: string
+                enum:
+                  - "handleSyncStudentDistrictId: unable to look up student"
+                  - "handleSyncStudentDistrictId: unable to write districtId for student"
+        "502":
+          description: |
+            The Tabroom lookup failed: Tabroom rejected the session even after
+            logging in again, denied access to the student's school, or failed
+            in some other way.
+          content:
+            text/plain:
+              schema:
+                type: string
+                enum:
+                  - "handleSyncStudentDistrictId: Tabroom rejected the session"
+                  - "handleSyncStudentDistrictId: Tabroom denied access to the student's school"
+                  - "handleSyncStudentDistrictId: unable to look up student in Tabroom"
+
   /students/{id}/metadata:
     parameters:
       - $ref: "#/components/parameters/StudentId"
@@ -759,7 +821,8 @@ paths:
         If they have none yet, it is created, even if the body only removes keys.
 
         `districtId` is the district id returned by the student reports. Once
-        set, it is only overwritten by
+        set, a sync only overwrites it if it is
+        `POST /students/{id}/district-id/sync`, or
         `POST /tournaments/{id}/students/district-ids/sync` with `force=true`.
         Once removed, the next sync that covers the student looks it up again.
 
@@ -1246,8 +1309,9 @@ components:
           type: [string, "null"]
           description: |
             The student's district id: the `districtId` key of their metadata.
-            `null` until a sync (`POST /students/district-ids/sync` or
-            `POST /tournaments/{id}/students/district-ids/sync`) or
+            `null` until a sync (`POST /students/district-ids/sync`,
+            `POST /tournaments/{id}/students/district-ids/sync` or
+            `POST /students/{id}/district-id/sync`) or
             `PATCH /students/{id}/metadata` has set it.
         schoolName:
           type: string
@@ -1370,8 +1434,9 @@ components:
           type: [string, "null"]
           description: |
             The student's district id: the `districtId` key of their metadata.
-            `null` until a sync (`POST /students/district-ids/sync` or
-            `POST /tournaments/{id}/students/district-ids/sync`) or
+            `null` until a sync (`POST /students/district-ids/sync`,
+            `POST /tournaments/{id}/students/district-ids/sync` or
+            `POST /students/{id}/district-id/sync`) or
             `PATCH /students/{id}/metadata` has set it.
         firstName:
           type: string

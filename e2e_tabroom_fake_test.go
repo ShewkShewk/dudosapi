@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"strconv"
 )
 
@@ -19,12 +20,27 @@ type fakeTabroomTournament struct {
 	dataJSON []byte
 }
 
-// newFakeTabroomServer stands up an httptest.Server implementing the four
-// endpoints tbapi.TabroomApi actually calls (see tbapi's auth.go/api.go):
-// the login page, the login POST, the tournament listing, and tournament
-// data download. Auth always succeeds; there's no reason to exercise
-// tbapi's own login logic here, only dudosapi's use of the client.
+// fakeTabroomStudent is what fakeTabroomServer's student edit page answers for
+// one student: a redirect carrying errMessage if that is set, as Tabroom does
+// for denied access or a rejected session, and otherwise the edit form with
+// districtId, which may be empty, as its school_sid.
+type fakeTabroomStudent struct {
+	districtId string
+	errMessage string
+}
+
+// newFakeTabroomServer is newFakeTabroomServerWithStudents with no students.
 func newFakeTabroomServer(tournaments ...fakeTabroomTournament) *httptest.Server {
+	return newFakeTabroomServerWithStudents(nil, tournaments...)
+}
+
+// newFakeTabroomServerWithStudents stands up an httptest.Server implementing the five
+// endpoints tbapi.TabroomApi actually calls (see tbapi's auth.go/api.go):
+// the login page, the login POST, the tournament listing, tournament data
+// download, and the student edit page (a 404 for ids not in students). Login
+// always succeeds; there's no reason to exercise tbapi's own login logic here,
+// only dudosapi's use of the client.
+func newFakeTabroomServerWithStudents(students map[int]fakeTabroomStudent, tournaments ...fakeTabroomTournament) *httptest.Server {
 	byID := make(map[int]fakeTabroomTournament, len(tournaments))
 	for _, t := range tournaments {
 		byID[t.id] = t
@@ -68,6 +84,25 @@ func newFakeTabroomServer(tournaments ...fakeTabroomTournament) *httptest.Server
 		}
 		w.Header().Set("Content-Type", "application/json")
 		w.Write(t.dataJSON)
+	})
+
+	mux.HandleFunc("GET /user/chapter/student_edit.mhtml", func(w http.ResponseWriter, r *http.Request) {
+		id, err := strconv.Atoi(r.URL.Query().Get("student_id"))
+		if err != nil {
+			http.Error(w, "invalid student_id", http.StatusBadRequest)
+			return
+		}
+		student, ok := students[id]
+		if !ok {
+			http.Error(w, "unknown student_id", http.StatusNotFound)
+			return
+		}
+		if student.errMessage != "" {
+			http.Redirect(w, r, "/user/home.mhtml?err="+url.QueryEscape(student.errMessage), http.StatusFound)
+			return
+		}
+		fmt.Fprintf(w, `<input type="text" name="first" value="f"><input type="text" name="middle" value="">`+
+			`<input type="text" name="last" value="l"><input type="text" name="school_sid" value="%s">`, student.districtId)
 	})
 
 	return httptest.NewServer(mux)

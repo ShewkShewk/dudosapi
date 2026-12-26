@@ -541,6 +541,37 @@ func fetchDistrictIdsForSchools(ctx context.Context, tb studentDataGetter, needs
 	return studentIdToDistrictId, err
 }
 
+var (
+	errTabroomLookup       = errors.New("tabroom student lookup failed")
+	errNoTabroomDistrictId = errors.New("tabroom has no district id for the student")
+)
+
+// syncStudentDistrictId looks up one student's district id in Tabroom, stores
+// it over any existing one, and returns the student's whole metadata document.
+//
+// Nothing is stored on error. The error matches errTabroomLookup, as well as
+// tbapi's own error, if the lookup failed; errNoTabroomDistrictId if Tabroom has
+// no district id for the student; and pgx.ErrNoRows if the student neither
+// exists nor has metadata.
+func syncStudentDistrictId(ctx context.Context, tb studentDataGetter, queries *sqlc.Queries, studentId int32) ([]byte, error) {
+	studentData, err := tb.GetStudentData(ctx, int(studentId))
+	if err != nil {
+		return nil, fmt.Errorf("%w: %w", errTabroomLookup, err)
+	}
+	if studentData.StudentId == nil {
+		return nil, errNoTabroomDistrictId
+	}
+	changes, err := json.Marshal(map[string]string{districtIdKey: strconv.Itoa(int(*studentData.StudentId))})
+	if err != nil {
+		return nil, err
+	}
+	return queries.PatchStudentMetadata(ctx, sqlc.PatchStudentMetadataParams{
+		ID:          studentId,
+		Changes:     changes,
+		RemovedKeys: []string{}, // not nil, which would be a NULL array
+	})
+}
+
 func InsertDistrictIdsForStudents(ctx context.Context, queries *sqlc.Queries, toInsert map[int32]int32) error {
 	bulkInsert := make([]sqlc.InsertDistrictIdForStudentParams, len(toInsert))
 	i := 0
