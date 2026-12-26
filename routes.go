@@ -54,6 +54,7 @@ func NewServer(config *Config) (http.Handler, error) {
 	mux.Handle("GET /summary", handleGetSummary(queries))
 	mux.Handle("GET /schools", handleGetSchools(queries))
 	mux.Handle("GET /schools/{id}/students", handleGetSchoolStudents(queries))
+	mux.Handle("POST /schools/{id}/students/district-ids/sync", handleSyncSchoolStudentDistrictIds(tb, queries))
 	mux.Handle("POST /students/district-ids/sync", handleSyncStudentDistrictIds(tb, queries))
 	mux.Handle("POST /tournaments/{id}/students/district-ids/sync", handleSyncTournamentStudentDistrictIds(tb, queries))
 	mux.Handle("GET /tournaments/{id}/reports/students/active", handleGetTournamentActiveStudents(queries))
@@ -503,6 +504,43 @@ func handleSyncTournamentStudentDistrictIds(tb *tbapi.TabroomApi, queries *sqlc.
 		if _, ok := syncDistrictIds(w, r, tb, queries, needsUpdate, "handleSyncTournamentStudentDistrictIds"); ok {
 			w.WriteHeader(http.StatusOK)
 		}
+	}
+}
+
+// handleSyncSchoolStudentDistrictIds answers 502 if the school was skipped, which
+// the syncs that span schools do not: here that school is the whole request.
+func handleSyncSchoolStudentDistrictIds(tb *tbapi.TabroomApi, queries *sqlc.Queries) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		schoolId, err := parsePathId(r)
+		if err != nil {
+			http.Error(w, "invalid school id", http.StatusBadRequest)
+			return
+		}
+		force, err := parseForce(r)
+		if err != nil {
+			http.Error(w, "invalid force value", http.StatusBadRequest)
+			return
+		}
+		if !requireSchool(w, r, queries, schoolId, "handleSyncSchoolStudentDistrictIds") {
+			return
+		}
+		needsUpdate, err := getStudentsForDistrictIdSync(r.Context(), queries, sqlc.GetStudentsForDistrictIdSyncParams{
+			SchoolID: pgtype.Int4{Int32: schoolId, Valid: true},
+			Force:    force,
+		})
+		if err != nil {
+			http.Error(w, "handleSyncSchoolStudentDistrictIds: unable to get students of school", http.StatusInternalServerError)
+			return
+		}
+		skippedSchools, ok := syncDistrictIds(w, r, tb, queries, needsUpdate, "handleSyncSchoolStudentDistrictIds")
+		if !ok {
+			return
+		}
+		if err := skippedSchools[schoolId]; err != nil {
+			http.Error(w, "handleSyncSchoolStudentDistrictIds: "+tabroomFailure(err)+", sync stopped early", http.StatusBadGateway)
+			return
+		}
+		w.WriteHeader(http.StatusOK)
 	}
 }
 
