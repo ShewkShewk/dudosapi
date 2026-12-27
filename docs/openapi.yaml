@@ -749,6 +749,91 @@ paths:
                   - "handleGetSchoolStudents: unable to look up school"
                   - "handleGetSchoolStudents: unable to get students"
 
+  /students/search:
+    post:
+      tags: [students]
+      operationId: searchStudents
+      summary: Search students by name
+      description: |
+        Splits `query` on whitespace and returns the students for whom every
+        resulting word appears somewhere in their first, middle or last name.
+        Case and word order do not matter, but accents and spelling do. `%`, `_`
+        and `\` have no special meaning.
+
+        Searches every stored student, whether or not they have an active entry.
+        Changes nothing: it is a `POST` so that student names stay out of the
+        URL, and so out of request logs and telemetry.
+
+        Unknown keys in the body are ignored, and the request's `Content-Type`
+        is not checked.
+      requestBody:
+        required: true
+        description: At most 4096 bytes.
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [query]
+              properties:
+                query:
+                  type: string
+                  description: Must contain a non-whitespace character, and no `\u0000`.
+                schoolId:
+                  type: [integer, "null"]
+                  format: int32
+                  description: |
+                    Only return students of this school. An id that is not stored
+                    matches no students. Omitted or `null` searches every school.
+                limit:
+                  type: [integer, "null"]
+                  minimum: 1
+                  maximum: 100
+                  default: 25
+                  description: The most students to return. `null` is the same as omitting it.
+            example:
+              query: jane smith
+              schoolId: 123
+              limit: 25
+      responses:
+        "200":
+          description: |
+            The matching students, `[]` when there are none. Those whose last name
+            starts with one of the words come first; within each group they are
+            ordered by last name, first name, then student id. Nothing indicates
+            whether `limit` cut the list short.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StudentSearchResult"
+        "400":
+          description: The body could not be read or is not a valid search.
+          content:
+            text/plain:
+              schema:
+                type: string
+                enum:
+                  - unable to read body
+                  - body must be a JSON object with a string query and optional integer schoolId and limit
+                  - query must not be empty
+                  - query must not contain a null character
+                  - limit must be between 1 and 100
+        "413":
+          description: The body is over 4096 bytes.
+          content:
+            text/plain:
+              schema:
+                type: string
+                const: body too large
+        "500":
+          description: Searching failed.
+          content:
+            text/plain:
+              schema:
+                type: string
+                const: "handleSearchStudents: unable to search students"
+
   /students/{id}:
     get:
       tags: [students]
@@ -1495,6 +1580,37 @@ components:
             Empty when the student has no entries.
           items:
             $ref: "#/components/schemas/TournamentParticipationEntry"
+
+    StudentSearchResult:
+      type: object
+      required: [tabroomId, districtId, firstName, middleName, lastName, gradYear, schoolId, schoolName]
+      properties:
+        tabroomId:
+          type: integer
+          format: int32
+          description: The student's Tabroom student id.
+        districtId:
+          type: [string, "null"]
+          description: |
+            The student's district id: the `districtId` key of their metadata.
+            `null` when unset.
+        firstName:
+          type: string
+        middleName:
+          type: string
+          description: '`""` when the student has no middle name.'
+        lastName:
+          type: string
+        gradYear:
+          type: integer
+          format: int32
+        schoolId:
+          type: integer
+          format: int32
+          description: Tabroom id of the student's current school.
+        schoolName:
+          type: string
+          description: The student's current school. `""` when the school has no stored name.
 
     StudentMetadata:
       type: object

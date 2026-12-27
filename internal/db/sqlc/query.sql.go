@@ -989,3 +989,77 @@ func (q *Queries) PatchStudentMetadata(ctx context.Context, arg PatchStudentMeta
 	err := row.Scan(&metadata)
 	return metadata, err
 }
+
+const searchStudents = `-- name: SearchStudents :many
+SELECT students.id,
+       students.first_name,
+       students.middle_name,
+       students.last_name,
+       students.grad_year,
+       schools.id   AS school_id,
+       schools.name AS school_name,
+       COALESCE(student_metadata.metadata ->> 'districtId', '')::text AS district_id
+FROM students
+         JOIN schools ON schools.id = students.school_id
+         LEFT JOIN student_metadata ON student_metadata.id = students.id
+WHERE ($1::int IS NULL OR students.school_id = $1::int)
+  AND NOT EXISTS (SELECT 1
+                  FROM unnest($2::text[]) AS token
+                  WHERE concat_ws(' ', students.first_name, students.middle_name, students.last_name)
+                            NOT ILIKE '%' || token || '%')
+ORDER BY EXISTS (SELECT 1
+                 FROM unnest($2::text[]) AS token
+                 WHERE students.last_name ILIKE token || '%') DESC,
+         students.last_name, students.first_name, students.id
+LIMIT $3::int
+`
+
+type SearchStudentsParams struct {
+	SchoolID   pgtype.Int4
+	Tokens     []string
+	MaxResults int32
+}
+
+type SearchStudentsRow struct {
+	ID         int32
+	FirstName  string
+	MiddleName string
+	LastName   string
+	GradYear   int32
+	SchoolID   int32
+	SchoolName pgtype.Text
+	DistrictID string
+}
+
+// Every token must appear, ignoring case, in one of the student's names. tokens
+// are ILIKE patterns: the caller escapes their wildcards. school_id only filters
+// when it is not NULL. Students whose last name starts with a token come first.
+// district_id is the empty string when unset.
+func (q *Queries) SearchStudents(ctx context.Context, arg SearchStudentsParams) ([]SearchStudentsRow, error) {
+	rows, err := q.db.Query(ctx, searchStudents, arg.SchoolID, arg.Tokens, arg.MaxResults)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []SearchStudentsRow
+	for rows.Next() {
+		var i SearchStudentsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.FirstName,
+			&i.MiddleName,
+			&i.LastName,
+			&i.GradYear,
+			&i.SchoolID,
+			&i.SchoolName,
+			&i.DistrictID,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}

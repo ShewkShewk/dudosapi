@@ -129,6 +129,18 @@ type Student struct {
 	Tournaments []TournamentParticipationEntry `json:"tournaments"`
 }
 
+type StudentSearchResult struct {
+	TabroomId int32 `json:"tabroomId"`
+	// DistrictId is nil until a district id sync has filled it in.
+	DistrictId *string `json:"districtId"`
+	FirstName  string  `json:"firstName"`
+	MiddleName string  `json:"middleName"`
+	LastName   string  `json:"lastName"`
+	GradYear   int32   `json:"gradYear"`
+	SchoolId   int32   `json:"schoolId"`
+	SchoolName string  `json:"schoolName"`
+}
+
 type Event struct {
 	Id                 int32  `json:"id"`
 	Name               string `json:"name"`

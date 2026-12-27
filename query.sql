@@ -464,6 +464,33 @@ WHERE entries.tournament_id = $1
   AND entries.active
 ORDER BY schools.name, students.last_name, students.first_name, students.id;
 
+-- name: SearchStudents :many
+-- Every token must appear, ignoring case, in one of the student's names. tokens
+-- are ILIKE patterns: the caller escapes their wildcards. school_id only filters
+-- when it is not NULL. Students whose last name starts with a token come first.
+-- district_id is the empty string when unset.
+SELECT students.id,
+       students.first_name,
+       students.middle_name,
+       students.last_name,
+       students.grad_year,
+       schools.id   AS school_id,
+       schools.name AS school_name,
+       COALESCE(student_metadata.metadata ->> 'districtId', '')::text AS district_id
+FROM students
+         JOIN schools ON schools.id = students.school_id
+         LEFT JOIN student_metadata ON student_metadata.id = students.id
+WHERE (sqlc.narg(school_id)::int IS NULL OR students.school_id = sqlc.narg(school_id)::int)
+  AND NOT EXISTS (SELECT 1
+                  FROM unnest(sqlc.arg(tokens)::text[]) AS token
+                  WHERE concat_ws(' ', students.first_name, students.middle_name, students.last_name)
+                            NOT ILIKE '%' || token || '%')
+ORDER BY EXISTS (SELECT 1
+                 FROM unnest(sqlc.arg(tokens)::text[]) AS token
+                 WHERE students.last_name ILIKE token || '%') DESC,
+         students.last_name, students.first_name, students.id
+LIMIT sqlc.arg(max_results)::int;
+
 -- name: GetStudentMetadata :one
 SELECT metadata
 FROM student_metadata
