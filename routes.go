@@ -58,6 +58,9 @@ func NewServer(config *Config) (http.Handler, error) {
 	mux.Handle("POST /students/district-ids/sync", handleSyncStudentDistrictIds(tb, queries))
 	mux.Handle("POST /tournaments/{id}/students/district-ids/sync", handleSyncTournamentStudentDistrictIds(tb, queries))
 	mux.Handle("GET /tournaments/{id}/reports/students/active", handleGetTournamentActiveStudents(queries))
+	// A POST so that the names searched for travel in the body: otelhttp exports
+	// query strings, and Cloud Run logs them.
+	mux.Handle("POST /students/search", handleSearchStudents(queries))
 	mux.Handle("GET /students/{id}", handleGetStudent(queries))
 	mux.Handle("POST /students/{id}/district-id/sync", handleSyncStudentDistrictId(tb, queries))
 	mux.Handle("GET /students/{id}/metadata", handleGetStudentMetadata(queries))
@@ -658,6 +661,35 @@ func handleGetStudent(queries *sqlc.Queries) http.HandlerFunc {
 		}
 		if err := encode(w, r, http.StatusOK, student); err != nil {
 			log.Printf("handleGetStudent error encoding result %v", err)
+		}
+	}
+}
+
+func handleSearchStudents(queries *sqlc.Queries) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		body, err := io.ReadAll(http.MaxBytesReader(w, r.Body, maxStudentSearchBytes))
+		if err != nil {
+			var tooLarge *http.MaxBytesError
+			if errors.As(err, &tooLarge) {
+				http.Error(w, "body too large", http.StatusRequestEntityTooLarge)
+				return
+			}
+			http.Error(w, "unable to read body", http.StatusBadRequest)
+			return
+		}
+		search, err := parseStudentSearch(body)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
+		students, err := searchStudents(r.Context(), queries, search)
+		if err != nil {
+			log.Printf("handleSearchStudents: unable to search students: %v", err)
+			http.Error(w, "handleSearchStudents: unable to search students", http.StatusInternalServerError)
+			return
+		}
+		if err := encode(w, r, http.StatusOK, students); err != nil {
+			log.Printf("handleSearchStudents error encoding result %v", err)
 		}
 	}
 }
