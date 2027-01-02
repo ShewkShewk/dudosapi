@@ -20,8 +20,11 @@ const shutdownTimeout = 8 * time.Second
 
 type TabroomConfig struct {
 	hostname string
-	username string
-	password string
+	// apiHostname is Tabroom's separate JSON API, which only starting a section
+	// needs; empty disables that.
+	apiHostname string
+	username    string
+	password    string
 }
 type Config struct {
 	addr               string
@@ -93,9 +96,10 @@ func main() {
 	if err := run(ctx, &Config{
 		addr: getAddr(),
 		tabroomConfig: &TabroomConfig{
-			hostname: os.Getenv("TABROOM_HOSTNAME"),
-			username: os.Getenv("TABROOM_USERNAME"),
-			password: os.Getenv("TABROOM_PASSWORD"),
+			hostname:    os.Getenv("TABROOM_HOSTNAME"),
+			apiHostname: os.Getenv("TABROOM_API_HOSTNAME"),
+			username:    os.Getenv("TABROOM_USERNAME"),
+			password:    os.Getenv("TABROOM_PASSWORD"),
 		},
 		dbConnectionString: os.Getenv("DB_CONNECTION_STRING"),
 	}); err != nil {

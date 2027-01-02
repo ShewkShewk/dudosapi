@@ -357,6 +357,86 @@ paths:
         "500":
           description: The database lookup failed, including for a `limit` above the int32 range that wraps negative. Empty body; details are only in the server log.
 
+  /sections/{id}/start:
+    post:
+      tags: [tournaments]
+      operationId: startSection
+      summary: Mark every judge in a section as started in Tabroom
+      description: |
+        Marks each judge assigned to the section as started, as the start button
+        on Tabroom's round status page does. No request body.
+
+        The section's judges are the ones stored by the last import, so a judge
+        changed in Tabroom since then is not picked up until the next one.
+
+        Only Tabroom is changed. `started` in
+        `GET /tournaments/{id}/pairings/latest` and the published pairings page
+        keep their old value until the tournament is imported again.
+
+        If a judge can't be started, the others are still tried, unless Tabroom
+        rejected the session or denied access. Judges already started stay
+        started, so the call is safe to repeat after a failure.
+      parameters:
+        - $ref: "#/components/parameters/SectionId"
+      responses:
+        "204":
+          description: Every judge in the section is marked as started.
+        "400":
+          description: The `id` path segment is not a 32-bit integer.
+          content:
+            text/plain:
+              schema:
+                type: string
+                const: invalid section id
+        "404":
+          description: No section with this id is stored.
+          content:
+            text/plain:
+              schema:
+                type: string
+                const: section not found
+        "409":
+          description: |
+            The section has no judges, or a judge has no linked Tabroom account
+            and so can't be started. In the second case every other judge was
+            started.
+          content:
+            text/plain:
+              schema:
+                type: string
+              examples:
+                noJudges:
+                  value: section has no judges
+                noAccount:
+                  value: "handleStartSection: started 1 of 2 judges: a judge has no Tabroom account"
+        "500":
+          description: Looking up the section failed, or the service has no `TABROOM_API_HOSTNAME`.
+          content:
+            text/plain:
+              schema:
+                type: string
+              examples:
+                lookup:
+                  value: "handleStartSection: unable to look up section"
+                notConfigured:
+                  value: "handleStartSection: started 0 of 2 judges: TABROOM_API_HOSTNAME is not set"
+        "502":
+          description: |
+            Tabroom did not accept a start: it rejected the session even after
+            logging in again, denied access to the tournament, or failed in some
+            other way. The body says how many judges were started.
+          content:
+            text/plain:
+              schema:
+                type: string
+              examples:
+                session:
+                  value: "handleStartSection: started 0 of 2 judges: Tabroom rejected the session"
+                accessDenied:
+                  value: "handleStartSection: started 0 of 2 judges: Tabroom denied access to the tournament"
+                other:
+                  value: "handleStartSection: started 1 of 2 judges: unable to mark a judge as started in Tabroom"
+
   /summary:
     get:
       tags: [summary]
@@ -1058,6 +1138,14 @@ components:
       description: Enforced by Cloud Run IAM at the edge, e.g. `gcloud auth print-identity-token`. Tokens expire after one hour.
 
   parameters:
+    SectionId:
+      name: id
+      in: path
+      required: true
+      description: Tabroom section id, as returned by `GET /tournaments/{id}/pairings/latest` (`sectionId`).
+      schema:
+        type: integer
+        format: int32
     SchoolId:
       name: id
       in: path

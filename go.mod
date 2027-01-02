@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	cloud.google.com/go/storage v1.72.0
-	github.com/ShewkShewk/tbapi v0.0.0-20261220034911-3e2c75200260
+	github.com/ShewkShewk/tbapi v0.0.0-20270102030803-1430bccc22e5
 	github.com/a-h/templ v0.3.1118
 	github.com/exaring/otelpgx v0.14.0
 	github.com/golang-migrate/migrate/v4 v4.20.1

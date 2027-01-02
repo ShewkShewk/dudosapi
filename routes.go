@@ -51,6 +51,7 @@ func NewServer(config *Config) (http.Handler, error) {
 	mux.Handle("POST /tournaments/{id}/import", handleImportTournament(tb, dbConn, queries, storageClient))
 	mux.Handle("DELETE /tournaments/{id}", handleDeleteTournament(queries))
 	mux.Handle("GET /tournaments/{id}/pairings/latest", handleGetLatestPairings(dbConn, queries))
+	mux.Handle("POST /sections/{id}/start", handleStartSection(tb, queries))
 	mux.Handle("GET /summary", handleGetSummary(queries))
 	mux.Handle("GET /schools", handleGetSchools(queries))
 	mux.Handle("GET /schools/{id}/students", handleGetSchoolStudents(queries))
@@ -269,6 +270,7 @@ func getTabroomApi(config *Config) (*tbapi.TabroomApi, error) {
 	tabroomConfig := config.tabroomConfig
 	built, err := tbapi.NewBuilder().
 		WithHostname(tabroomConfig.hostname).
+		WithApiHostname(tabroomConfig.apiHostname).
 		WithUsername(tabroomConfig.username).
 		WithPassword(tabroomConfig.password).
 		Build()

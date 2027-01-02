@@ -24,13 +24,17 @@ API, and [`TESTING.md`](./TESTING.md) for the end-to-end test suite.
 
    ```sh
    TABROOM_HOSTNAME=
+   TABROOM_API_HOSTNAME=
    TABROOM_USERNAME=
    TABROOM_PASSWORD=
    DB_CONNECTION_STRING=postgres://myuser:mypassword@localhost:5432/dudos_duda
    LOCAL_DB_URL=postgres://myuser:mypassword@localhost:5432/dudos_duda?sslmode=disable
    ```
 
-   `TABROOM_*` are credentials for the Tabroom API (`tbapi`). `DB_CONNECTION_STRING`
+   `TABROOM_*` are credentials for the Tabroom API (`tbapi`). `TABROOM_API_HOSTNAME`
+   is the URL of Tabroom's separate JSON API, under the same parent domain as
+   `TABROOM_HOSTNAME`; only `POST /sections/{id}/start` needs it, and that
+   returns a `500` when it is unset. `DB_CONNECTION_STRING`
    is what the app itself connects with; `LOCAL_DB_URL` is a separate var read by
    `migrate_db.sh` (it takes a `sslmode` query param the app doesn't need).
    `PORT` is optional and defaults to `8080`.
@@ -86,6 +90,7 @@ import.go             Tabroom -> Postgres import logic
 tournaments.go         pairings/school-status read logic
 domain.go              API response types
 encode.go               JSON encode/decode helpers
+sections.go             starting a section in Tabroom
 summary.go              /summary handler logic
 student_metadata.go      student metadata patch validation
 pairings.templ, schools.templ   published HTML pages

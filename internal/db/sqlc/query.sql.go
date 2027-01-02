@@ -540,6 +540,54 @@ func (q *Queries) GetSchools(ctx context.Context) ([]GetSchoolsRow, error) {
 	return items, nil
 }
 
+const getSectionJudges = `-- name: GetSectionJudges :many
+SELECT DISTINCT events.tournament_id,
+                rounds.id AS round_id,
+                judges.id AS judge_id,
+                judges.person_id
+FROM sections
+         JOIN rounds ON sections.round_id = rounds.id
+         JOIN events ON rounds.event_id = events.id
+         LEFT JOIN ballots ON ballots.section_id = sections.id
+         LEFT JOIN judges ON ballots.judge_id = judges.id
+WHERE sections.id = $1
+ORDER BY judge_id
+`
+
+type GetSectionJudgesRow struct {
+	TournamentID pgtype.Int4
+	RoundID      int32
+	JudgeID      pgtype.Int4
+	PersonID     pgtype.Int4
+}
+
+// One row per judge; a stored section without judges has one row with a null
+// judge, and an unknown section has no rows.
+func (q *Queries) GetSectionJudges(ctx context.Context, id int32) ([]GetSectionJudgesRow, error) {
+	rows, err := q.db.Query(ctx, getSectionJudges, id)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []GetSectionJudgesRow
+	for rows.Next() {
+		var i GetSectionJudgesRow
+		if err := rows.Scan(
+			&i.TournamentID,
+			&i.RoundID,
+			&i.JudgeID,
+			&i.PersonID,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const getSpeakerAwards = `-- name: GetSpeakerAwards :many
 SELECT speaker_awards.rank                                     as rank,
        CONCAT_WS(' ', students.first_name, students.last_name) AS student_name,
