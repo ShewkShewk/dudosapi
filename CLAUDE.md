@@ -171,6 +171,18 @@ service URL.
 
 ## Adding end-to-end tests
 
+**When you add an endpoint, or new behavior to an existing one, consider whether
+the e2e suite should cover it, in the same change.** Usually it should:
+
+- a new read endpoint over imported data: request it in `runScenario`, and add a
+  want field to `e2eScenario` and `goldenFile`, so every scenario checks it;
+- new behavior in an import or an existing endpoint: add a scenario whose fixture
+  triggers it, unless an existing fixture already does;
+- writes, parameters, and error responses: a separate `e2e_*_test.go` test, as
+  `e2e_start_section_test.go` does.
+
+If you decide against it, say so and why when you report the change.
+
 The e2e suite (`e2e_*_test.go`, root package, `//go:build e2e`) drives the
 real `NewServer(cfg)` handler through a full import against fake/containerized
 dependencies — no mocks of app code. See [`docs/TESTING.md`](./docs/TESTING.md)
@@ -196,7 +208,8 @@ To add a new scenario:
    shape) returning an `e2eScenario` with the fixture path, tournament
    id/date/name, and the exact expected `TournamentPairings`,
    `TournamentSchoolsStatus`, `TournamentEventSchoolCounts`, and `Summary`
-   values.
+   values, plus the schools, events, tournament list, school results, speaker
+   and entry awards (by event id), and student participation.
 3. Append `solo(yourNewScenario())` to the `sequences` slice in
    `TestImportScenarios` (`e2e_test.go`).
 
@@ -208,7 +221,7 @@ behavior (a later import overwriting the previously published pages,
 `Summary` counting globally rather than per-tournament), add an
 `e2eScenarioSequence` builder that composes more than one `e2eScenario` — see
 `multipleTournamentsScenario` for the pattern. Only the *last* scenario in a
-sequence has its `wantSummary` checked, since summary counts reflect
+sequence has its `wantSummary` and `wantParticipation` checked, since both reflect
 everything imported so far, not just that one scenario's own tournament.
 
 Full Tabroom exports (`testdata/e2e/duda_*.json`, `dudaSeasonScenario`) keep
@@ -217,9 +230,9 @@ literals. Regenerate those with `UPDATE_E2E_GOLDENS=1 go test -tags=e2e -run
 TestImportScenarios ./...` only after an *intended* behavior change, and
 review the diff; never regenerate just to make a failing test pass.
 
-Write no new assertion code — `runScenario` and its `assertDeepEqual` helper
+For a new scenario, write no new assertion code — `runScenario` and its `assertDeepEqual` helper
 already run every scenario end to end (import → read back pairings/status/
-event-school-counts/summary JSON → check published GCS HTML); only the expected values change per
+event-school-counts/results/awards/reports/summary JSON → check published GCS HTML); only the expected values change per
 scenario or sequence.
 
 Two correctness traps in expected values, both easy to get wrong because

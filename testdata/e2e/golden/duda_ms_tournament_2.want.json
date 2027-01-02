@@ -2979,6 +2979,3310 @@
     "tournamentCount": 1,
     "roundCount": 336
   },
+  "tournaments": [
+    {
+      "id": 42028,
+      "date": "2026-11-07",
+      "name": "DUDA Middle School Tournament 2",
+      "loaded": true,
+      "updatedTime": "2026-12-18T01:21:51"
+    },
+    {
+      "id": 42238,
+      "date": "2026-12-05",
+      "name": "DUDA High School Tournament 3",
+      "loaded": false,
+      "updatedTime": ""
+    },
+    {
+      "id": 42359,
+      "date": "2026-12-12",
+      "name": "DUDA Middle School Tournament 3",
+      "loaded": false,
+      "updatedTime": ""
+    }
+  ],
+  "schoolResults": [
+    {
+      "schoolId": 40536,
+      "schoolName": "DESA",
+      "events": [
+        {
+          "id": 401171,
+          "name": "Advanced Policy",
+          "entryCount": 2,
+          "studentCount": 4,
+          "entryWins": 5,
+          "entryLosses": 3
+        },
+        {
+          "id": 401173,
+          "name": "Beginner Policy",
+          "entryCount": 5,
+          "studentCount": 10,
+          "entryWins": 16,
+          "entryLosses": 3
+        }
+      ]
+    },
+    {
+      "schoolId": 40684,
+      "schoolName": "W.H. Gaston Middle School",
+      "events": [
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 2,
+          "studentCount": 8,
+          "entryWins": 2,
+          "entryLosses": 6
+        }
+      ]
+    },
+    {
+      "schoolId": 40758,
+      "schoolName": "Rosemont MS",
+      "events": [
+        {
+          "id": 401175,
+          "name": "CAD",
+          "entryCount": 5,
+          "studentCount": 9,
+          "entryWins": 13,
+          "entryLosses": 7
+        }
+      ]
+    },
+    {
+      "schoolId": 40964,
+      "schoolName": "PL Prep at JW Ray",
+      "events": [
+        {
+          "id": 401173,
+          "name": "Beginner Policy",
+          "entryCount": 1,
+          "studentCount": 2,
+          "entryWins": 2,
+          "entryLosses": 2
+        },
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 3,
+          "studentCount": 9,
+          "entryWins": 3,
+          "entryLosses": 9
+        }
+      ]
+    },
+    {
+      "schoolId": 41176,
+      "schoolName": "Benjamin Franklin Academy",
+      "events": [
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 3,
+          "studentCount": 15,
+          "entryWins": 5,
+          "entryLosses": 7
+        }
+      ]
+    },
+    {
+      "schoolId": 41359,
+      "schoolName": "W.B. Travis Middle School",
+      "events": [
+        {
+          "id": 401171,
+          "name": "Advanced Policy",
+          "entryCount": 5,
+          "studentCount": 10,
+          "entryWins": 14,
+          "entryLosses": 6
+        },
+        {
+          "id": 401173,
+          "name": "Beginner Policy",
+          "entryCount": 7,
+          "studentCount": 12,
+          "entryWins": 11,
+          "entryLosses": 16
+        },
+        {
+          "id": 401176,
+          "name": "Open Policy",
+          "entryCount": 3,
+          "studentCount": 4,
+          "entryWins": 4,
+          "entryLosses": 7
+        }
+      ]
+    },
+    {
+      "schoolId": 41456,
+      "schoolName": "Royce West Leadership Academy",
+      "events": [
+        {
+          "id": 401175,
+          "name": "CAD",
+          "entryCount": 3,
+          "studentCount": 5,
+          "entryWins": 6,
+          "entryLosses": 6
+        }
+      ]
+    },
+    {
+      "schoolId": 41600,
+      "schoolName": "JL Long Middle School",
+      "events": [
+        {
+          "id": 401171,
+          "name": "Advanced Policy",
+          "entryCount": 1,
+          "studentCount": 1,
+          "entryWins": 3,
+          "entryLosses": 1
+        },
+        {
+          "id": 401173,
+          "name": "Beginner Policy",
+          "entryCount": 2,
+          "studentCount": 4,
+          "entryWins": 2,
+          "entryLosses": 6
+        }
+      ]
+    },
+    {
+      "schoolId": 44290,
+      "schoolName": "Dealey",
+      "events": [
+        {
+          "id": 401172,
+          "name": "Advanced WS Debate",
+          "entryCount": 1,
+          "studentCount": 3,
+          "entryWins": 4,
+          "entryLosses": 0
+        },
+        {
+          "id": 401173,
+          "name": "Beginner Policy",
+          "entryCount": 1,
+          "studentCount": 1,
+          "entryWins": 2,
+          "entryLosses": 2
+        }
+      ]
+    },
+    {
+      "schoolId": 44553,
+      "schoolName": "John Lewis School of Social Justice",
+      "events": [
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 1,
+          "studentCount": 3,
+          "entryWins": 0,
+          "entryLosses": 4
+        }
+      ]
+    },
+    {
+      "schoolId": 44756,
+      "schoolName": "Irma Rangel YWLS (MS)",
+      "events": [
+        {
+          "id": 401172,
+          "name": "Advanced WS Debate",
+          "entryCount": 4,
+          "studentCount": 14,
+          "entryWins": 3,
+          "entryLosses": 13
+        },
+        {
+          "id": 401173,
+          "name": "Beginner Policy",
+          "entryCount": 5,
+          "studentCount": 10,
+          "entryWins": 14,
+          "entryLosses": 6
+        },
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 5,
+          "studentCount": 18,
+          "entryWins": 10,
+          "entryLosses": 10
+        }
+      ]
+    },
+    {
+      "schoolId": 46460,
+      "schoolName": "Mata Montessori (MS)",
+      "events": [
+        {
+          "id": 401172,
+          "name": "Advanced WS Debate",
+          "entryCount": 1,
+          "studentCount": 3,
+          "entryWins": 1,
+          "entryLosses": 3
+        },
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 4,
+          "studentCount": 14,
+          "entryWins": 8,
+          "entryLosses": 8
+        }
+      ]
+    },
+    {
+      "schoolId": 46495,
+      "schoolName": "Raul Quintanilla MS",
+      "events": [
+        {
+          "id": 401172,
+          "name": "Advanced WS Debate",
+          "entryCount": 1,
+          "studentCount": 4,
+          "entryWins": 0,
+          "entryLosses": 4
+        },
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 1,
+          "studentCount": 5,
+          "entryWins": 1,
+          "entryLosses": 3
+        }
+      ]
+    },
+    {
+      "schoolId": 46499,
+      "schoolName": "Sudie L. Williams TAG",
+      "events": [
+        {
+          "id": 401171,
+          "name": "Advanced Policy",
+          "entryCount": 1,
+          "studentCount": 2,
+          "entryWins": 1,
+          "entryLosses": 3
+        },
+        {
+          "id": 401176,
+          "name": "Open Policy",
+          "entryCount": 3,
+          "studentCount": 6,
+          "entryWins": 8,
+          "entryLosses": 4
+        }
+      ]
+    },
+    {
+      "schoolId": 46906,
+      "schoolName": "Alex Sanger Prep",
+      "events": [
+        {
+          "id": 401172,
+          "name": "Advanced WS Debate",
+          "entryCount": 3,
+          "studentCount": 9,
+          "entryWins": 9,
+          "entryLosses": 3
+        },
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 2,
+          "studentCount": 6,
+          "entryWins": 5,
+          "entryLosses": 3
+        }
+      ]
+    },
+    {
+      "schoolId": 46962,
+      "schoolName": "Henry W Longfellow",
+      "events": [
+        {
+          "id": 401172,
+          "name": "Advanced WS Debate",
+          "entryCount": 2,
+          "studentCount": 8,
+          "entryWins": 2,
+          "entryLosses": 5
+        },
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 3,
+          "studentCount": 14,
+          "entryWins": 12,
+          "entryLosses": 0
+        }
+      ]
+    },
+    {
+      "schoolId": 47031,
+      "schoolName": "STAG in Pleasant Grove",
+      "events": [
+        {
+          "id": 401171,
+          "name": "Advanced Policy",
+          "entryCount": 1,
+          "studentCount": 2,
+          "entryWins": 2,
+          "entryLosses": 2
+        },
+        {
+          "id": 401173,
+          "name": "Beginner Policy",
+          "entryCount": 9,
+          "studentCount": 18,
+          "entryWins": 14,
+          "entryLosses": 20
+        }
+      ]
+    },
+    {
+      "schoolId": 47043,
+      "schoolName": "Harry Stone Montessori Academy",
+      "events": [
+        {
+          "id": 401175,
+          "name": "CAD",
+          "entryCount": 6,
+          "studentCount": 12,
+          "entryWins": 8,
+          "entryLosses": 15
+        }
+      ]
+    },
+    {
+      "schoolId": 47531,
+      "schoolName": "Young Women's STEAM (MS)",
+      "events": [
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 3,
+          "studentCount": 12,
+          "entryWins": 4,
+          "entryLosses": 8
+        }
+      ]
+    },
+    {
+      "schoolId": 47562,
+      "schoolName": "YMLA at Florence",
+      "events": [
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 2,
+          "studentCount": 6,
+          "entryWins": 0,
+          "entryLosses": 8
+        }
+      ]
+    },
+    {
+      "schoolId": 53016,
+      "schoolName": "Billy Earl Dade",
+      "events": [
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 3,
+          "studentCount": 9,
+          "entryWins": 6,
+          "entryLosses": 6
+        }
+      ]
+    },
+    {
+      "schoolId": 79316,
+      "schoolName": "Solar Prep for Girls",
+      "events": [
+        {
+          "id": 401172,
+          "name": "Advanced WS Debate",
+          "entryCount": 7,
+          "studentCount": 22,
+          "entryWins": 20,
+          "entryLosses": 7
+        },
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 5,
+          "studentCount": 18,
+          "entryWins": 16,
+          "entryLosses": 4
+        }
+      ]
+    },
+    {
+      "schoolId": 79416,
+      "schoolName": "W.E. Greiner Exploratory",
+      "events": [
+        {
+          "id": 401173,
+          "name": "Beginner Policy",
+          "entryCount": 1,
+          "studentCount": 1,
+          "entryWins": 0,
+          "entryLosses": 4
+        },
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 4,
+          "studentCount": 14,
+          "entryWins": 7,
+          "entryLosses": 9
+        }
+      ]
+    },
+    {
+      "schoolId": 82080,
+      "schoolName": "BOMLA MS",
+      "events": [
+        {
+          "id": 401172,
+          "name": "Advanced WS Debate",
+          "entryCount": 1,
+          "studentCount": 3,
+          "entryWins": 2,
+          "entryLosses": 2
+        },
+        {
+          "id": 401173,
+          "name": "Beginner Policy",
+          "entryCount": 3,
+          "studentCount": 6,
+          "entryWins": 11,
+          "entryLosses": 1
+        },
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 3,
+          "studentCount": 10,
+          "entryWins": 10,
+          "entryLosses": 2
+        }
+      ]
+    },
+    {
+      "schoolId": 118026,
+      "schoolName": "Solar Prep for Boys",
+      "events": [
+        {
+          "id": 401171,
+          "name": "Advanced Policy",
+          "entryCount": 3,
+          "studentCount": 6,
+          "entryWins": 3,
+          "entryLosses": 9
+        },
+        {
+          "id": 401173,
+          "name": "Beginner Policy",
+          "entryCount": 2,
+          "studentCount": 4,
+          "entryWins": 2,
+          "entryLosses": 6
+        },
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 2,
+          "studentCount": 6,
+          "entryWins": 3,
+          "entryLosses": 5
+        },
+        {
+          "id": 401176,
+          "name": "Open Policy",
+          "entryCount": 3,
+          "studentCount": 6,
+          "entryWins": 6,
+          "entryLosses": 5
+        }
+      ]
+    },
+    {
+      "schoolId": 118094,
+      "schoolName": "Judge Louis A. Bedford",
+      "events": [
+        {
+          "id": 401175,
+          "name": "CAD",
+          "entryCount": 1,
+          "studentCount": 2,
+          "entryWins": 1,
+          "entryLosses": 3
+        }
+      ]
+    },
+    {
+      "schoolId": 118146,
+      "schoolName": "Martin Weiss MS",
+      "events": [
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 2,
+          "studentCount": 6,
+          "entryWins": 4,
+          "entryLosses": 4
+        }
+      ]
+    },
+    {
+      "schoolId": 125306,
+      "schoolName": "Reilly Elementary",
+      "events": [
+        {
+          "id": 401173,
+          "name": "Beginner Policy",
+          "entryCount": 2,
+          "studentCount": 4,
+          "entryWins": 3,
+          "entryLosses": 5
+        },
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 2,
+          "studentCount": 6,
+          "entryWins": 4,
+          "entryLosses": 4
+        }
+      ]
+    },
+    {
+      "schoolId": 132106,
+      "schoolName": "Seagoville Middle School",
+      "events": [
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 3,
+          "studentCount": 11,
+          "entryWins": 9,
+          "entryLosses": 3
+        },
+        {
+          "id": 401175,
+          "name": "CAD",
+          "entryCount": 1,
+          "studentCount": 2,
+          "entryWins": 3,
+          "entryLosses": 1
+        }
+      ]
+    },
+    {
+      "schoolId": 132355,
+      "schoolName": "George H.W. Bush MS",
+      "events": [
+        {
+          "id": 401173,
+          "name": "Beginner Policy",
+          "entryCount": 4,
+          "studentCount": 8,
+          "entryWins": 6,
+          "entryLosses": 10
+        }
+      ]
+    },
+    {
+      "schoolId": 135030,
+      "schoolName": "Downtown Montessori",
+      "events": [
+        {
+          "id": 401172,
+          "name": "Advanced WS Debate",
+          "entryCount": 1,
+          "studentCount": 5,
+          "entryWins": 1,
+          "entryLosses": 3
+        }
+      ]
+    },
+    {
+      "schoolId": 135062,
+      "schoolName": "Seagoville Elementary School",
+      "events": [
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 2,
+          "studentCount": 10,
+          "entryWins": 4,
+          "entryLosses": 4
+        }
+      ]
+    },
+    {
+      "schoolId": 147646,
+      "schoolName": "West Dallas Junior High",
+      "events": [
+        {
+          "id": 401175,
+          "name": "CAD",
+          "entryCount": 7,
+          "studentCount": 14,
+          "entryWins": 15,
+          "entryLosses": 12
+        }
+      ]
+    },
+    {
+      "schoolId": 150401,
+      "schoolName": "L.L. Hotchkiss",
+      "events": [
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 1,
+          "studentCount": 4,
+          "entryWins": 2,
+          "entryLosses": 2
+        }
+      ]
+    },
+    {
+      "schoolId": 150509,
+      "schoolName": "Charles A. Gill Elementary School",
+      "events": [
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 1,
+          "studentCount": 3,
+          "entryWins": 1,
+          "entryLosses": 3
+        }
+      ]
+    },
+    {
+      "schoolId": 154620,
+      "schoolName": "Gabe P. Allen Middle",
+      "events": [
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 3,
+          "studentCount": 9,
+          "entryWins": 4,
+          "entryLosses": 8
+        }
+      ]
+    },
+    {
+      "schoolId": 154919,
+      "schoolName": "Adelle Turner",
+      "events": [
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 1,
+          "studentCount": 4,
+          "entryWins": 4,
+          "entryLosses": 0
+        }
+      ]
+    },
+    {
+      "schoolId": 154943,
+      "schoolName": "Tom C Gooch Elementary",
+      "events": [
+        {
+          "id": 401174,
+          "name": "Beginning WS Debate",
+          "entryCount": 3,
+          "studentCount": 12,
+          "entryWins": 6,
+          "entryLosses": 6
+        }
+      ]
+    }
+  ],
+  "speakerAwards": {
+    "401171": [
+      {
+        "rank": 1,
+        "studentName": "Ernest Wolf",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 2,
+        "studentName": "Benjamín Castañeda",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 3,
+        "studentName": "Fred Huguet",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 4,
+        "studentName": "Nancy Barry",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 5,
+        "studentName": "Gerónimo Rush",
+        "schoolName": "JL Long Middle School"
+      },
+      {
+        "rank": 6,
+        "studentName": "Natanael Huang Crespo",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 7,
+        "studentName": "Joan Merritt",
+        "schoolName": "DESA"
+      },
+      {
+        "rank": 8,
+        "studentName": "Tonya Wagner",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 9,
+        "studentName": "Dale Hogan",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 10,
+        "studentName": "Kari Mathews",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 11,
+        "studentName": "Jordan Davila",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 12,
+        "studentName": "Teodora Baxter",
+        "schoolName": "DESA"
+      },
+      {
+        "rank": 13,
+        "studentName": "Fermín Hogan",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 14,
+        "studentName": "Mariano Jacobs",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 15,
+        "studentName": "Nydia Quiñones",
+        "schoolName": "DESA"
+      },
+      {
+        "rank": 16,
+        "studentName": "Indira Valentín",
+        "schoolName": "DESA"
+      },
+      {
+        "rank": 17,
+        "studentName": "Bailey Mauro",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 18,
+        "studentName": "Rubén Cline",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 19,
+        "studentName": "Aldo Valentín",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 20,
+        "studentName": "Pacífica Wheeler",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 21,
+        "studentName": "Leoncio Myers",
+        "schoolName": "Sudie L. Williams TAG"
+      },
+      {
+        "rank": 22,
+        "studentName": "Clayton Rolón",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 23,
+        "studentName": "Jacinto Bishop Sáenz",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 24,
+        "studentName": "Conrado Cline",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 25,
+        "studentName": "Ricardo Pittman",
+        "schoolName": "Sudie L. Williams TAG"
+      }
+    ],
+    "401172": [
+      {
+        "rank": 1,
+        "studentName": "Patricia Velez",
+        "schoolName": "Alex Sanger Prep"
+      },
+      {
+        "rank": 2,
+        "studentName": "Desiree Conley",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 3,
+        "studentName": "Melisa Pierce",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 4,
+        "studentName": "Jo Sánchez",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 5,
+        "studentName": "Bárbara Burnett",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 6,
+        "studentName": "Raquel Crawford",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 7,
+        "studentName": "Calista Saldivar",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 8,
+        "studentName": "Chelsea Peralta",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 9,
+        "studentName": "Alicia Greene",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 10,
+        "studentName": "Leandra Almaraz",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 11,
+        "studentName": "Petrona Hensley",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 12,
+        "studentName": "Ricarda Keith-Massey",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 13,
+        "studentName": "Traci Oconnor",
+        "schoolName": "Alex Sanger Prep"
+      },
+      {
+        "rank": 14,
+        "studentName": "Latasha Magaña",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 15,
+        "studentName": "Renee Holmes",
+        "schoolName": "Henry W Longfellow"
+      },
+      {
+        "rank": 16,
+        "studentName": "Fabiola Cannon",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 17,
+        "studentName": "Phillip Landry",
+        "schoolName": "Dealey"
+      },
+      {
+        "rank": 18,
+        "studentName": "Carolina Randolph",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 19,
+        "studentName": "Brandy Peralta",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 20,
+        "studentName": "Shelley Peralta",
+        "schoolName": "Henry W Longfellow"
+      },
+      {
+        "rank": 21,
+        "studentName": "Gisela Rich",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 22,
+        "studentName": "Anunciación Conrado Everett",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 23,
+        "studentName": "Renata Chan",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 24,
+        "studentName": "Erika Acuña",
+        "schoolName": "Downtown Montessori"
+      },
+      {
+        "rank": 25,
+        "studentName": "Jill Mota",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 26,
+        "studentName": "América Benavides",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 27,
+        "studentName": "Shawna Madrigal",
+        "schoolName": "Mata Montessori (MS)"
+      },
+      {
+        "rank": 28,
+        "studentName": "Adelardo Novak",
+        "schoolName": "Dealey"
+      },
+      {
+        "rank": 29,
+        "studentName": "Tom Mills",
+        "schoolName": "Alex Sanger Prep"
+      },
+      {
+        "rank": 30,
+        "studentName": "Cassidy Villa",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 31,
+        "studentName": "Ashlee Peters",
+        "schoolName": "Henry W Longfellow"
+      },
+      {
+        "rank": 32,
+        "studentName": "Rómulo Norton",
+        "schoolName": "Mata Montessori (MS)"
+      },
+      {
+        "rank": 33,
+        "studentName": "Melody Alcaraz",
+        "schoolName": "Henry W Longfellow"
+      },
+      {
+        "rank": 34,
+        "studentName": "Alisha Buck",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 35,
+        "studentName": "Ágata Cooke",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 36,
+        "studentName": "Robert Odom",
+        "schoolName": "Alex Sanger Prep"
+      },
+      {
+        "rank": 37,
+        "studentName": "Quique Estévez",
+        "schoolName": "Alex Sanger Prep"
+      },
+      {
+        "rank": 38,
+        "studentName": "Ariadna Bullock",
+        "schoolName": "Dealey"
+      },
+      {
+        "rank": 39,
+        "studentName": "Maureen Herring",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 40,
+        "studentName": "Tomás Lucero",
+        "schoolName": "Henry W Longfellow"
+      },
+      {
+        "rank": 41,
+        "studentName": "Shawna Goodwin",
+        "schoolName": "Mata Montessori (MS)"
+      },
+      {
+        "rank": 42,
+        "studentName": "Joyce Hurley",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 43,
+        "studentName": "Pío Murphy",
+        "schoolName": "Alex Sanger Prep"
+      },
+      {
+        "rank": 44,
+        "studentName": "Collin Limón-Borrego",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 45,
+        "studentName": "Macarena Combs",
+        "schoolName": "Alex Sanger Prep"
+      },
+      {
+        "rank": 46,
+        "studentName": "Blanca Serrato",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 47,
+        "studentName": "Hogan Bean",
+        "schoolName": "Alex Sanger Prep"
+      },
+      {
+        "rank": 48,
+        "studentName": "Lilia Lucero",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 49,
+        "studentName": "Almudena Zambrano",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 50,
+        "studentName": "Amador Apodaca",
+        "schoolName": "Henry W Longfellow"
+      },
+      {
+        "rank": 51,
+        "studentName": "Melody Houston",
+        "schoolName": "Raul Quintanilla MS"
+      },
+      {
+        "rank": 52,
+        "studentName": "Natividad Combs",
+        "schoolName": "Alex Sanger Prep"
+      },
+      {
+        "rank": 53,
+        "studentName": "Shelley Mota",
+        "schoolName": "Downtown Montessori"
+      },
+      {
+        "rank": 54,
+        "studentName": "Fidel Tejada",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 55,
+        "studentName": "Víctor Estévez",
+        "schoolName": "Raul Quintanilla MS"
+      },
+      {
+        "rank": 56,
+        "studentName": "Eugenio Casas",
+        "schoolName": "Downtown Montessori"
+      },
+      {
+        "rank": 57,
+        "studentName": "Lilia Ledesma Lebrón",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 58,
+        "studentName": "Flavio Zambrano",
+        "schoolName": "Raul Quintanilla MS"
+      },
+      {
+        "rank": 59,
+        "studentName": "Colleen Flórez",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 60,
+        "studentName": "Melvin Pedroza",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 61,
+        "studentName": "Carmelita Leach",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 62,
+        "studentName": "Calixto Fitzpatrick",
+        "schoolName": "Downtown Montessori"
+      },
+      {
+        "rank": 63,
+        "studentName": "Wanda Llamas",
+        "schoolName": "Downtown Montessori"
+      },
+      {
+        "rank": 64,
+        "studentName": "Amparo Pennington",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 65,
+        "studentName": "Melinda Monroe",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 66,
+        "studentName": "Aura Bañuelos-Peres",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 67,
+        "studentName": "Hayden Montero",
+        "schoolName": "Raul Quintanilla MS"
+      },
+      {
+        "rank": 68,
+        "studentName": "Kiara Giles",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 69,
+        "studentName": "Citlali Olson",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 70,
+        "studentName": "Darlene Nevárez",
+        "schoolName": "Henry W Longfellow"
+      }
+    ],
+    "401173": [
+      {
+        "rank": 1,
+        "studentName": "Enrique Horne",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 2,
+        "studentName": "Azahara Mcneil Huang Crespo",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 3,
+        "studentName": "César Puga",
+        "schoolName": "DESA"
+      },
+      {
+        "rank": 4,
+        "studentName": "Chita Macias",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 5,
+        "studentName": "Aura Zedillo",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 6,
+        "studentName": "Mauricio Olsen",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 7,
+        "studentName": "Joy Johns",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 8,
+        "studentName": "Adoración Pugh Fritz Menéndez",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 9,
+        "studentName": "Jody Peralta",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 10,
+        "studentName": "Sessa Mascareñas",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 11,
+        "studentName": "Leire Golden",
+        "schoolName": "Reilly Elementary"
+      },
+      {
+        "rank": 12,
+        "studentName": "Kendra Day",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 13,
+        "studentName": "Débora Salcedo",
+        "schoolName": "DESA"
+      },
+      {
+        "rank": 14,
+        "studentName": "Cody Strong",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 15,
+        "studentName": "Vidal Ramírez",
+        "schoolName": "DESA"
+      },
+      {
+        "rank": 16,
+        "studentName": "Paulina Benavides Regalado",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 17,
+        "studentName": "Jodi Yu",
+        "schoolName": "DESA"
+      },
+      {
+        "rank": 18,
+        "studentName": "Dawn Hanson",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 19,
+        "studentName": "Norberto Cummings",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 20,
+        "studentName": "Grant Hartman",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 21,
+        "studentName": "Estefanía Gill",
+        "schoolName": "DESA"
+      },
+      {
+        "rank": 22,
+        "studentName": "Lucila Hull",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 23,
+        "studentName": "Craig Orosco",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 24,
+        "studentName": "Salud Abbott",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 25,
+        "studentName": "Leonardo Echeverría",
+        "schoolName": "DESA"
+      },
+      {
+        "rank": 26,
+        "studentName": "Abril Ware",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 27,
+        "studentName": "Bernard Parrish",
+        "schoolName": "DESA"
+      },
+      {
+        "rank": 28,
+        "studentName": "Rosendo Hays",
+        "schoolName": "JL Long Middle School"
+      },
+      {
+        "rank": 29,
+        "studentName": "Brittney Pratt",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 30,
+        "studentName": "Angelino Fox",
+        "schoolName": "DESA"
+      },
+      {
+        "rank": 31,
+        "studentName": "Emelina Walsh",
+        "schoolName": "George H.W. Bush MS"
+      },
+      {
+        "rank": 32,
+        "studentName": "Ellen Stein",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 33,
+        "studentName": "Octavia Tijerina",
+        "schoolName": "JL Long Middle School"
+      },
+      {
+        "rank": 34,
+        "studentName": "Melody Trujillo",
+        "schoolName": "W.E. Greiner Exploratory"
+      },
+      {
+        "rank": 35,
+        "studentName": "Carina Madera",
+        "schoolName": "George H.W. Bush MS"
+      },
+      {
+        "rank": 36,
+        "studentName": "Almudena Casas",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 37,
+        "studentName": "Jesús Gentry",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 38,
+        "studentName": "Alma Nevárez",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 39,
+        "studentName": "Tracey Griego",
+        "schoolName": "JL Long Middle School"
+      },
+      {
+        "rank": 40,
+        "studentName": "Renata Jimínez",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 41,
+        "studentName": "Josué Barry",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 42,
+        "studentName": "Bobby Boone",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 43,
+        "studentName": "Alcides Mcintosh",
+        "schoolName": "JL Long Middle School"
+      },
+      {
+        "rank": 44,
+        "studentName": "Artemio Larsen",
+        "schoolName": "PL Prep at JW Ray"
+      },
+      {
+        "rank": 45,
+        "studentName": "Norman Garrison",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 46,
+        "studentName": "Virginia Lerma",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 47,
+        "studentName": "Judy Stuart",
+        "schoolName": "Dealey"
+      },
+      {
+        "rank": 48,
+        "studentName": "Tyrone Hardy",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 49,
+        "studentName": "Jasmin Salcedo",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 50,
+        "studentName": "Renata Munguía",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 51,
+        "studentName": "Renata Luevano",
+        "schoolName": "George H.W. Bush MS"
+      },
+      {
+        "rank": 52,
+        "studentName": "Connor Mcneil-Mireles",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 53,
+        "studentName": "Angie Ulibarri",
+        "schoolName": "Reilly Elementary"
+      },
+      {
+        "rank": 54,
+        "studentName": "Katrina Arevalo",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 55,
+        "studentName": "Juana Quintanilla",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 56,
+        "studentName": "Cándido Long",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 57,
+        "studentName": "Marino Mcgee",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 58,
+        "studentName": "Oswaldo Saldivar",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 59,
+        "studentName": "Nadia Gamez",
+        "schoolName": "Reilly Elementary"
+      },
+      {
+        "rank": 60,
+        "studentName": "Brenda Donaldson",
+        "schoolName": "George H.W. Bush MS"
+      },
+      {
+        "rank": 61,
+        "studentName": "Johnny Lerma Galindo",
+        "schoolName": "George H.W. Bush MS"
+      },
+      {
+        "rank": 62,
+        "studentName": "Craig Mcgrath",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 63,
+        "studentName": "Marc Galván",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 64,
+        "studentName": "Ruth Fitzpatrick",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 65,
+        "studentName": "Áurea Mullins",
+        "schoolName": "Reilly Elementary"
+      },
+      {
+        "rank": 66,
+        "studentName": "Nayeli Mora",
+        "schoolName": "PL Prep at JW Ray"
+      },
+      {
+        "rank": 67,
+        "studentName": "Graciana Maddox",
+        "schoolName": "DESA"
+      },
+      {
+        "rank": 68,
+        "studentName": "Susanita Pizarro",
+        "schoolName": "George H.W. Bush MS"
+      },
+      {
+        "rank": 69,
+        "studentName": "Vidal Vásquez",
+        "schoolName": "DESA"
+      },
+      {
+        "rank": 70,
+        "studentName": "Tecla Agullo",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 71,
+        "studentName": "Amando Oconnor",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 72,
+        "studentName": "Craig Tejada",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 73,
+        "studentName": "Ofelia Enríquez",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 74,
+        "studentName": "Natividad Navarrete",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 75,
+        "studentName": "Nazaret Harrell",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 76,
+        "studentName": "Adrián Harrington",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 77,
+        "studentName": "Jermaine Tejada",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 78,
+        "studentName": "Shirley Hooper",
+        "schoolName": "George H.W. Bush MS"
+      },
+      {
+        "rank": 79,
+        "studentName": "Erika Eaton",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 80,
+        "studentName": "Vinicio Poole",
+        "schoolName": "George H.W. Bush MS"
+      }
+    ],
+    "401174": [
+      {
+        "rank": 1,
+        "studentName": "Patricia Welch",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 2,
+        "studentName": "Inmaculada House",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 3,
+        "studentName": "Calista Hardin-Holt",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 4,
+        "studentName": "Sherry Chambers",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 5,
+        "studentName": "Yolanda Segura",
+        "schoolName": "W.E. Greiner Exploratory"
+      },
+      {
+        "rank": 6,
+        "studentName": "Ebony Mcmillan",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 7,
+        "studentName": "Theodore Porter",
+        "schoolName": "Henry W Longfellow"
+      },
+      {
+        "rank": 8,
+        "studentName": "Baldomero Booker",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 9,
+        "studentName": "Diamond Weaver",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 10,
+        "studentName": "Blanca Manning-Flórez",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 11,
+        "studentName": "Harold Hobbs",
+        "schoolName": "Adelle Turner"
+      },
+      {
+        "rank": 12,
+        "studentName": "Emigdio Marks",
+        "schoolName": "Adelle Turner"
+      },
+      {
+        "rank": 13,
+        "studentName": "Kent Casas",
+        "schoolName": "Seagoville Middle School"
+      },
+      {
+        "rank": 14,
+        "studentName": "Rachael Hawkins",
+        "schoolName": "Henry W Longfellow"
+      },
+      {
+        "rank": 15,
+        "studentName": "Rosaura Peralta",
+        "schoolName": "Seagoville Middle School"
+      },
+      {
+        "rank": 16,
+        "studentName": "Dorothy Hahn",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 17,
+        "studentName": "Kristie Mooney",
+        "schoolName": "Henry W Longfellow"
+      },
+      {
+        "rank": 18,
+        "studentName": "Espiridión Oconnor",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 19,
+        "studentName": "Cipriano Fox",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 20,
+        "studentName": "Maxi Villa",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 21,
+        "studentName": "Joaquín Marquez",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 22,
+        "studentName": "Esmeralda Mota",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 23,
+        "studentName": "Pili Mcmillan",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 24,
+        "studentName": "Kristine Hickman",
+        "schoolName": "Seagoville Elementary School"
+      },
+      {
+        "rank": 25,
+        "studentName": "Derek Macdonald",
+        "schoolName": "Seagoville Middle School"
+      },
+      {
+        "rank": 26,
+        "studentName": "Violeta Galván",
+        "schoolName": "W.E. Greiner Exploratory"
+      },
+      {
+        "rank": 27,
+        "studentName": "Silvano Rael",
+        "schoolName": "Mata Montessori (MS)"
+      },
+      {
+        "rank": 28,
+        "studentName": "Bonnie Huber",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 29,
+        "studentName": "Brittany Kari",
+        "schoolName": "Henry W Longfellow"
+      },
+      {
+        "rank": 30,
+        "studentName": "René Zamora",
+        "schoolName": "Henry W Longfellow"
+      },
+      {
+        "rank": 31,
+        "studentName": "Melisa Odonnell",
+        "schoolName": "Seagoville Middle School"
+      },
+      {
+        "rank": 32,
+        "studentName": "Kristopher Casas-Bentley",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 33,
+        "studentName": "Maristela Warner",
+        "schoolName": "Young Women's STEAM (MS)"
+      },
+      {
+        "rank": 34,
+        "studentName": "Jill Montero",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 35,
+        "studentName": "Rita Best",
+        "schoolName": "Alex Sanger Prep"
+      },
+      {
+        "rank": 36,
+        "studentName": "Terrance Blanchard",
+        "schoolName": "Seagoville Middle School"
+      },
+      {
+        "rank": 37,
+        "studentName": "Shawna Salcedo",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 38,
+        "studentName": "Delia Ybarra",
+        "schoolName": "Alex Sanger Prep"
+      },
+      {
+        "rank": 39,
+        "studentName": "Tabitha Rodríquez",
+        "schoolName": "Young Women's STEAM (MS)"
+      },
+      {
+        "rank": 40,
+        "studentName": "Cassidy Rios",
+        "schoolName": "PL Prep at JW Ray"
+      },
+      {
+        "rank": 41,
+        "studentName": "Caitlin Saldivar",
+        "schoolName": "Martin Weiss MS"
+      },
+      {
+        "rank": 42,
+        "studentName": "Estela Carmona",
+        "schoolName": "Mata Montessori (MS)"
+      },
+      {
+        "rank": 43,
+        "studentName": "Clemente Yang",
+        "schoolName": "Tom C Gooch Elementary"
+      },
+      {
+        "rank": 44,
+        "studentName": "Vidal Fitzpatrick",
+        "schoolName": "W.E. Greiner Exploratory"
+      },
+      {
+        "rank": 45,
+        "studentName": "Blanca Jarvis",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 46,
+        "studentName": "Aurelio Malave",
+        "schoolName": "Martin Weiss MS"
+      },
+      {
+        "rank": 47,
+        "studentName": "Erin Bennett",
+        "schoolName": "Young Women's STEAM (MS)"
+      },
+      {
+        "rank": 48,
+        "studentName": "Benita Waters",
+        "schoolName": "Benjamin Franklin Academy"
+      },
+      {
+        "rank": 49,
+        "studentName": "Haroldo Calvillo",
+        "schoolName": "Martin Weiss MS"
+      },
+      {
+        "rank": 50,
+        "studentName": "Roberta Bartlett",
+        "schoolName": "Young Women's STEAM (MS)"
+      },
+      {
+        "rank": 51,
+        "studentName": "Rafaela Shah",
+        "schoolName": "Gabe P. Allen Middle"
+      },
+      {
+        "rank": 52,
+        "studentName": "Leandra Caballero",
+        "schoolName": "Tom C Gooch Elementary"
+      },
+      {
+        "rank": 53,
+        "studentName": "Maximino Carney",
+        "schoolName": "Gabe P. Allen Middle"
+      },
+      {
+        "rank": 54,
+        "studentName": "Patricio Gillespie",
+        "schoolName": "Martin Weiss MS"
+      },
+      {
+        "rank": 55,
+        "studentName": "Beatriz Benavides",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 56,
+        "studentName": "Damon Becker",
+        "schoolName": "Alex Sanger Prep"
+      },
+      {
+        "rank": 57,
+        "studentName": "Bustamante Huffman Burgess",
+        "schoolName": "Mata Montessori (MS)"
+      },
+      {
+        "rank": 58,
+        "studentName": "Ester Munguía",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 59,
+        "studentName": "Brady Pitts",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 60,
+        "studentName": "Melody Stevens",
+        "schoolName": "Mata Montessori (MS)"
+      },
+      {
+        "rank": 61,
+        "studentName": "Nieves Lucero",
+        "schoolName": "Seagoville Elementary School"
+      },
+      {
+        "rank": 62,
+        "studentName": "Fito Newton",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 63,
+        "studentName": "Quique Moon",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 64,
+        "studentName": "Isaiah Valenzuela",
+        "schoolName": "Gabe P. Allen Middle"
+      },
+      {
+        "rank": 65,
+        "studentName": "Lorena Montero",
+        "schoolName": "Tom C Gooch Elementary"
+      },
+      {
+        "rank": 66,
+        "studentName": "Alisha Stephens",
+        "schoolName": "Mata Montessori (MS)"
+      },
+      {
+        "rank": 67,
+        "studentName": "Fred Peña",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 68,
+        "studentName": "Mckenzie Peralta",
+        "schoolName": "Benjamin Franklin Academy"
+      },
+      {
+        "rank": 69,
+        "studentName": "Elisa Spears",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 70,
+        "studentName": "Ronnie Bright",
+        "schoolName": "Alex Sanger Prep"
+      },
+      {
+        "rank": 71,
+        "studentName": "Melisa Haas",
+        "schoolName": "Gabe P. Allen Middle"
+      },
+      {
+        "rank": 72,
+        "studentName": "Dolores Galindo",
+        "schoolName": "Gabe P. Allen Middle"
+      },
+      {
+        "rank": 73,
+        "studentName": "Erika Estévez",
+        "schoolName": "Adelle Turner"
+      },
+      {
+        "rank": 74,
+        "studentName": "Collin Wiley",
+        "schoolName": "Martin Weiss MS"
+      },
+      {
+        "rank": 75,
+        "studentName": "Daisy Horn",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 76,
+        "studentName": "Mireia Shaffer",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 77,
+        "studentName": "Vidal Zambrano",
+        "schoolName": "Martin Weiss MS"
+      },
+      {
+        "rank": 78,
+        "studentName": "Benito Lucero",
+        "schoolName": "W.H. Gaston Middle School"
+      },
+      {
+        "rank": 79,
+        "studentName": "Dulce Jacobson Carreón",
+        "schoolName": "Mata Montessori (MS)"
+      },
+      {
+        "rank": 80,
+        "studentName": "Elisa Rael Lucero",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 81,
+        "studentName": "Soraya Mccann",
+        "schoolName": "Tom C Gooch Elementary"
+      },
+      {
+        "rank": 82,
+        "studentName": "Camilo Salcedo",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 83,
+        "studentName": "Herbert Knox",
+        "schoolName": "Seagoville Middle School"
+      },
+      {
+        "rank": 84,
+        "studentName": "Angelica Haro-Tirado",
+        "schoolName": "L.L. Hotchkiss"
+      },
+      {
+        "rank": 85,
+        "studentName": "Yvette Kramer",
+        "schoolName": "PL Prep at JW Ray"
+      },
+      {
+        "rank": 86,
+        "studentName": "Shawn Kline",
+        "schoolName": "W.H. Gaston Middle School"
+      },
+      {
+        "rank": 87,
+        "studentName": "Eugene Peralta",
+        "schoolName": "Tom C Gooch Elementary"
+      },
+      {
+        "rank": 88,
+        "studentName": "Alma Gallardo",
+        "schoolName": "Billy Earl Dade"
+      },
+      {
+        "rank": 89,
+        "studentName": "Melody Moya",
+        "schoolName": "Mata Montessori (MS)"
+      },
+      {
+        "rank": 90,
+        "studentName": "Jane Salcido Saldivar",
+        "schoolName": "W.H. Gaston Middle School"
+      },
+      {
+        "rank": 91,
+        "studentName": "Blanca Salcido",
+        "schoolName": "Seagoville Elementary School"
+      },
+      {
+        "rank": 92,
+        "studentName": "Stanley Lester",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 93,
+        "studentName": "Dominga Corrales",
+        "schoolName": "PL Prep at JW Ray"
+      },
+      {
+        "rank": 94,
+        "studentName": "Josué Collazo",
+        "schoolName": "PL Prep at JW Ray"
+      },
+      {
+        "rank": 95,
+        "studentName": "Édgar Cohen",
+        "schoolName": "Seagoville Elementary School"
+      },
+      {
+        "rank": 96,
+        "studentName": "Porfirio Conrad",
+        "schoolName": "Reilly Elementary"
+      },
+      {
+        "rank": 98,
+        "studentName": "Concepción Cook",
+        "schoolName": "Tom C Gooch Elementary"
+      },
+      {
+        "rank": 99,
+        "studentName": "Glenda Magaña",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 100,
+        "studentName": "Ágata Pizarro Rosario",
+        "schoolName": "L.L. Hotchkiss"
+      },
+      {
+        "rank": 101,
+        "studentName": "Eugenio Weeks",
+        "schoolName": "Raul Quintanilla MS"
+      }
+    ],
+    "401175": [
+      {
+        "rank": 1,
+        "studentName": "Terri Webster",
+        "schoolName": "Rosemont MS"
+      },
+      {
+        "rank": 2,
+        "studentName": "Judith Mascareñas Casas",
+        "schoolName": "Rosemont MS"
+      },
+      {
+        "rank": 3,
+        "studentName": "Virgilio Benton",
+        "schoolName": "West Dallas Junior High"
+      },
+      {
+        "rank": 4,
+        "studentName": "Remedios Lemus",
+        "schoolName": "Rosemont MS"
+      },
+      {
+        "rank": 5,
+        "studentName": "Erica Weeks",
+        "schoolName": "Harry Stone Montessori Academy"
+      },
+      {
+        "rank": 6,
+        "studentName": "Gavin Orosco",
+        "schoolName": "Rosemont MS"
+      },
+      {
+        "rank": 7,
+        "studentName": "Timothy Fitzpatrick",
+        "schoolName": "West Dallas Junior High"
+      },
+      {
+        "rank": 8,
+        "studentName": "Leocadio Sánchez",
+        "schoolName": "Rosemont MS"
+      },
+      {
+        "rank": 9,
+        "studentName": "Ramiro Carreón",
+        "schoolName": "Rosemont MS"
+      },
+      {
+        "rank": 10,
+        "studentName": "Kristy Zambrano",
+        "schoolName": "Royce West Leadership Academy"
+      },
+      {
+        "rank": 11,
+        "studentName": "Trevor Mcknight",
+        "schoolName": "Rosemont MS"
+      },
+      {
+        "rank": 12,
+        "studentName": "Anabel Cortés",
+        "schoolName": "West Dallas Junior High"
+      },
+      {
+        "rank": 13,
+        "studentName": "Juanita Faulkner",
+        "schoolName": "Harry Stone Montessori Academy"
+      },
+      {
+        "rank": 14,
+        "studentName": "Severiano Schneider",
+        "schoolName": "West Dallas Junior High"
+      },
+      {
+        "rank": 15,
+        "studentName": "Amparo Collazo",
+        "schoolName": "Harry Stone Montessori Academy"
+      },
+      {
+        "rank": 16,
+        "studentName": "Emperatriz Terán",
+        "schoolName": "Harry Stone Montessori Academy"
+      },
+      {
+        "rank": 17,
+        "studentName": "Bonifacio Romo",
+        "schoolName": "Seagoville Middle School"
+      },
+      {
+        "rank": 18,
+        "studentName": "Juana Quiñones Manzanares",
+        "schoolName": "Seagoville Middle School"
+      },
+      {
+        "rank": 19,
+        "studentName": "Dolores Navarrete",
+        "schoolName": "West Dallas Junior High"
+      },
+      {
+        "rank": 20,
+        "studentName": "Stephen Prince",
+        "schoolName": "West Dallas Junior High"
+      },
+      {
+        "rank": 21,
+        "studentName": "Cristina Fitzgerald",
+        "schoolName": "Royce West Leadership Academy"
+      },
+      {
+        "rank": 22,
+        "studentName": "Marianela Flórez",
+        "schoolName": "Royce West Leadership Academy"
+      },
+      {
+        "rank": 23,
+        "studentName": "Shawn Magaña",
+        "schoolName": "Rosemont MS"
+      },
+      {
+        "rank": 24,
+        "studentName": "Eloísa Greg",
+        "schoolName": "West Dallas Junior High"
+      },
+      {
+        "rank": 25,
+        "studentName": "Carolyn Navarrete",
+        "schoolName": "West Dallas Junior High"
+      },
+      {
+        "rank": 26,
+        "studentName": "Lorenzo Fitzpatrick",
+        "schoolName": "Judge Louis A. Bedford"
+      },
+      {
+        "rank": 27,
+        "studentName": "Natalio Reilly",
+        "schoolName": "Harry Stone Montessori Academy"
+      },
+      {
+        "rank": 28,
+        "studentName": "Mauro Fitzpatrick",
+        "schoolName": "West Dallas Junior High"
+      },
+      {
+        "rank": 29,
+        "studentName": "Carol Conrado",
+        "schoolName": "Harry Stone Montessori Academy"
+      },
+      {
+        "rank": 30,
+        "studentName": "Jodi Velasco",
+        "schoolName": "Harry Stone Montessori Academy"
+      },
+      {
+        "rank": 31,
+        "studentName": "Minerva Saldivar",
+        "schoolName": "Harry Stone Montessori Academy"
+      },
+      {
+        "rank": 32,
+        "studentName": "Pastor Anunciación",
+        "schoolName": "Harry Stone Montessori Academy"
+      },
+      {
+        "rank": 33,
+        "studentName": "Esparta Browning",
+        "schoolName": "Harry Stone Montessori Academy"
+      },
+      {
+        "rank": 34,
+        "studentName": "Renee Godoy",
+        "schoolName": "West Dallas Junior High"
+      },
+      {
+        "rank": 35,
+        "studentName": "Willie Rowe",
+        "schoolName": "West Dallas Junior High"
+      },
+      {
+        "rank": 36,
+        "studentName": "Lorenza Barrett",
+        "schoolName": "Rosemont MS"
+      },
+      {
+        "rank": 37,
+        "studentName": "Gilberto Segura",
+        "schoolName": "West Dallas Junior High"
+      },
+      {
+        "rank": 38,
+        "studentName": "Renee Sevilla",
+        "schoolName": "Harry Stone Montessori Academy"
+      },
+      {
+        "rank": 39,
+        "studentName": "Marcos Donovan",
+        "schoolName": "Judge Louis A. Bedford"
+      },
+      {
+        "rank": 40,
+        "studentName": "Pilar Loya",
+        "schoolName": "Royce West Leadership Academy"
+      },
+      {
+        "rank": 41,
+        "studentName": "Lacey Ritter",
+        "schoolName": "Royce West Leadership Academy"
+      },
+      {
+        "rank": 42,
+        "studentName": "Molly Mccann",
+        "schoolName": "West Dallas Junior High"
+      },
+      {
+        "rank": 43,
+        "studentName": "Tammie Maddox",
+        "schoolName": "West Dallas Junior High"
+      },
+      {
+        "rank": 44,
+        "studentName": "Clifford Mayorga",
+        "schoolName": "Harry Stone Montessori Academy"
+      }
+    ],
+    "401176": [
+      {
+        "rank": 1,
+        "studentName": "Conchita Blevins",
+        "schoolName": "Sudie L. Williams TAG"
+      },
+      {
+        "rank": 2,
+        "studentName": "Vidal Echeverría",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 3,
+        "studentName": "Maura Cross",
+        "schoolName": "Sudie L. Williams TAG"
+      },
+      {
+        "rank": 4,
+        "studentName": "Ibán Fuller",
+        "schoolName": "Sudie L. Williams TAG"
+      },
+      {
+        "rank": 5,
+        "studentName": "Íñigo Roque",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 6,
+        "studentName": "Rico Zambrano",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 7,
+        "studentName": "Sandy Good",
+        "schoolName": "Sudie L. Williams TAG"
+      },
+      {
+        "rank": 8,
+        "studentName": "Elisabet Duke",
+        "schoolName": "Sudie L. Williams TAG"
+      },
+      {
+        "rank": 9,
+        "studentName": "Daryl Howe",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 10,
+        "studentName": "Quique Strickland",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 11,
+        "studentName": "Enrique Puga",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 12,
+        "studentName": "Brendan Gates",
+        "schoolName": "Sudie L. Williams TAG"
+      },
+      {
+        "rank": 13,
+        "studentName": "Dalton Robbins",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 14,
+        "studentName": "Conchita Newman",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 15,
+        "studentName": "Albert Kaiser",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 16,
+        "studentName": "Edgar Hess",
+        "schoolName": "W.B. Travis Middle School"
+      }
+    ]
+  },
+  "entryAwards": {
+    "401171": [
+      {
+        "rank": 1,
+        "entryName": "W.B. Travis Mathews \u0026 Wagner",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 2,
+        "entryName": "W.B. Travis Barry \u0026 Wolf",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 3,
+        "entryName": "JL Long Rush",
+        "schoolName": "JL Long Middle School"
+      },
+      {
+        "rank": 4,
+        "entryName": "DESA Baxter \u0026 Merritt",
+        "schoolName": "DESA"
+      },
+      {
+        "rank": 5,
+        "entryName": "W.B. Travis Cline \u0026 Cline",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 6,
+        "entryName": "W.B. Travis Valentín \u0026 Castañeda",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 7,
+        "entryName": "W.B. Travis Davila \u0026 Jacobs",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 8,
+        "entryName": "DESA Valentín \u0026 Quiñones",
+        "schoolName": "DESA"
+      },
+      {
+        "rank": 9,
+        "entryName": "STAG in Pleasant Grove Bishop Sáenz \u0026 Rolón",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 10,
+        "entryName": "Solar Prep for Boys Huang Crespo \u0026 Huguet",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 11,
+        "entryName": "Solar Prep for Boys Hogan \u0026 Hogan",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 12,
+        "entryName": "Solar Prep for Boys Wheeler \u0026 Mauro",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 13,
+        "entryName": "Sudie L. Williams TAG Myers \u0026 Pittman",
+        "schoolName": "Sudie L. Williams TAG"
+      }
+    ],
+    "401172": [
+      {
+        "rank": 1,
+        "entryName": "Alex Sanger Prep Velez \u0026 Oconnor \u0026 Mills",
+        "schoolName": "Alex Sanger Prep"
+      },
+      {
+        "rank": 2,
+        "entryName": "Solar Prep for Girls Peralta \u0026 Sánchez \u0026 Cooke",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 3,
+        "entryName": "Solar Prep for Girls Peralta \u0026 Mota \u0026 Randolph",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 4,
+        "entryName": "Solar Prep for Girls Hensley \u0026 Olson \u0026 Chan \u0026 Monroe",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 5,
+        "entryName": "Dealey Landry \u0026 Novak \u0026 Bullock",
+        "schoolName": "Dealey"
+      },
+      {
+        "rank": 6,
+        "entryName": "Solar Prep for Girls Rich \u0026 Benavides \u0026 Cannon",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 7,
+        "entryName": "Alex Sanger Prep Combs \u0026 Combs \u0026 Murphy",
+        "schoolName": "Alex Sanger Prep"
+      },
+      {
+        "rank": 8,
+        "entryName": "Solar Prep for Girls Crawford \u0026 Burnett \u0026 Magaña",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 9,
+        "entryName": "Solar Prep for Girls Pierce \u0026 Villa \u0026 Greene",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 10,
+        "entryName": "Irma Rangel YWLS Saldivar \u0026 Lucero \u0026 Almaraz",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 11,
+        "entryName": "Alex Sanger Prep Odom \u0026 Bean \u0026 Estévez",
+        "schoolName": "Alex Sanger Prep"
+      },
+      {
+        "rank": 12,
+        "entryName": "Henry W Longfellow Lucero \u0026 Peters \u0026 Apodaca",
+        "schoolName": "Henry W Longfellow"
+      },
+      {
+        "rank": 13,
+        "entryName": "Solar Prep for Girls Leach \u0026 Keith-Massey \u0026 Hurley",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 14,
+        "entryName": "BOMLA Tejada \u0026 Limón-Borrego \u0026 Pedroza",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 15,
+        "entryName": "Henry W Longfellow Peralta \u0026 Nevárez \u0026 Holmes \u0026 Alcaraz \u0026 Padrón",
+        "schoolName": "Henry W Longfellow"
+      },
+      {
+        "rank": 16,
+        "entryName": "Irma Rangel YWLS Serrato \u0026 Conley \u0026 Bañuelos-Peres \u0026 Conrado Everett",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 17,
+        "entryName": "Mata Montessori Goodwin \u0026 Norton \u0026 Madrigal",
+        "schoolName": "Mata Montessori (MS)"
+      },
+      {
+        "rank": 18,
+        "entryName": "Downtown Montessori Casas \u0026 Mota \u0026 Acuña \u0026 Llamas \u0026 Will",
+        "schoolName": "Downtown Montessori"
+      },
+      {
+        "rank": 19,
+        "entryName": "Irma Rangel YWLS Buck \u0026 Ledesma Lebrón \u0026 Zambrano",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 20,
+        "entryName": "Irma Rangel YWLS Flórez \u0026 Herring \u0026 Pennington \u0026 Giles",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 21,
+        "entryName": "Raul Quintanilla Zambrano \u0026 Montero \u0026 Houston \u0026 Estévez",
+        "schoolName": "Raul Quintanilla MS"
+      }
+    ],
+    "401173": [
+      {
+        "rank": 1,
+        "entryName": "BOMLA Horne \u0026 Macias",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 2,
+        "entryName": "DESA Puga \u0026 Echeverría",
+        "schoolName": "DESA"
+      },
+      {
+        "rank": 3,
+        "entryName": "BOMLA Orosco \u0026 Strong",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 4,
+        "entryName": "DESA Ramírez \u0026 Parrish",
+        "schoolName": "DESA"
+      },
+      {
+        "rank": 5,
+        "entryName": "Irma Rangel YWLS Benavides Regalado \u0026 Lerma",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 6,
+        "entryName": "W.B. Travis Cummings \u0026 Olsen",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 7,
+        "entryName": "Irma Rangel YWLS Pugh Fritz Menéndez \u0026 Hanson",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 8,
+        "entryName": "STAG in Pleasant Grove Mascareñas \u0026 Salcedo",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 9,
+        "entryName": "Irma Rangel YWLS Fitzpatrick \u0026 Ware",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 10,
+        "entryName": "BOMLA Garrison \u0026 Saldivar",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 11,
+        "entryName": "STAG in Pleasant Grove Jimínez \u0026 Agullo",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 12,
+        "entryName": "DESA Fox \u0026 Vásquez",
+        "schoolName": "DESA"
+      },
+      {
+        "rank": 13,
+        "entryName": "DESA Gill \u0026 Maddox",
+        "schoolName": "DESA"
+      },
+      {
+        "rank": 14,
+        "entryName": "Irma Rangel YWLS Peralta \u0026 Mcneil Huang Crespo",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 15,
+        "entryName": "DESA Yu \u0026 Salcedo",
+        "schoolName": "DESA"
+      },
+      {
+        "rank": 16,
+        "entryName": "Irma Rangel YWLS Johns \u0026 Pratt",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 17,
+        "entryName": "W.B. Travis Hull \u0026 Abbott",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 18,
+        "entryName": "STAG in Pleasant Grove Zedillo \u0026 Hartman",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 19,
+        "entryName": "Reilly Gamez \u0026 Golden",
+        "schoolName": "Reilly Elementary"
+      },
+      {
+        "rank": 20,
+        "entryName": "W.B. Travis Mcgrath \u0026 Day",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 21,
+        "entryName": "STAG in Pleasant Grove Stein \u0026 Arevalo",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 22,
+        "entryName": "JL Long Mcintosh \u0026 Griego",
+        "schoolName": "JL Long Middle School"
+      },
+      {
+        "rank": 23,
+        "entryName": "W.B. Travis Boone \u0026 Barry",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 24,
+        "entryName": "Dealey Stuart",
+        "schoolName": "Dealey"
+      },
+      {
+        "rank": 25,
+        "entryName": "George H.W. Bush Walsh \u0026 Lerma Galindo",
+        "schoolName": "George H.W. Bush MS"
+      },
+      {
+        "rank": 26,
+        "entryName": "George H.W. Bush Luevano \u0026 Donaldson",
+        "schoolName": "George H.W. Bush MS"
+      },
+      {
+        "rank": 27,
+        "entryName": "STAG in Pleasant Grove Navarrete \u0026 Nevárez",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 28,
+        "entryName": "PL Prep at JW Ray Mora \u0026 Larsen",
+        "schoolName": "PL Prep at JW Ray"
+      },
+      {
+        "rank": 29,
+        "entryName": "W.B. Travis Gentry",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 30,
+        "entryName": "STAG in Pleasant Grove Casas \u0026 Munguía",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 31,
+        "entryName": "George H.W. Bush Madera \u0026 Pizarro",
+        "schoolName": "George H.W. Bush MS"
+      },
+      {
+        "rank": 32,
+        "entryName": "W.B. Travis Mcgee \u0026 Long",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 33,
+        "entryName": "Reilly Ulibarri \u0026 Mullins",
+        "schoolName": "Reilly Elementary"
+      },
+      {
+        "rank": 34,
+        "entryName": "Solar Prep for Boys Hardy \u0026 Harrell",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 35,
+        "entryName": "Solar Prep for Boys Oconnor \u0026 Harrington",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 36,
+        "entryName": "STAG in Pleasant Grove Eaton \u0026 Tejada",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 37,
+        "entryName": "George H.W. Bush Hooper \u0026 Poole",
+        "schoolName": "George H.W. Bush MS"
+      },
+      {
+        "rank": 38,
+        "entryName": "JL Long Hays \u0026 Tijerina",
+        "schoolName": "JL Long Middle School"
+      },
+      {
+        "rank": 39,
+        "entryName": "W.E. Greiner Exploratory Trujillo",
+        "schoolName": "W.E. Greiner Exploratory"
+      },
+      {
+        "rank": 40,
+        "entryName": "STAG in Pleasant Grove Mcneil-Mireles \u0026 Quintanilla",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 41,
+        "entryName": "STAG in Pleasant Grove Enríquez \u0026 Galván",
+        "schoolName": "STAG in Pleasant Grove"
+      },
+      {
+        "rank": 42,
+        "entryName": "W.B. Travis Tejada",
+        "schoolName": "W.B. Travis Middle School"
+      }
+    ],
+    "401174": [
+      {
+        "rank": 1,
+        "entryName": "Henry W Longfellow Estévez \u0026 Hogan \u0026 Zamora",
+        "schoolName": "Henry W Longfellow"
+      },
+      {
+        "rank": 2,
+        "entryName": "Solar Prep for Girls Montero \u0026 Hahn \u0026 Weaver",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 3,
+        "entryName": "BOMLA Booker \u0026 Fox \u0026 Casas-Bentley",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 4,
+        "entryName": "Henry W Longfellow Kari \u0026 Hawkins \u0026 Bowers \u0026 Mooney \u0026 Gutiérrez Sil",
+        "schoolName": "Henry W Longfellow"
+      },
+      {
+        "rank": 5,
+        "entryName": "Solar Prep for Girls Mcmillan \u0026 Mota \u0026 Villa",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 6,
+        "entryName": "Adelle Turner Marks \u0026 Estévez \u0026 Hobbs \u0026 Rhodes",
+        "schoolName": "Adelle Turner"
+      },
+      {
+        "rank": 7,
+        "entryName": "Seagoville Knox \u0026 Odonnell \u0026 Peralta \u0026 Bentley",
+        "schoolName": "Seagoville Middle School"
+      },
+      {
+        "rank": 8,
+        "entryName": "Henry W Longfellow Collier \u0026 Juárez \u0026 Ferguson \u0026 Riddle",
+        "schoolName": "Henry W Longfellow"
+      },
+      {
+        "rank": 9,
+        "entryName": "Solar Prep for Girls Chambers \u0026 Hardin-Holt \u0026 Welch",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 10,
+        "entryName": "Solar Prep for Girls Willis \u0026 Mcmillan \u0026 Higgins \u0026 Navarrete \u0026 Wi",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 11,
+        "entryName": "Seagoville Blanchard \u0026 Casas \u0026 Macdonald",
+        "schoolName": "Seagoville Middle School"
+      },
+      {
+        "rank": 12,
+        "entryName": "BOMLA Newton \u0026 Oconnor \u0026 Marquez \u0026 Negrón-Burgos",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 13,
+        "entryName": "Irma Rangel YWLS House \u0026 Manning-Flórez \u0026 Magaña \u0026 Gracia",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 14,
+        "entryName": "Mata Montessori Jacobson Carreón \u0026 Carmona \u0026 Huffman Burgess",
+        "schoolName": "Mata Montessori (MS)"
+      },
+      {
+        "rank": 15,
+        "entryName": "Irma Rangel YWLS Horn \u0026 Spears \u0026 Salcedo",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 16,
+        "entryName": "Irma Rangel YWLS Jarvis \u0026 Munguía \u0026 Salcedo \u0026 Macías Candelaria",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 17,
+        "entryName": "BOMLA Lester \u0026 Moon \u0026 Marroquín",
+        "schoolName": "BOMLA MS"
+      },
+      {
+        "rank": 18,
+        "entryName": "Mata Montessori Stevens \u0026 Moya \u0026 Black Tórrez",
+        "schoolName": "Mata Montessori (MS)"
+      },
+      {
+        "rank": 19,
+        "entryName": "Alex Sanger Prep Ybarra \u0026 Combs \u0026 Faulkner \u0026 Best",
+        "schoolName": "Alex Sanger Prep"
+      },
+      {
+        "rank": 20,
+        "entryName": "Tom C Gooch Cook \u0026 Mccann \u0026 Peralta \u0026 Casares",
+        "schoolName": "Tom C Gooch Elementary"
+      },
+      {
+        "rank": 21,
+        "entryName": "Reilly Boyle \u0026 Viera \u0026 Conrad",
+        "schoolName": "Reilly Elementary"
+      },
+      {
+        "rank": 22,
+        "entryName": "Billy Earl Dade Gallardo \u0026 Dickson \u0026 Cordero",
+        "schoolName": "Billy Earl Dade"
+      },
+      {
+        "rank": 23,
+        "entryName": "Benjamin Franklin Bradford \u0026 Waters \u0026 Ritter \u0026 Hogan",
+        "schoolName": "Benjamin Franklin Academy"
+      },
+      {
+        "rank": 24,
+        "entryName": "L.L. Hotchkiss Bruce \u0026 Pizarro Rosario \u0026 Estévez \u0026 Haro-Bar",
+        "schoolName": "L.L. Hotchkiss"
+      },
+      {
+        "rank": 25,
+        "entryName": "Billy Earl Dade Bowers \u0026 Krause \u0026 Fowler",
+        "schoolName": "Billy Earl Dade"
+      },
+      {
+        "rank": 26,
+        "entryName": "W.E. Greiner Exploratory Tejeda \u0026 Segura \u0026 Marroquín",
+        "schoolName": "W.E. Greiner Exploratory"
+      },
+      {
+        "rank": 27,
+        "entryName": "Seagoville Segura \u0026 Potts \u0026 Baca \u0026 Burton",
+        "schoolName": "Seagoville Middle School"
+      },
+      {
+        "rank": 28,
+        "entryName": "W.E. Greiner Exploratory Saldivar \u0026 Lawson \u0026 Segura \u0026 Jimene",
+        "schoolName": "W.E. Greiner Exploratory"
+      },
+      {
+        "rank": 29,
+        "entryName": "Gabe P. Allen Carney \u0026 Valenzuela \u0026 Shah",
+        "schoolName": "Gabe P. Allen Middle"
+      },
+      {
+        "rank": 30,
+        "entryName": "Martin Weiss Malave \u0026 Zambrano \u0026 Gillespie",
+        "schoolName": "Martin Weiss MS"
+      },
+      {
+        "rank": 31,
+        "entryName": "Martin Weiss Wiley \u0026 Calvillo \u0026 Saldivar",
+        "schoolName": "Martin Weiss MS"
+      },
+      {
+        "rank": 32,
+        "entryName": "Alex Sanger Prep Casas \u0026 Becker \u0026 Bright",
+        "schoolName": "Alex Sanger Prep"
+      },
+      {
+        "rank": 33,
+        "entryName": "Seagoville Kirk \u0026 Hickman \u0026 Donovan \u0026 Salcedo \u0026 Lucero",
+        "schoolName": "Seagoville Elementary School"
+      },
+      {
+        "rank": 34,
+        "entryName": "Tom C Gooch Yang \u0026 Whitehead \u0026 Caballero \u0026 Zambrano",
+        "schoolName": "Tom C Gooch Elementary"
+      },
+      {
+        "rank": 35,
+        "entryName": "Solar Prep for Girls Shaffer \u0026 Estévez \u0026 May \u0026 Benavides",
+        "schoolName": "Solar Prep for Girls"
+      },
+      {
+        "rank": 36,
+        "entryName": "W.E. Greiner Exploratory Fitzpatrick \u0026 Calvillo \u0026 Zarate",
+        "schoolName": "W.E. Greiner Exploratory"
+      },
+      {
+        "rank": 37,
+        "entryName": "Benjamin Franklin Peralta \u0026 Proctor \u0026 Navarrete \u0026 Garibay \u0026 Char",
+        "schoolName": "Benjamin Franklin Academy"
+      },
+      {
+        "rank": 38,
+        "entryName": "Seagoville Mccarthy \u0026 Bowers \u0026 Salcido \u0026 Cohen \u0026 Luevano",
+        "schoolName": "Seagoville Elementary School"
+      },
+      {
+        "rank": 39,
+        "entryName": "Young Women's STEAM Cano \u0026 Menchaca \u0026 Hutchinson \u0026 Varela",
+        "schoolName": "Young Women's STEAM (MS)"
+      },
+      {
+        "rank": 40,
+        "entryName": "Young Women's STEAM Bartlett \u0026 Bennett \u0026 Warner \u0026 Graham",
+        "schoolName": "Young Women's STEAM (MS)"
+      },
+      {
+        "rank": 41,
+        "entryName": "Mata Montessori Arreola Salcido \u0026 Salcido \u0026 Fonseca \u0026 Stephens",
+        "schoolName": "Mata Montessori (MS)"
+      },
+      {
+        "rank": 42,
+        "entryName": "Raul Quintanilla Almonte \u0026 Potter \u0026 Candelaria \u0026 Weeks \u0026 Zambrano",
+        "schoolName": "Raul Quintanilla MS"
+      },
+      {
+        "rank": 43,
+        "entryName": "Solar Prep for Boys Peña \u0026 Salcedo \u0026 Pitts",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 44,
+        "entryName": "PL Prep at JW Ray Rios \u0026 Saldivar \u0026 Kramer",
+        "schoolName": "PL Prep at JW Ray"
+      },
+      {
+        "rank": 45,
+        "entryName": "Gabe P. Allen Haas \u0026 Galindo \u0026 Padilla",
+        "schoolName": "Gabe P. Allen Middle"
+      },
+      {
+        "rank": 46,
+        "entryName": "Tom C Gooch Orosco \u0026 Prieto \u0026 Bustamante \u0026 Montero",
+        "schoolName": "Tom C Gooch Elementary"
+      },
+      {
+        "rank": 47,
+        "entryName": "Mata Montessori Calvillo \u0026 Prieto Lucero \u0026 Ewing \u0026 Rael",
+        "schoolName": "Mata Montessori (MS)"
+      },
+      {
+        "rank": 48,
+        "entryName": "PL Prep at JW Ray Apodaca \u0026 Corrales \u0026 Corrales",
+        "schoolName": "PL Prep at JW Ray"
+      },
+      {
+        "rank": 49,
+        "entryName": "Young Women's STEAM Rodríquez \u0026 Andrade \u0026 Rodríquez \u0026 Roy",
+        "schoolName": "Young Women's STEAM (MS)"
+      },
+      {
+        "rank": 50,
+        "entryName": "W.H. Gaston Lucero \u0026 Andersen \u0026 Estévez",
+        "schoolName": "W.H. Gaston Middle School"
+      },
+      {
+        "rank": 51,
+        "entryName": "Irma Rangel YWLS Pérez Holguín \u0026 Zambrano \u0026 Zambrano",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 52,
+        "entryName": "PL Prep at JW Ray Collazo \u0026 Bermúdez \u0026 Knight",
+        "schoolName": "PL Prep at JW Ray"
+      },
+      {
+        "rank": 53,
+        "entryName": "W.H. Gaston Benton \u0026 Kline \u0026 Salcido Saldivar \u0026 Salgado \u0026 Te",
+        "schoolName": "W.H. Gaston Middle School"
+      },
+      {
+        "rank": 54,
+        "entryName": "Solar Prep for Boys Braun \u0026 Peralta \u0026 Luevano",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 55,
+        "entryName": "Reilly Jaimes \u0026 Gaines \u0026 Conrad 2",
+        "schoolName": "Reilly Elementary"
+      },
+      {
+        "rank": 56,
+        "entryName": "W.E. Greiner Exploratory Benson \u0026 Apodaca \u0026 Villaseñor \u0026 Zarate",
+        "schoolName": "W.E. Greiner Exploratory"
+      },
+      {
+        "rank": 57,
+        "entryName": "Billy Earl Dade Calhoun \u0026 Marquez \u0026 Bowers",
+        "schoolName": "Billy Earl Dade"
+      },
+      {
+        "rank": 58,
+        "entryName": "Charles A. Gill Peralta \u0026 Berg \u0026 Nicholson",
+        "schoolName": "Charles A. Gill Elementary School"
+      },
+      {
+        "rank": 59,
+        "entryName": "Gabe P. Allen Peralta \u0026 Lucero \u0026 Haynes",
+        "schoolName": "Gabe P. Allen Middle"
+      },
+      {
+        "rank": 60,
+        "entryName": "Irma Rangel YWLS Díaz \u0026 Morrow \u0026 Rael Lucero \u0026 Huber",
+        "schoolName": "Irma Rangel YWLS (MS)"
+      },
+      {
+        "rank": 61,
+        "entryName": "YMLA at Florence Spencer \u0026 Cazares \u0026 Rodríquez",
+        "schoolName": "YMLA at Florence"
+      },
+      {
+        "rank": 62,
+        "entryName": "YMLA at Florence Hoffman \u0026 Aranda \u0026 Gilmore",
+        "schoolName": "YMLA at Florence"
+      },
+      {
+        "rank": 63,
+        "entryName": "John Lewis School of Social Justice Hanna \u0026 Hogan \u0026 Bird",
+        "schoolName": "John Lewis School of Social Justice"
+      },
+      {
+        "rank": 64,
+        "entryName": "Benjamin Franklin Mcfarland \u0026 Higgins \u0026 Peralta \u0026 Casas \u0026 Sutton",
+        "schoolName": "Benjamin Franklin Academy"
+      }
+    ],
+    "401175": [
+      {
+        "rank": 1,
+        "entryName": "Rosemont Sánchez \u0026 Mascareñas Casas",
+        "schoolName": "Rosemont MS"
+      },
+      {
+        "rank": 2,
+        "entryName": "Rosemont Webster \u0026 Lemus",
+        "schoolName": "Rosemont MS"
+      },
+      {
+        "rank": 3,
+        "entryName": "West Dallas Cortés \u0026 Benton",
+        "schoolName": "West Dallas Junior High"
+      },
+      {
+        "rank": 4,
+        "entryName": "West Dallas Fitzpatrick \u0026 Schneider",
+        "schoolName": "West Dallas Junior High"
+      },
+      {
+        "rank": 5,
+        "entryName": "Rosemont Carreón \u0026 Orosco",
+        "schoolName": "Rosemont MS"
+      },
+      {
+        "rank": 6,
+        "entryName": "Harry Stone Montessori Terán \u0026 Weeks",
+        "schoolName": "Harry Stone Montessori Academy"
+      },
+      {
+        "rank": 7,
+        "entryName": "Royce West Leadership Zambrano",
+        "schoolName": "Royce West Leadership Academy"
+      },
+      {
+        "rank": 8,
+        "entryName": "Seagoville Romo \u0026 Quiñones Manzanares",
+        "schoolName": "Seagoville Middle School"
+      },
+      {
+        "rank": 9,
+        "entryName": "West Dallas Segura \u0026 Navarrete",
+        "schoolName": "West Dallas Junior High"
+      },
+      {
+        "rank": 10,
+        "entryName": "West Dallas Fitzpatrick \u0026 Maddox",
+        "schoolName": "West Dallas Junior High"
+      },
+      {
+        "rank": 11,
+        "entryName": "Rosemont Mcknight \u0026 Magaña",
+        "schoolName": "Rosemont MS"
+      },
+      {
+        "rank": 12,
+        "entryName": "West Dallas Rowe \u0026 Prince",
+        "schoolName": "West Dallas Junior High"
+      },
+      {
+        "rank": 13,
+        "entryName": "Harry Stone Montessori Conrado \u0026 Reilly",
+        "schoolName": "Harry Stone Montessori Academy"
+      },
+      {
+        "rank": 14,
+        "entryName": "Royce West Leadership Loya \u0026 Ritter",
+        "schoolName": "Royce West Leadership Academy"
+      },
+      {
+        "rank": 15,
+        "entryName": "West Dallas Mccann \u0026 Godoy",
+        "schoolName": "West Dallas Junior High"
+      },
+      {
+        "rank": 16,
+        "entryName": "Harry Stone Montessori Collazo \u0026 Faulkner",
+        "schoolName": "Harry Stone Montessori Academy"
+      },
+      {
+        "rank": 17,
+        "entryName": "Harry Stone Montessori Saldivar \u0026 Velasco",
+        "schoolName": "Harry Stone Montessori Academy"
+      },
+      {
+        "rank": 18,
+        "entryName": "Rosemont Barrett",
+        "schoolName": "Rosemont MS"
+      },
+      {
+        "rank": 19,
+        "entryName": "Royce West Leadership Flórez \u0026 Fitzgerald",
+        "schoolName": "Royce West Leadership Academy"
+      },
+      {
+        "rank": 20,
+        "entryName": "Judge Louis A. Bedford Donovan \u0026 Fitzpatrick",
+        "schoolName": "Judge Louis A. Bedford"
+      },
+      {
+        "rank": 21,
+        "entryName": "Harry Stone Montessori Anunciación \u0026 Mayorga",
+        "schoolName": "Harry Stone Montessori Academy"
+      },
+      {
+        "rank": 22,
+        "entryName": "Harry Stone Montessori Browning \u0026 Sevilla",
+        "schoolName": "Harry Stone Montessori Academy"
+      },
+      {
+        "rank": 23,
+        "entryName": "West Dallas Navarrete \u0026 Greg",
+        "schoolName": "West Dallas Junior High"
+      }
+    ],
+    "401176": [
+      {
+        "rank": 1,
+        "entryName": "Sudie L. Williams TAG Fuller \u0026 Blevins",
+        "schoolName": "Sudie L. Williams TAG"
+      },
+      {
+        "rank": 2,
+        "entryName": "W.B. Travis Howe",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 3,
+        "entryName": "Solar Prep for Boys Robbins \u0026 Newman",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 4,
+        "entryName": "Solar Prep for Boys Echeverría \u0026 Strickland",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 5,
+        "entryName": "Sudie L. Williams TAG Good \u0026 Cross",
+        "schoolName": "Sudie L. Williams TAG"
+      },
+      {
+        "rank": 6,
+        "entryName": "Solar Prep for Boys Roque \u0026 Zambrano",
+        "schoolName": "Solar Prep for Boys"
+      },
+      {
+        "rank": 7,
+        "entryName": "Sudie L. Williams TAG Gates \u0026 Duke",
+        "schoolName": "Sudie L. Williams TAG"
+      },
+      {
+        "rank": 8,
+        "entryName": "W.B. Travis Puga",
+        "schoolName": "W.B. Travis Middle School"
+      },
+      {
+        "rank": 9,
+        "entryName": "W.B. Travis Kaiser \u0026 Hess",
+        "schoolName": "W.B. Travis Middle School"
+      }
+    ]
+  },
   "pairingsHTMLContains": [
     "Advanced Policy Round #4 @ 1:45PM",
     "JL Long Rush",

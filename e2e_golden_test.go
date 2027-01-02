@@ -34,18 +34,25 @@ func updatingGoldens() bool {
 }
 
 // goldenFile is the on-disk shape of testdata/e2e/golden/*.want.json. Each
-// field maps one-to-one onto an e2eScenario want field. Summary and Schools
-// are global, so in a multi-tournament sequence they hold the cumulative
-// values after that scenario's own import.
+// field maps one-to-one onto an e2eScenario want field. Summary, Schools and
+// Tournaments are global, so in a multi-tournament sequence they hold the
+// cumulative values after that scenario's own import. Participation is global
+// too, and only present for the last scenario of a sequence. The awards are
+// keyed by event id.
 type goldenFile struct {
-	Pairings             TournamentPairings          `json:"pairings"`
-	SchoolsStatus        TournamentSchoolsStatus     `json:"schoolsStatus"`
-	EventSchoolCounts    TournamentEventSchoolCounts `json:"eventSchoolCounts"`
-	Schools              []School                    `json:"schools"`
-	Events               []Event                     `json:"events"`
-	Summary              Summary                     `json:"summary"`
-	PairingsHTMLContains []string                    `json:"pairingsHTMLContains"`
-	StatusHTMLContains   []string                    `json:"statusHTMLContains"`
+	Pairings             TournamentPairings           `json:"pairings"`
+	SchoolsStatus        TournamentSchoolsStatus      `json:"schoolsStatus"`
+	EventSchoolCounts    TournamentEventSchoolCounts  `json:"eventSchoolCounts"`
+	Schools              []School                     `json:"schools"`
+	Events               []Event                      `json:"events"`
+	Summary              Summary                      `json:"summary"`
+	Tournaments          []Tournament                 `json:"tournaments"`
+	SchoolResults        []TournamentSchoolResult     `json:"schoolResults"`
+	SpeakerAwards        map[int32][]SpeakerAward     `json:"speakerAwards"`
+	EntryAwards          map[int32][]EntryAward       `json:"entryAwards"`
+	Participation        []StudentParticipationReport `json:"participation,omitempty"`
+	PairingsHTMLContains []string                     `json:"pairingsHTMLContains"`
+	StatusHTMLContains   []string                     `json:"statusHTMLContains"`
 }
 
 // goldenFileScenario builds an e2eScenario for testdata/e2e/<slug>.json whose
@@ -81,6 +88,11 @@ func goldenFileScenario(slug string, tournamentID int, date, name string) e2eSce
 	sc.wantSummary = g.Summary
 	sc.wantSchools = g.Schools
 	sc.wantEvents = g.Events
+	sc.wantTournaments = g.Tournaments
+	sc.wantSchoolResults = g.SchoolResults
+	sc.wantSpeakerAwards = g.SpeakerAwards
+	sc.wantEntryAwards = g.EntryAwards
+	sc.wantParticipation = g.Participation
 	sc.wantPairingsHTMLContains = g.PairingsHTMLContains
 	sc.wantStatusHTMLContains = g.StatusHTMLContains
 	return sc

@@ -1721,6 +1721,2123 @@
     "tournamentCount": 2,
     "roundCount": 517
   },
+  "tournaments": [
+    {
+      "id": 42028,
+      "date": "2026-11-07",
+      "name": "DUDA Middle School Tournament 2",
+      "loaded": true,
+      "updatedTime": "2026-12-18T01:21:51"
+    },
+    {
+      "id": 42238,
+      "date": "2026-12-05",
+      "name": "DUDA High School Tournament 3",
+      "loaded": true,
+      "updatedTime": "2026-12-18T01:21:00"
+    },
+    {
+      "id": 42359,
+      "date": "2026-12-12",
+      "name": "DUDA Middle School Tournament 3",
+      "loaded": false,
+      "updatedTime": ""
+    }
+  ],
+  "schoolResults": [
+    {
+      "schoolId": 17476,
+      "schoolName": "Woodrow Wilson HS",
+      "events": [
+        {
+          "id": 403601,
+          "name": "Novice World Schools",
+          "entryCount": 1,
+          "studentCount": 3,
+          "entryWins": 0,
+          "entryLosses": 4
+        }
+      ]
+    },
+    {
+      "schoolId": 23331,
+      "schoolName": "JBS Law Magnet",
+      "events": [
+        {
+          "id": 403598,
+          "name": "Junior Varsity Policy",
+          "entryCount": 2,
+          "studentCount": 4,
+          "entryWins": 2,
+          "entryLosses": 6
+        },
+        {
+          "id": 403599,
+          "name": "Lincoln Douglas",
+          "entryCount": 2,
+          "studentCount": 2,
+          "entryWins": 7,
+          "entryLosses": 4
+        },
+        {
+          "id": 403600,
+          "name": "Novice Policy",
+          "entryCount": 2,
+          "studentCount": 4,
+          "entryWins": 5,
+          "entryLosses": 3
+        },
+        {
+          "id": 403601,
+          "name": "Novice World Schools",
+          "entryCount": 4,
+          "studentCount": 13,
+          "entryWins": 9,
+          "entryLosses": 7
+        },
+        {
+          "id": 403603,
+          "name": "Varsity Policy",
+          "entryCount": 2,
+          "studentCount": 3,
+          "entryWins": 2,
+          "entryLosses": 4
+        },
+        {
+          "id": 403604,
+          "name": "Varsity World Schools",
+          "entryCount": 3,
+          "studentCount": 9,
+          "entryWins": 6,
+          "entryLosses": 5
+        }
+      ]
+    },
+    {
+      "schoolId": 35556,
+      "schoolName": "TAG",
+      "events": [
+        {
+          "id": 403598,
+          "name": "Junior Varsity Policy",
+          "entryCount": 2,
+          "studentCount": 4,
+          "entryWins": 7,
+          "entryLosses": 0
+        },
+        {
+          "id": 403600,
+          "name": "Novice Policy",
+          "entryCount": 4,
+          "studentCount": 8,
+          "entryWins": 13,
+          "entryLosses": 3
+        },
+        {
+          "id": 403601,
+          "name": "Novice World Schools",
+          "entryCount": 3,
+          "studentCount": 11,
+          "entryWins": 11,
+          "entryLosses": 0
+        },
+        {
+          "id": 403603,
+          "name": "Varsity Policy",
+          "entryCount": 4,
+          "studentCount": 8,
+          "entryWins": 6,
+          "entryLosses": 7
+        },
+        {
+          "id": 403604,
+          "name": "Varsity World Schools",
+          "entryCount": 3,
+          "studentCount": 11,
+          "entryWins": 5,
+          "entryLosses": 6
+        }
+      ]
+    },
+    {
+      "schoolId": 37026,
+      "schoolName": "School of Science and Engineering",
+      "events": [
+        {
+          "id": 403601,
+          "name": "Novice World Schools",
+          "entryCount": 2,
+          "studentCount": 8,
+          "entryWins": 3,
+          "entryLosses": 5
+        },
+        {
+          "id": 403604,
+          "name": "Varsity World Schools",
+          "entryCount": 1,
+          "studentCount": 4,
+          "entryWins": 0,
+          "entryLosses": 3
+        }
+      ]
+    },
+    {
+      "schoolId": 40661,
+      "schoolName": "Trinidad Garza ECHS",
+      "events": [
+        {
+          "id": 403599,
+          "name": "Lincoln Douglas",
+          "entryCount": 3,
+          "studentCount": 3,
+          "entryWins": 5,
+          "entryLosses": 6
+        },
+        {
+          "id": 403601,
+          "name": "Novice World Schools",
+          "entryCount": 1,
+          "studentCount": 5,
+          "entryWins": 1,
+          "entryLosses": 3
+        },
+        {
+          "id": 403604,
+          "name": "Varsity World Schools",
+          "entryCount": 1,
+          "studentCount": 5,
+          "entryWins": 1,
+          "entryLosses": 2
+        }
+      ]
+    },
+    {
+      "schoolId": 40681,
+      "schoolName": "Thomas Jefferson HS",
+      "events": [
+        {
+          "id": 403597,
+          "name": "Debate en Espa�ol",
+          "entryCount": 1,
+          "studentCount": 2,
+          "entryWins": 0,
+          "entryLosses": 4
+        },
+        {
+          "id": 403600,
+          "name": "Novice Policy",
+          "entryCount": 1,
+          "studentCount": 2,
+          "entryWins": 3,
+          "entryLosses": 1
+        }
+      ]
+    },
+    {
+      "schoolId": 40692,
+      "schoolName": "Barack Obama MLA HS",
+      "events": [
+        {
+          "id": 403599,
+          "name": "Lincoln Douglas",
+          "entryCount": 1,
+          "studentCount": 1,
+          "entryWins": 2,
+          "entryLosses": 2
+        },
+        {
+          "id": 403600,
+          "name": "Novice Policy",
+          "entryCount": 2,
+          "studentCount": 3,
+          "entryWins": 2,
+          "entryLosses": 6
+        },
+        {
+          "id": 403601,
+          "name": "Novice World Schools",
+          "entryCount": 1,
+          "studentCount": 5,
+          "entryWins": 1,
+          "entryLosses": 3
+        },
+        {
+          "id": 403603,
+          "name": "Varsity Policy",
+          "entryCount": 1,
+          "studentCount": 2,
+          "entryWins": 3,
+          "entryLosses": 0
+        }
+      ]
+    },
+    {
+      "schoolId": 40786,
+      "schoolName": "Irma Rangel YWLS",
+      "events": [
+        {
+          "id": 403598,
+          "name": "Junior Varsity Policy",
+          "entryCount": 1,
+          "studentCount": 2,
+          "entryWins": 1,
+          "entryLosses": 2
+        },
+        {
+          "id": 403599,
+          "name": "Lincoln Douglas",
+          "entryCount": 8,
+          "studentCount": 8,
+          "entryWins": 21,
+          "entryLosses": 12
+        },
+        {
+          "id": 403600,
+          "name": "Novice Policy",
+          "entryCount": 1,
+          "studentCount": 2,
+          "entryWins": 1,
+          "entryLosses": 3
+        },
+        {
+          "id": 403601,
+          "name": "Novice World Schools",
+          "entryCount": 3,
+          "studentCount": 11,
+          "entryWins": 6,
+          "entryLosses": 6
+        },
+        {
+          "id": 403604,
+          "name": "Varsity World Schools",
+          "entryCount": 3,
+          "studentCount": 14,
+          "entryWins": 9,
+          "entryLosses": 4
+        }
+      ]
+    },
+    {
+      "schoolId": 41539,
+      "schoolName": "North Dallas HS",
+      "events": [
+        {
+          "id": 403600,
+          "name": "Novice Policy",
+          "entryCount": 1,
+          "studentCount": 2,
+          "entryWins": 1,
+          "entryLosses": 3
+        }
+      ]
+    },
+    {
+      "schoolId": 42368,
+      "schoolName": "Skyline HS",
+      "events": [
+        {
+          "id": 403599,
+          "name": "Lincoln Douglas",
+          "entryCount": 1,
+          "studentCount": 1,
+          "entryWins": 1,
+          "entryLosses": 2
+        }
+      ]
+    },
+    {
+      "schoolId": 47339,
+      "schoolName": "North Lake ECHS",
+      "events": [
+        {
+          "id": 403599,
+          "name": "Lincoln Douglas",
+          "entryCount": 3,
+          "studentCount": 3,
+          "entryWins": 4,
+          "entryLosses": 7
+        },
+        {
+          "id": 403600,
+          "name": "Novice Policy",
+          "entryCount": 2,
+          "studentCount": 3,
+          "entryWins": 3,
+          "entryLosses": 5
+        },
+        {
+          "id": 403601,
+          "name": "Novice World Schools",
+          "entryCount": 2,
+          "studentCount": 6,
+          "entryWins": 3,
+          "entryLosses": 4
+        },
+        {
+          "id": 403603,
+          "name": "Varsity Policy",
+          "entryCount": 1,
+          "studentCount": 2,
+          "entryWins": 1,
+          "entryLosses": 2
+        }
+      ]
+    },
+    {
+      "schoolId": 53013,
+      "schoolName": "CityLab High School",
+      "events": [
+        {
+          "id": 403599,
+          "name": "Lincoln Douglas",
+          "entryCount": 3,
+          "studentCount": 3,
+          "entryWins": 4,
+          "entryLosses": 6
+        }
+      ]
+    },
+    {
+      "schoolId": 79408,
+      "schoolName": "Hillcrest HS",
+      "events": [
+        {
+          "id": 403600,
+          "name": "Novice Policy",
+          "entryCount": 1,
+          "studentCount": 2,
+          "entryWins": 2,
+          "entryLosses": 2
+        },
+        {
+          "id": 403601,
+          "name": "Novice World Schools",
+          "entryCount": 1,
+          "studentCount": 4,
+          "entryWins": 3,
+          "entryLosses": 1
+        },
+        {
+          "id": 403604,
+          "name": "Varsity World Schools",
+          "entryCount": 2,
+          "studentCount": 7,
+          "entryWins": 5,
+          "entryLosses": 4
+        }
+      ]
+    },
+    {
+      "schoolId": 109720,
+      "schoolName": "New Tech HS",
+      "events": [
+        {
+          "id": 403597,
+          "name": "Debate en Espa�ol",
+          "entryCount": 1,
+          "studentCount": 2,
+          "entryWins": 2,
+          "entryLosses": 2
+        },
+        {
+          "id": 403600,
+          "name": "Novice Policy",
+          "entryCount": 4,
+          "studentCount": 8,
+          "entryWins": 9,
+          "entryLosses": 7
+        },
+        {
+          "id": 403603,
+          "name": "Varsity Policy",
+          "entryCount": 1,
+          "studentCount": 2,
+          "entryWins": 3,
+          "entryLosses": 1
+        }
+      ]
+    },
+    {
+      "schoolId": 110579,
+      "schoolName": "Seagoville High School",
+      "events": [
+        {
+          "id": 403601,
+          "name": "Novice World Schools",
+          "entryCount": 3,
+          "studentCount": 12,
+          "entryWins": 5,
+          "entryLosses": 7
+        },
+        {
+          "id": 403604,
+          "name": "Varsity World Schools",
+          "entryCount": 1,
+          "studentCount": 3,
+          "entryWins": 1,
+          "entryLosses": 2
+        }
+      ]
+    },
+    {
+      "schoolId": 147632,
+      "schoolName": "Bryan Adams HS",
+      "events": [
+        {
+          "id": 403597,
+          "name": "Debate en Espa�ol",
+          "entryCount": 1,
+          "studentCount": 2,
+          "entryWins": 4,
+          "entryLosses": 0
+        },
+        {
+          "id": 403601,
+          "name": "Novice World Schools",
+          "entryCount": 1,
+          "studentCount": 5,
+          "entryWins": 3,
+          "entryLosses": 1
+        }
+      ]
+    },
+    {
+      "schoolId": 154621,
+      "schoolName": "Haynes Global Prep HS",
+      "events": [
+        {
+          "id": 403597,
+          "name": "Debate en Espa�ol",
+          "entryCount": 1,
+          "studentCount": 1,
+          "entryWins": 2,
+          "entryLosses": 2
+        },
+        {
+          "id": 403600,
+          "name": "Novice Policy",
+          "entryCount": 3,
+          "studentCount": 6,
+          "entryWins": 4,
+          "entryLosses": 7
+        }
+      ]
+    }
+  ],
+  "speakerAwards": {
+    "403597": [
+      {
+        "rank": 1,
+        "studentName": "Concepción Arreola",
+        "schoolName": "Bryan Adams HS"
+      },
+      {
+        "rank": 2,
+        "studentName": "Calista Patiño",
+        "schoolName": "Bryan Adams HS"
+      },
+      {
+        "rank": 3,
+        "studentName": "Dustin Pugh Fritz Menéndez",
+        "schoolName": "New Tech HS"
+      },
+      {
+        "rank": 4,
+        "studentName": "Ashlee Leal",
+        "schoolName": "New Tech HS"
+      },
+      {
+        "rank": 5,
+        "studentName": "Hermelinda Ritter",
+        "schoolName": "Thomas Jefferson HS"
+      },
+      {
+        "rank": 6,
+        "studentName": "Odalis Marroquín",
+        "schoolName": "Haynes Global Prep HS"
+      },
+      {
+        "rank": 7,
+        "studentName": "Florencia Farrell Skinner",
+        "schoolName": "Thomas Jefferson HS"
+      }
+    ],
+    "403598": [
+      {
+        "rank": 1,
+        "studentName": "Fabiola Espinal",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 2,
+        "studentName": "Krista Hendricks",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 3,
+        "studentName": "Tamara Sloan",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 4,
+        "studentName": "Cloe Waller",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 5,
+        "studentName": "Remedios Zepeda Graves",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 6,
+        "studentName": "Shawna Estévez",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 7,
+        "studentName": "Raymond Keith-Massey",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 8,
+        "studentName": "Shaun Mueller",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 9,
+        "studentName": "Jeanne Pugh Chacón",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 10,
+        "studentName": "Haroldo Angulo",
+        "schoolName": "JBS Law Magnet"
+      }
+    ],
+    "403599": [
+      {
+        "rank": 1,
+        "studentName": "Sosimo Herman",
+        "schoolName": "North Lake ECHS"
+      },
+      {
+        "rank": 2,
+        "studentName": "Carolina Mota",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 3,
+        "studentName": "Shari Montañez",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 4,
+        "studentName": "Ciriaco Fitzpatrick",
+        "schoolName": "Trinidad Garza ECHS"
+      },
+      {
+        "rank": 5,
+        "studentName": "Gertrudis Salcedo",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 6,
+        "studentName": "Candace Zambrano",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 8,
+        "studentName": "Clayton Munguía Cunningham",
+        "schoolName": "Barack Obama MLA HS"
+      },
+      {
+        "rank": 9,
+        "studentName": "Ángela Navarrete",
+        "schoolName": "North Lake ECHS"
+      },
+      {
+        "rank": 10,
+        "studentName": "Duane Ponce",
+        "schoolName": "CityLab High School"
+      },
+      {
+        "rank": 11,
+        "studentName": "Fidel Matos",
+        "schoolName": "Trinidad Garza ECHS"
+      },
+      {
+        "rank": 12,
+        "studentName": "Concepción Estévez",
+        "schoolName": "North Lake ECHS"
+      },
+      {
+        "rank": 13,
+        "studentName": "Ronald Levine",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 14,
+        "studentName": "Nayeli Díaz",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 15,
+        "studentName": "Ashlee Hill",
+        "schoolName": "CityLab High School"
+      },
+      {
+        "rank": 16,
+        "studentName": "Indira Cooley",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 18,
+        "studentName": "Mallory Lucero",
+        "schoolName": "Trinidad Garza ECHS"
+      },
+      {
+        "rank": 19,
+        "studentName": "Sheri Tijerina",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 20,
+        "studentName": "Rogelio Hogan",
+        "schoolName": "Skyline HS"
+      },
+      {
+        "rank": 21,
+        "studentName": "Lola Clark",
+        "schoolName": "Irma Rangel YWLS"
+      }
+    ],
+    "403600": [
+      {
+        "rank": 1,
+        "studentName": "Ámbar Lucero Calvillo",
+        "schoolName": "New Tech HS"
+      },
+      {
+        "rank": 2,
+        "studentName": "Úrsula Lucero-Carranza",
+        "schoolName": "Thomas Jefferson HS"
+      },
+      {
+        "rank": 3,
+        "studentName": "Lance Parsons",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 4,
+        "studentName": "Betty Petersen",
+        "schoolName": "Hillcrest HS"
+      },
+      {
+        "rank": 5,
+        "studentName": "Rubén Calvillo",
+        "schoolName": "Barack Obama MLA HS"
+      },
+      {
+        "rank": 6,
+        "studentName": "Gertrudis Schmidt-Saldivar",
+        "schoolName": "New Tech HS"
+      },
+      {
+        "rank": 7,
+        "studentName": "Edgar Moses",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 8,
+        "studentName": "Adrienne Navarrete",
+        "schoolName": "New Tech HS"
+      },
+      {
+        "rank": 9,
+        "studentName": "Colin Fitzpatrick",
+        "schoolName": "Haynes Global Prep HS"
+      },
+      {
+        "rank": 10,
+        "studentName": "Hilario Mcgrath",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 11,
+        "studentName": "Gwendolyn Carr",
+        "schoolName": "Hillcrest HS"
+      },
+      {
+        "rank": 12,
+        "studentName": "Cassidy Bean",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 13,
+        "studentName": "Corey Carlson",
+        "schoolName": "New Tech HS"
+      },
+      {
+        "rank": 14,
+        "studentName": "Galo Bradshaw",
+        "schoolName": "New Tech HS"
+      },
+      {
+        "rank": 15,
+        "studentName": "Micaela Goodman-Blackwell",
+        "schoolName": "New Tech HS"
+      },
+      {
+        "rank": 16,
+        "studentName": "Caitlyn Orr",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 17,
+        "studentName": "Glen Iglesias",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 18,
+        "studentName": "Aldo Calvillo",
+        "schoolName": "Thomas Jefferson HS"
+      },
+      {
+        "rank": 19,
+        "studentName": "Adolfo Navarrete",
+        "schoolName": "Haynes Global Prep HS"
+      },
+      {
+        "rank": 20,
+        "studentName": "Levi Zimmerman",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 21,
+        "studentName": "Shelley Magaña",
+        "schoolName": "North Lake ECHS"
+      },
+      {
+        "rank": 22,
+        "studentName": "Ainoa Krueger",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 24,
+        "studentName": "Eileen Salcedo",
+        "schoolName": "New Tech HS"
+      },
+      {
+        "rank": 25,
+        "studentName": "Laurie Peralta",
+        "schoolName": "New Tech HS"
+      },
+      {
+        "rank": 26,
+        "studentName": "Gabino Zambrano Velásquez",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 27,
+        "studentName": "Javiera Hubbard",
+        "schoolName": "North Dallas HS"
+      },
+      {
+        "rank": 28,
+        "studentName": "Wayne Mclaughlin",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 29,
+        "studentName": "Belinda Peck",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 30,
+        "studentName": "Blanca Núñez Rodrígez",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 31,
+        "studentName": "Nicolás Hogan",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 32,
+        "studentName": "Teófila Kline-Butler",
+        "schoolName": "Haynes Global Prep HS"
+      },
+      {
+        "rank": 33,
+        "studentName": "Oswaldo Huerta",
+        "schoolName": "Barack Obama MLA HS"
+      },
+      {
+        "rank": 34,
+        "studentName": "Helen Cantrell",
+        "schoolName": "North Lake ECHS"
+      },
+      {
+        "rank": 35,
+        "studentName": "Homero Mcpherson",
+        "schoolName": "Haynes Global Prep HS"
+      },
+      {
+        "rank": 36,
+        "studentName": "Carolina Casares",
+        "schoolName": "North Lake ECHS"
+      },
+      {
+        "rank": 37,
+        "studentName": "Paulina Alcaraz",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 38,
+        "studentName": "Curro Short",
+        "schoolName": "North Dallas HS"
+      },
+      {
+        "rank": 39,
+        "studentName": "Luz Mcclure",
+        "schoolName": "Haynes Global Prep HS"
+      },
+      {
+        "rank": 40,
+        "studentName": "Pánfilo Elizondo",
+        "schoolName": "Barack Obama MLA HS"
+      }
+    ],
+    "403601": [
+      {
+        "rank": 1,
+        "studentName": "Madeline Barron",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 2,
+        "studentName": "Melody Atkinson",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 3,
+        "studentName": "Inés Cavazos Houston",
+        "schoolName": "Bryan Adams HS"
+      },
+      {
+        "rank": 4,
+        "studentName": "Sheila Lucero",
+        "schoolName": "Seagoville High School"
+      },
+      {
+        "rank": 5,
+        "studentName": "Indira Roque Monroy",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 6,
+        "studentName": "Calista Cuevas",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 7,
+        "studentName": "Jason Arreola",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 8,
+        "studentName": "Maurice Copeland",
+        "schoolName": "Hillcrest HS"
+      },
+      {
+        "rank": 9,
+        "studentName": "Aida Dávila",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 10,
+        "studentName": "Shelley Velásquez",
+        "schoolName": "Seagoville High School"
+      },
+      {
+        "rank": 11,
+        "studentName": "Nicolasa Murphy",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 12,
+        "studentName": "Natasha-Segismundo Andrews",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 13,
+        "studentName": "Trini Armstrong",
+        "schoolName": "Hillcrest HS"
+      },
+      {
+        "rank": 14,
+        "studentName": "Nelly Salcedo",
+        "schoolName": "Seagoville High School"
+      },
+      {
+        "rank": 15,
+        "studentName": "Domitila Logan",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 16,
+        "studentName": "Terrence Olson",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 17,
+        "studentName": "isidora duffy",
+        "schoolName": "North Lake ECHS"
+      },
+      {
+        "rank": 18,
+        "studentName": "Ashlee Almanza",
+        "schoolName": "Hillcrest HS"
+      },
+      {
+        "rank": 19,
+        "studentName": "Florencia Rodríquez",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 20,
+        "studentName": "Gregory Shelton",
+        "schoolName": "North Lake ECHS"
+      },
+      {
+        "rank": 21,
+        "studentName": "Tasha Stone",
+        "schoolName": "North Lake ECHS"
+      },
+      {
+        "rank": 22,
+        "studentName": "Margarita Valentín",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 23,
+        "studentName": "Marisela Lucero",
+        "schoolName": "North Lake ECHS"
+      },
+      {
+        "rank": 24,
+        "studentName": "Vidal Serrato",
+        "schoolName": "Seagoville High School"
+      },
+      {
+        "rank": 25,
+        "studentName": "Leandra Ramírez",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 26,
+        "studentName": "Remigio Pedraza",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 27,
+        "studentName": "Pascuala Grimes",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 28,
+        "studentName": "Sandy Bass",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 29,
+        "studentName": "Lupita Obrien",
+        "schoolName": "North Lake ECHS"
+      },
+      {
+        "rank": 30,
+        "studentName": "Melody Pineda",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 31,
+        "studentName": "Jane Raya",
+        "schoolName": "Bryan Adams HS"
+      },
+      {
+        "rank": 32,
+        "studentName": "Ralph Burgos",
+        "schoolName": "Trinidad Garza ECHS"
+      },
+      {
+        "rank": 33,
+        "studentName": "Indira Grijalva",
+        "schoolName": "Seagoville High School"
+      },
+      {
+        "rank": 34,
+        "studentName": "Oriana Oconnor",
+        "schoolName": "North Lake ECHS"
+      },
+      {
+        "rank": 35,
+        "studentName": "Beverly Doyle",
+        "schoolName": "Woodrow Wilson HS"
+      },
+      {
+        "rank": 36,
+        "studentName": "Marcus Zamora",
+        "schoolName": "Woodrow Wilson HS"
+      },
+      {
+        "rank": 37,
+        "studentName": "Ema Osborn",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 38,
+        "studentName": "Tyrone Corrales",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 39,
+        "studentName": "Rachael Lane",
+        "schoolName": "School of Science and Engineering"
+      },
+      {
+        "rank": 40,
+        "studentName": "Teófila Vigil",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 41,
+        "studentName": "Eloy Echeverría",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 42,
+        "studentName": "Balduino Browning",
+        "schoolName": "Barack Obama MLA HS"
+      },
+      {
+        "rank": 43,
+        "studentName": "Dorotea Finley",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 44,
+        "studentName": "Eutropio Wolfe",
+        "schoolName": "School of Science and Engineering"
+      },
+      {
+        "rank": 45,
+        "studentName": "Frederick Corrales",
+        "schoolName": "Barack Obama MLA HS"
+      },
+      {
+        "rank": 46,
+        "studentName": "Gina Díaz",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 47,
+        "studentName": "Hilario Mullen",
+        "schoolName": "School of Science and Engineering"
+      },
+      {
+        "rank": 48,
+        "studentName": "Amalia Newman",
+        "schoolName": "School of Science and Engineering"
+      },
+      {
+        "rank": 49,
+        "studentName": "Hogan Cervantes",
+        "schoolName": "School of Science and Engineering"
+      },
+      {
+        "rank": 50,
+        "studentName": "Armando Estévez",
+        "schoolName": "Seagoville High School"
+      },
+      {
+        "rank": 51,
+        "studentName": "Ariel Quiñones",
+        "schoolName": "Trinidad Garza ECHS"
+      },
+      {
+        "rank": 52,
+        "studentName": "Balduino Omotoso",
+        "schoolName": "Trinidad Garza ECHS"
+      },
+      {
+        "rank": 53,
+        "studentName": "Fabiola Werner",
+        "schoolName": "Woodrow Wilson HS"
+      },
+      {
+        "rank": 54,
+        "studentName": "Rhonda Cobb",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 55,
+        "studentName": "Aura Berry",
+        "schoolName": "Hillcrest HS"
+      },
+      {
+        "rank": 56,
+        "studentName": "Diamond Little",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 57,
+        "studentName": "Shawna Bowen",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 58,
+        "studentName": "Toño Frost",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 59,
+        "studentName": "Perla Moya",
+        "schoolName": "Bryan Adams HS"
+      },
+      {
+        "rank": 60,
+        "studentName": "Tammy Quiroz",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 61,
+        "studentName": "Manolo Baldwin",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 62,
+        "studentName": "Fabiola Kirby",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 63,
+        "studentName": "Florencio Huguet",
+        "schoolName": "Barack Obama MLA HS"
+      },
+      {
+        "rank": 64,
+        "studentName": "René Fitzpatrick",
+        "schoolName": "Seagoville High School"
+      },
+      {
+        "rank": 65,
+        "studentName": "Benito Melton",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 66,
+        "studentName": "Annette Marroquín",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 67,
+        "studentName": "Lorenza Bermúdez",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 68,
+        "studentName": "Eladio Maynard",
+        "schoolName": "School of Science and Engineering"
+      },
+      {
+        "rank": 69,
+        "studentName": "Sheri Ulibarri Thornton",
+        "schoolName": "Trinidad Garza ECHS"
+      },
+      {
+        "rank": 70,
+        "studentName": "Lino Bowers",
+        "schoolName": "Seagoville High School"
+      },
+      {
+        "rank": 71,
+        "studentName": "Fermín Wiggins",
+        "schoolName": "School of Science and Engineering"
+      },
+      {
+        "rank": 72,
+        "studentName": "Moisés Campbell",
+        "schoolName": "Barack Obama MLA HS"
+      },
+      {
+        "rank": 73,
+        "studentName": "Suzanne Cabán",
+        "schoolName": "Bryan Adams HS"
+      },
+      {
+        "rank": 74,
+        "studentName": "Duane Pugh Fritz Menéndez",
+        "schoolName": "Trinidad Garza ECHS"
+      },
+      {
+        "rank": 75,
+        "studentName": "Beth Pizarro",
+        "schoolName": "Seagoville High School"
+      },
+      {
+        "rank": 76,
+        "studentName": "Tommy Rafaél",
+        "schoolName": "Barack Obama MLA HS"
+      },
+      {
+        "rank": 77,
+        "studentName": "Alfredo Cherry",
+        "schoolName": "Seagoville High School"
+      },
+      {
+        "rank": 78,
+        "studentName": "Yuridia Hammond",
+        "schoolName": "TAG"
+      }
+    ],
+    "403602": [],
+    "403603": [
+      {
+        "rank": 1,
+        "studentName": "Maximiliano Marrero",
+        "schoolName": "Barack Obama MLA HS"
+      },
+      {
+        "rank": 2,
+        "studentName": "Jesse Moody",
+        "schoolName": "Barack Obama MLA HS"
+      },
+      {
+        "rank": 3,
+        "studentName": "Florencia Rentería",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 4,
+        "studentName": "Reginald Rael",
+        "schoolName": "New Tech HS"
+      },
+      {
+        "rank": 5,
+        "studentName": "Rebecca Rael",
+        "schoolName": "New Tech HS"
+      },
+      {
+        "rank": 6,
+        "studentName": "Federico Mccormick",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 7,
+        "studentName": "Nicanor Barker",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 8,
+        "studentName": "Silvano Valentín",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 9,
+        "studentName": "Jeff Gross",
+        "schoolName": "North Lake ECHS"
+      },
+      {
+        "rank": 11,
+        "studentName": "Hayley Norris",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 12,
+        "studentName": "Jesse Marvin",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 13,
+        "studentName": "Buenaventura Leblanc",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 14,
+        "studentName": "Heraclio Case",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 15,
+        "studentName": "Edelmira Harding",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 16,
+        "studentName": "Balduino Holder",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 17,
+        "studentName": "Preston Holland",
+        "schoolName": "TAG"
+      }
+    ],
+    "403604": [
+      {
+        "rank": 1,
+        "studentName": "Deanna Burch",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 2,
+        "studentName": "Macaria Casas",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 3,
+        "studentName": "Fabiola Daniels",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 4,
+        "studentName": "Conrado Buchanan",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 5,
+        "studentName": "Lonnie Hunt",
+        "schoolName": "Seagoville High School"
+      },
+      {
+        "rank": 6,
+        "studentName": "Olimpia Elliott",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 7,
+        "studentName": "Ariana Riddle",
+        "schoolName": "Seagoville High School"
+      },
+      {
+        "rank": 8,
+        "studentName": "Mercedes Heredia",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 9,
+        "studentName": "Andre Ulibarri",
+        "schoolName": "Seagoville High School"
+      },
+      {
+        "rank": 10,
+        "studentName": "Rico Compton",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 11,
+        "studentName": "Águeda Schmitt",
+        "schoolName": "Hillcrest HS"
+      },
+      {
+        "rank": 12,
+        "studentName": "Wendolin Warner",
+        "schoolName": "Hillcrest HS"
+      },
+      {
+        "rank": 13,
+        "studentName": "Fidela Zambrano",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 14,
+        "studentName": "Gregorio Bolton Y Rodgers",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 15,
+        "studentName": "Amando Gould",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 16,
+        "studentName": "Conrado Liu",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 17,
+        "studentName": "Fabio Schaefer",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 18,
+        "studentName": "Mauricio Zambrano",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 19,
+        "studentName": "Lucía Carvajal",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 20,
+        "studentName": "Noelia Harper",
+        "schoolName": "School of Science and Engineering"
+      },
+      {
+        "rank": 21,
+        "studentName": "Frida Mercer",
+        "schoolName": "Hillcrest HS"
+      },
+      {
+        "rank": 22,
+        "studentName": "Ernest Hoover",
+        "schoolName": "Hillcrest HS"
+      },
+      {
+        "rank": 23,
+        "studentName": "Bobby Fields",
+        "schoolName": "School of Science and Engineering"
+      },
+      {
+        "rank": 24,
+        "studentName": "Rebeca Peralta",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 25,
+        "studentName": "Salma Posada",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 26,
+        "studentName": "Rufina Beard",
+        "schoolName": "School of Science and Engineering"
+      },
+      {
+        "rank": 27,
+        "studentName": "Janet Beltran",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 28,
+        "studentName": "Ainoa Hines",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 29,
+        "studentName": "Ricky Pace",
+        "schoolName": "Hillcrest HS"
+      },
+      {
+        "rank": 30,
+        "studentName": "Bianca Ali",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 31,
+        "studentName": "Verónica Beasley",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 32,
+        "studentName": "Leandra Haynes",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 33,
+        "studentName": "Julio Alcala Jarvis",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 34,
+        "studentName": "Lindsay Casas",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 35,
+        "studentName": "Adora Mcconnell",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 36,
+        "studentName": "Gertrudis Saldivar",
+        "schoolName": "Trinidad Garza ECHS"
+      },
+      {
+        "rank": 37,
+        "studentName": "Gregorio Estévez",
+        "schoolName": "Trinidad Garza ECHS"
+      },
+      {
+        "rank": 38,
+        "studentName": "Charlene Fleming",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 39,
+        "studentName": "Débora Venegas",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 40,
+        "studentName": "Bridget Dillon",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 41,
+        "studentName": "Elvia Grijalva",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 42,
+        "studentName": "Leonardo Valencia",
+        "schoolName": "Trinidad Garza ECHS"
+      },
+      {
+        "rank": 43,
+        "studentName": "Amador Echeverría",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 44,
+        "studentName": "Cristóbal Bender",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 45,
+        "studentName": "Ciríaco Woods",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 46,
+        "studentName": "Calvin Robles",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 47,
+        "studentName": "Tecla Flórez",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 48,
+        "studentName": "Colton Lam",
+        "schoolName": "Hillcrest HS"
+      },
+      {
+        "rank": 49,
+        "studentName": "Custodia Frazier",
+        "schoolName": "Trinidad Garza ECHS"
+      },
+      {
+        "rank": 50,
+        "studentName": "Marvin Stephens",
+        "schoolName": "School of Science and Engineering"
+      },
+      {
+        "rank": 51,
+        "studentName": "Agapito Hensley",
+        "schoolName": "TAG"
+      }
+    ]
+  },
+  "entryAwards": {
+    "403597": [
+      {
+        "rank": 1,
+        "entryName": "Bryan Adams Arreola \u0026 Patiño",
+        "schoolName": "Bryan Adams HS"
+      },
+      {
+        "rank": 2,
+        "entryName": "New Tech Pugh Fritz Menéndez \u0026 Leal",
+        "schoolName": "New Tech HS"
+      },
+      {
+        "rank": 3,
+        "entryName": "Haynes Global Prep Marroquín",
+        "schoolName": "Haynes Global Prep HS"
+      },
+      {
+        "rank": 4,
+        "entryName": "Thomas Jefferson Ritter \u0026 Farrell Skinner",
+        "schoolName": "Thomas Jefferson HS"
+      }
+    ],
+    "403598": [
+      {
+        "rank": 1,
+        "entryName": "TAG Espinal \u0026 Waller",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 2,
+        "entryName": "TAG Hendricks \u0026 Zepeda Graves",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 3,
+        "entryName": "Irma Rangel YWLS Estévez \u0026 Sloan",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 4,
+        "entryName": "JBS Law Magnet Keith-Massey \u0026 Mueller",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 5,
+        "entryName": "JBS Law Magnet Pugh Chacón \u0026 Angulo",
+        "schoolName": "JBS Law Magnet"
+      }
+    ],
+    "403599": [
+      {
+        "rank": 1,
+        "entryName": "Irma Rangel YWLS Mota",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 2,
+        "entryName": "Irma Rangel YWLS Montañez",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 3,
+        "entryName": "Irma Rangel YWLS Zambrano",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 4,
+        "entryName": "North Lake ECHS Herman",
+        "schoolName": "North Lake ECHS"
+      },
+      {
+        "rank": 5,
+        "entryName": "Irma Rangel YWLS Salcedo",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 6,
+        "entryName": "Trinidad Garza ECHS Fitzpatrick",
+        "schoolName": "Trinidad Garza ECHS"
+      },
+      {
+        "rank": 7,
+        "entryName": "JBS Law Magnet Wong",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 8,
+        "entryName": "Barack Obama MLA Munguía Cunningham",
+        "schoolName": "Barack Obama MLA HS"
+      },
+      {
+        "rank": 9,
+        "entryName": "JBS Law Magnet Levine",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 10,
+        "entryName": "CityLab Conrado",
+        "schoolName": "CityLab High School"
+      },
+      {
+        "rank": 11,
+        "entryName": "North Lake ECHS Estévez",
+        "schoolName": "North Lake ECHS"
+      },
+      {
+        "rank": 12,
+        "entryName": "CityLab Ponce",
+        "schoolName": "CityLab High School"
+      },
+      {
+        "rank": 13,
+        "entryName": "Trinidad Garza ECHS Matos",
+        "schoolName": "Trinidad Garza ECHS"
+      },
+      {
+        "rank": 14,
+        "entryName": "Irma Rangel YWLS Díaz",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 15,
+        "entryName": "CityLab Hill",
+        "schoolName": "CityLab High School"
+      },
+      {
+        "rank": 16,
+        "entryName": "Trinidad Garza ECHS Lucero",
+        "schoolName": "Trinidad Garza ECHS"
+      },
+      {
+        "rank": 17,
+        "entryName": "Irma Rangel YWLS Cooley",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 18,
+        "entryName": "Irma Rangel YWLS Tijerina",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 19,
+        "entryName": "Skyline Hogan",
+        "schoolName": "Skyline HS"
+      },
+      {
+        "rank": 20,
+        "entryName": "Irma Rangel YWLS Clark",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 21,
+        "entryName": "North Lake ECHS Navarrete",
+        "schoolName": "North Lake ECHS"
+      }
+    ],
+    "403600": [
+      {
+        "rank": 1,
+        "entryName": "TAG Mcgrath \u0026 Moses",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 2,
+        "entryName": "TAG Parsons \u0026 Núñez Rodrígez",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 3,
+        "entryName": "New Tech Lucero Calvillo \u0026 Schmidt-Saldivar",
+        "schoolName": "New Tech HS"
+      },
+      {
+        "rank": 4,
+        "entryName": "Thomas Jefferson Lucero-Carranza \u0026 Calvillo",
+        "schoolName": "Thomas Jefferson HS"
+      },
+      {
+        "rank": 5,
+        "entryName": "New Tech Navarrete \u0026 Carlson",
+        "schoolName": "New Tech HS"
+      },
+      {
+        "rank": 6,
+        "entryName": "TAG Orr \u0026 Krueger",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 7,
+        "entryName": "JBS Law Magnet Mclaughlin \u0026 Zambrano Velásquez",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 8,
+        "entryName": "Hillcrest Carr \u0026 Petersen",
+        "schoolName": "Hillcrest HS"
+      },
+      {
+        "rank": 9,
+        "entryName": "Haynes Global Prep Ford \u0026 Fitzpatrick",
+        "schoolName": "Haynes Global Prep HS"
+      },
+      {
+        "rank": 10,
+        "entryName": "JBS Law Magnet Zimmerman \u0026 Bean",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 11,
+        "entryName": "New Tech Bradshaw \u0026 Salcedo",
+        "schoolName": "New Tech HS"
+      },
+      {
+        "rank": 12,
+        "entryName": "Haynes Global Prep Navarrete \u0026 Kline-Butler",
+        "schoolName": "Haynes Global Prep HS"
+      },
+      {
+        "rank": 13,
+        "entryName": "TAG Iglesias \u0026 Hogan",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 14,
+        "entryName": "North Lake ECHS Cantrell \u0026 Magaña",
+        "schoolName": "North Lake ECHS"
+      },
+      {
+        "rank": 15,
+        "entryName": "New Tech Peralta \u0026 Goodman-Blackwell",
+        "schoolName": "New Tech HS"
+      },
+      {
+        "rank": 16,
+        "entryName": "Irma Rangel YWLS Peck \u0026 Alcaraz",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 17,
+        "entryName": "Barack Obama MLA Calvillo \u0026 Elizondo",
+        "schoolName": "Barack Obama MLA HS"
+      },
+      {
+        "rank": 18,
+        "entryName": "Barack Obama MLA Huerta",
+        "schoolName": "Barack Obama MLA HS"
+      },
+      {
+        "rank": 19,
+        "entryName": "North Dallas Hubbard \u0026 Short",
+        "schoolName": "North Dallas HS"
+      },
+      {
+        "rank": 20,
+        "entryName": "North Lake ECHS Casares",
+        "schoolName": "North Lake ECHS"
+      },
+      {
+        "rank": 21,
+        "entryName": "Haynes Global Prep Mcpherson \u0026 Mcclure",
+        "schoolName": "Haynes Global Prep HS"
+      }
+    ],
+    "403601": [
+      {
+        "rank": 1,
+        "entryName": "TAG Olson, Barron, Bowen \u0026 Little",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 2,
+        "entryName": "TAG Atkinson \u0026 Grimes \u0026 Hammond \u0026 Logan",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 3,
+        "entryName": "TAG Baldwin \u0026 Frost \u0026 Melton",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 4,
+        "entryName": "Hillcrest Almanza \u0026 Berry \u0026 Armstrong \u0026 Copeland",
+        "schoolName": "Hillcrest HS"
+      },
+      {
+        "rank": 5,
+        "entryName": "JBS Law Magnet Roque Monroy \u0026 Rodríquez \u0026 Arreola",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 6,
+        "entryName": "JBS Law Magnet Valentín \u0026 Murphy \u0026 Pineda",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 7,
+        "entryName": "Irma Rangel YWLS Finley \u0026 Dávila \u0026 Cuevas",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 8,
+        "entryName": "North Lake ECHS Oconnor \u0026 duffy \u0026 Lucero",
+        "schoolName": "North Lake ECHS"
+      },
+      {
+        "rank": 9,
+        "entryName": "Bryan Adams Raya \u0026 Cavazos Houston \u0026 Moya \u0026 Salcedo \u0026 Brio",
+        "schoolName": "Bryan Adams HS"
+      },
+      {
+        "rank": 10,
+        "entryName": "JBS Law Magnet Andrews \u0026 Osborn \u0026 Ramírez \u0026 Willis",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 11,
+        "entryName": "Seagoville Estévez \u0026 Lucero \u0026 Velásquez \u0026 Fitzpatrick",
+        "schoolName": "Seagoville High School"
+      },
+      {
+        "rank": 12,
+        "entryName": "Irma Rangel YWLS Vigil \u0026 Díaz \u0026 Bass",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 13,
+        "entryName": "School of Science and Engineering Maynard \u0026 Wiggins \u0026 Mullen \u0026",
+        "schoolName": "School of Science and Engineering"
+      },
+      {
+        "rank": 14,
+        "entryName": "Seagoville Cherry \u0026 Ceballos \u0026 Pizarro \u0026 Bowers \u0026 Olivares",
+        "schoolName": "Seagoville High School"
+      },
+      {
+        "rank": 15,
+        "entryName": "Seagoville Grijalva \u0026 Salcedo \u0026 Serrato",
+        "schoolName": "Seagoville High School"
+      },
+      {
+        "rank": 16,
+        "entryName": "North Lake ECHS Obrien \u0026 Shelton \u0026 Stone",
+        "schoolName": "North Lake ECHS"
+      },
+      {
+        "rank": 17,
+        "entryName": "Irma Rangel YWLS Marroquín \u0026 Cobb \u0026 Kirby \u0026 Quiroz \u0026 Maldon",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 18,
+        "entryName": "JBS Law Magnet Corrales \u0026 Echeverría \u0026 Pedraza",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 19,
+        "entryName": "Trinidad Garza ECHS Omotoso \u0026 Pugh Fritz Menéndez \u0026 Burgos \u0026 Quiñones \u0026 Ru",
+        "schoolName": "Trinidad Garza ECHS"
+      },
+      {
+        "rank": 20,
+        "entryName": "School of Science and Engineering Wolfe \u0026 Lane \u0026 Cervantes",
+        "schoolName": "School of Science and Engineering"
+      },
+      {
+        "rank": 21,
+        "entryName": "Barack Obama MLA Browning \u0026 Corrales \u0026 Huguet \u0026 Campbell \u0026 Rafaél",
+        "schoolName": "Barack Obama MLA HS"
+      },
+      {
+        "rank": 22,
+        "entryName": "Woodrow Wilson Zamora \u0026 Werner \u0026 Doyle",
+        "schoolName": "Woodrow Wilson HS"
+      }
+    ],
+    "403602": [],
+    "403603": [
+      {
+        "rank": 1,
+        "entryName": "Barack Obama MLA Marrero \u0026 Moody",
+        "schoolName": "Barack Obama MLA HS"
+      },
+      {
+        "rank": 2,
+        "entryName": "TAG Norris \u0026 Rentería",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 3,
+        "entryName": "New Tech Rael \u0026 Rael",
+        "schoolName": "New Tech HS"
+      },
+      {
+        "rank": 4,
+        "entryName": "North Lake ECHS Palmer \u0026 Gross",
+        "schoolName": "North Lake ECHS"
+      },
+      {
+        "rank": 5,
+        "entryName": "TAG Harding \u0026 Case",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 6,
+        "entryName": "JBS Law Magnet Barker \u0026 Valentín",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 7,
+        "entryName": "TAG Mccormick \u0026 Marvin",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 8,
+        "entryName": "TAG Leblanc \u0026 Holland",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 9,
+        "entryName": "JBS Law Magnet Holder",
+        "schoolName": "JBS Law Magnet"
+      }
+    ],
+    "403604": [
+      {
+        "rank": 1,
+        "entryName": "Irma Rangel YWLS Burch \u0026 Fleming \u0026 Flórez \u0026 Haynes \u0026 Mcconnell",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 2,
+        "entryName": "Irma Rangel YWLS Zambrano \u0026 Posada \u0026 Grijalva \u0026 Hines \u0026 Fun",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 3,
+        "entryName": "TAG Daniels \u0026 Elliott \u0026 Compton \u0026 Hensley",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 4,
+        "entryName": "Irma Rangel YWLS Heredia \u0026 Casas \u0026 Casas \u0026 Peralta",
+        "schoolName": "Irma Rangel YWLS"
+      },
+      {
+        "rank": 5,
+        "entryName": "Hillcrest Pace \u0026 Hoover \u0026 Lam \u0026 Rodríquez",
+        "schoolName": "Hillcrest HS"
+      },
+      {
+        "rank": 6,
+        "entryName": "JBS Law Magnet Buchanan \u0026 Bolton Y Rodgers \u0026 Martes",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 7,
+        "entryName": "Hillcrest Mercer \u0026 Warner \u0026 Rodríquez \u0026 Schmitt",
+        "schoolName": "Hillcrest HS"
+      },
+      {
+        "rank": 8,
+        "entryName": "JBS Law Magnet Echeverría \u0026 Dillon \u0026 Beasley \u0026 Buchanan \u0026 Bolton",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 9,
+        "entryName": "Seagoville Riddle \u0026 Ulibarri \u0026 Hunt",
+        "schoolName": "Seagoville High School"
+      },
+      {
+        "rank": 10,
+        "entryName": "JBS Law Magnet Ali \u0026 Peri \u0026 Alcala Jarvis",
+        "schoolName": "JBS Law Magnet"
+      },
+      {
+        "rank": 11,
+        "entryName": "Trinidad Garza ECHS Saldivar \u0026 Salcedo \u0026 Estévez \u0026 Frazier \u0026 Serr",
+        "schoolName": "Trinidad Garza ECHS"
+      },
+      {
+        "rank": 12,
+        "entryName": "TAG Liu \u0026 Zambrano \u0026 Gould",
+        "schoolName": "TAG"
+      },
+      {
+        "rank": 13,
+        "entryName": "School of Science and Engineering Beard \u0026 Harper \u0026 Stephens \u0026 Livi",
+        "schoolName": "School of Science and Engineering"
+      },
+      {
+        "rank": 14,
+        "entryName": "TAG Robles \u0026 Schaefer \u0026 Bender \u0026 Woods",
+        "schoolName": "TAG"
+      }
+    ]
+  },
   "pairingsHTMLContains": [
     "Debate en Espa�ol Round #4 @ 3:00PM",
     "New Tech Pugh Fritz Menéndez \u0026amp; Leal",

@@ -89,7 +89,11 @@ handler runs completely unmodified against them:
 2. Add a builder function in `e2e_scenarios_test.go` (following
    `goldenPathScenario`) returning an `e2eScenario` with the fixture path,
    tournament id/date/name, and the exact expected `TournamentPairings`,
-   `TournamentSchoolsStatus`, and `Summary` values.
+   `TournamentSchoolsStatus`, `TournamentEventSchoolCounts`, and `Summary`
+   values, plus the schools, events, tournament list, school results, speaker
+   and entry awards (by event id), and student participation. School results
+   are sorted by id before comparing, since the API returns them in no
+   particular order.
 3. Append it to the `scenarios` slice in `TestImportScenarios`
    (`e2e_test.go`).
 
@@ -125,7 +129,7 @@ are still asserted normally. A missing golden file is created. The
 header and first aff entry, each school's check-in cell) and checked against
 the published HTML before the file is written. Read the diff before
 committing: regenerating accepts whatever the code now produces, regressions
-included. `/schools` and `Summary` are global, so each golden holds
+included. `/schools`, `/tournaments` and `Summary` are global, so each golden holds
 the cumulative values after its own import, and the three are valid only in
 the order `dudaSeasonScenario` lists them.
 

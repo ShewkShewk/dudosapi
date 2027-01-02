@@ -24,6 +24,11 @@ type e2eScenario struct {
 	wantSummary           Summary
 	wantSchools           []School
 	wantEvents            []Event
+	wantTournaments       []Tournament
+	wantSchoolResults     []TournamentSchoolResult // ordered by school id, events by event id
+	wantSpeakerAwards     map[int32][]SpeakerAward // by event id, for every imported event
+	wantEntryAwards       map[int32][]EntryAward   // by event id, for every imported event
+	wantParticipation     []StudentParticipationReport
 
 	wantPairingsHTMLContains []string
 	wantStatusHTMLContains   []string
@@ -128,6 +133,37 @@ func goldenPathScenario() e2eScenario {
 				Id:                 1,
 				Name:               "Public Forum",
 				SpeakerAwardsCount: 1,
+			},
+		},
+
+		wantTournaments: []Tournament{
+			{Id: 99001, Date: "2026-08-01", Name: "Fixture Debate Invitational", Loaded: true, UpdatedTime: "2026-08-01T18:05:00"},
+		},
+
+		wantSchoolResults: []TournamentSchoolResult{
+			{SchoolId: 1, SchoolName: "Alpha High", Events: []TournamentSchoolEventResult{
+				{Id: 1, Name: "Public Forum", EntryCount: 1, StudentCount: 1, EntryWins: 1, EntryLosses: 0},
+			}},
+			{SchoolId: 2, SchoolName: "Beta High", Events: []TournamentSchoolEventResult{
+				{Id: 1, Name: "Public Forum", EntryCount: 1, StudentCount: 1, EntryWins: 0, EntryLosses: 1},
+			}},
+		},
+
+		wantSpeakerAwards: map[int32][]SpeakerAward{1: {{Rank: 1, StudentName: "Alice Anderson", SchoolName: "Alpha High"}}},
+		wantEntryAwards:   map[int32][]EntryAward{1: {}},
+
+		wantParticipation: []StudentParticipationReport{
+			{
+				StudentId: 1, StudentFirstName: "Alice", StudentLastName: "Anderson", SchoolName: "Alpha High", TournamentCount: 1,
+				TournamentParticipation: []TournamentParticipationEntry{
+					{TournamentId: 99001, TournamentName: "Fixture Debate Invitational", Active: true},
+				},
+			},
+			{
+				StudentId: 2, StudentFirstName: "Bob", StudentLastName: "Baker", SchoolName: "Beta High", TournamentCount: 1,
+				TournamentParticipation: []TournamentParticipationEntry{
+					{TournamentId: 99001, TournamentName: "Fixture Debate Invitational", Active: true},
+				},
 			},
 		},
 
@@ -261,6 +297,51 @@ func multiEventMultiRoundScenario() e2eScenario {
 			},
 		},
 
+		wantTournaments: []Tournament{
+			{Id: 99002, Date: "2026-08-01", Name: "Multi-Event Multi-Round Invitational", Loaded: true, UpdatedTime: "2026-08-01T18:05:00"},
+		},
+
+		wantSchoolResults: []TournamentSchoolResult{
+			{SchoolId: 1, SchoolName: "Alpha High", Events: []TournamentSchoolEventResult{
+				{Id: 101, Name: "Public Forum", EntryCount: 1, StudentCount: 1, EntryWins: 4, EntryLosses: 0},
+				{Id: 102, Name: "Lincoln Douglas", EntryCount: 1, StudentCount: 1, EntryWins: 3, EntryLosses: 1},
+			}},
+			{SchoolId: 2, SchoolName: "Beta High", Events: []TournamentSchoolEventResult{
+				{Id: 101, Name: "Public Forum", EntryCount: 1, StudentCount: 1, EntryWins: 0, EntryLosses: 4},
+				{Id: 102, Name: "Lincoln Douglas", EntryCount: 1, StudentCount: 1, EntryWins: 1, EntryLosses: 3},
+			}},
+		},
+
+		wantSpeakerAwards: map[int32][]SpeakerAward{101: {{Rank: 1, StudentName: "Alice Anderson", SchoolName: "Alpha High"}}, 102: {}},
+		wantEntryAwards:   map[int32][]EntryAward{101: {}, 102: {}},
+
+		wantParticipation: []StudentParticipationReport{
+			{
+				StudentId: 3, StudentFirstName: "Amy", StudentLastName: "Abbott", SchoolName: "Alpha High", TournamentCount: 1,
+				TournamentParticipation: []TournamentParticipationEntry{
+					{TournamentId: 99002, TournamentName: "Multi-Event Multi-Round Invitational", Active: true},
+				},
+			},
+			{
+				StudentId: 1, StudentFirstName: "Alice", StudentLastName: "Anderson", SchoolName: "Alpha High", TournamentCount: 1,
+				TournamentParticipation: []TournamentParticipationEntry{
+					{TournamentId: 99002, TournamentName: "Multi-Event Multi-Round Invitational", Active: true},
+				},
+			},
+			{
+				StudentId: 2, StudentFirstName: "Bob", StudentLastName: "Baker", SchoolName: "Beta High", TournamentCount: 1,
+				TournamentParticipation: []TournamentParticipationEntry{
+					{TournamentId: 99002, TournamentName: "Multi-Event Multi-Round Invitational", Active: true},
+				},
+			},
+			{
+				StudentId: 4, StudentFirstName: "Ben", StudentLastName: "Bishop", SchoolName: "Beta High", TournamentCount: 1,
+				TournamentParticipation: []TournamentParticipationEntry{
+					{TournamentId: 99002, TournamentName: "Multi-Event Multi-Round Invitational", Active: true},
+				},
+			},
+		},
+
 		wantPairingsHTMLContains: []string{
 			"AA1", "BB1", "AA2", "BB2", "Room 101", "Room 102", "Jane Judge",
 			"Public Forum Round #4", "Lincoln Douglas Round #4",
@@ -280,9 +361,48 @@ func multiEventMultiRoundScenario() e2eScenario {
 // overridden to the totals across both tournaments, since RoundCount and
 // TournamentCount aggregate globally rather than being scoped to one
 // tournament - runScenario only checks the last scenario's wantSummary when
-// a sequence has more than one entry.
+// a sequence has more than one entry. The same goes for wantParticipation.
+// wantTournaments is overridden on both: each import marks one more as loaded.
 func multipleTournamentsScenario() e2eScenarioSequence {
+	first := goldenPathScenario()
+	first.wantTournaments = []Tournament{
+		{Id: 99001, Date: "2026-08-01", Name: "Fixture Debate Invitational", Loaded: true, UpdatedTime: "2026-08-01T18:05:00"},
+		{Id: 99002, Date: "2026-08-01", Name: "Multi-Event Multi-Round Invitational", Loaded: false},
+	}
+
 	second := multiEventMultiRoundScenario()
+	second.wantTournaments = []Tournament{
+		{Id: 99001, Date: "2026-08-01", Name: "Fixture Debate Invitational", Loaded: true, UpdatedTime: "2026-08-01T18:05:00"},
+		{Id: 99002, Date: "2026-08-01", Name: "Multi-Event Multi-Round Invitational", Loaded: true, UpdatedTime: "2026-08-01T18:05:00"},
+	}
+	second.wantParticipation = []StudentParticipationReport{
+		{
+			StudentId: 3, StudentFirstName: "Amy", StudentLastName: "Abbott", SchoolName: "Alpha High", TournamentCount: 1,
+			TournamentParticipation: []TournamentParticipationEntry{
+				{TournamentId: 99002, TournamentName: "Multi-Event Multi-Round Invitational", Active: true},
+			},
+		},
+		{
+			StudentId: 1, StudentFirstName: "Alice", StudentLastName: "Anderson", SchoolName: "Alpha High", TournamentCount: 2,
+			TournamentParticipation: []TournamentParticipationEntry{
+				{TournamentId: 99001, TournamentName: "Fixture Debate Invitational", Active: true},
+				{TournamentId: 99002, TournamentName: "Multi-Event Multi-Round Invitational", Active: true},
+			},
+		},
+		{
+			StudentId: 2, StudentFirstName: "Bob", StudentLastName: "Baker", SchoolName: "Beta High", TournamentCount: 2,
+			TournamentParticipation: []TournamentParticipationEntry{
+				{TournamentId: 99001, TournamentName: "Fixture Debate Invitational", Active: true},
+				{TournamentId: 99002, TournamentName: "Multi-Event Multi-Round Invitational", Active: true},
+			},
+		},
+		{
+			StudentId: 4, StudentFirstName: "Ben", StudentLastName: "Bishop", SchoolName: "Beta High", TournamentCount: 1,
+			TournamentParticipation: []TournamentParticipationEntry{
+				{TournamentId: 99002, TournamentName: "Multi-Event Multi-Round Invitational", Active: true},
+			},
+		},
+	}
 	second.wantSummary = Summary{TournamentCount: 2, RoundCount: 9}
 	second.wantSchools = []School{
 		{
@@ -300,7 +420,7 @@ func multipleTournamentsScenario() e2eScenarioSequence {
 	}
 	return e2eScenarioSequence{
 		name:      "multiple tournaments imported in sequence",
-		scenarios: []e2eScenario{goldenPathScenario(), second},
+		scenarios: []e2eScenario{first, second},
 	}
 }
 
@@ -386,6 +506,56 @@ func entryCountsScenario() e2eScenario {
 			},
 		},
 
+		wantTournaments: []Tournament{
+			{Id: 99003, Date: "2026-08-01", Name: "Entry Count Invitational", Loaded: true, UpdatedTime: "2026-08-01T18:05:00"},
+		},
+
+		wantSchoolResults: []TournamentSchoolResult{
+			{SchoolId: 1, SchoolName: "Alpha High", Events: []TournamentSchoolEventResult{
+				{Id: 301, Name: "Policy", EntryCount: 2, StudentCount: 3, EntryWins: 0, EntryLosses: 0},
+			}},
+			{SchoolId: 2, SchoolName: "Beta High", Events: []TournamentSchoolEventResult{
+				{Id: 301, Name: "Policy", EntryCount: 1, StudentCount: 1, EntryWins: 0, EntryLosses: 0},
+				{Id: 302, Name: "World Schools", EntryCount: 1, StudentCount: 2, EntryWins: 0, EntryLosses: 0},
+			}},
+		},
+
+		wantSpeakerAwards: map[int32][]SpeakerAward{301: {}, 302: {}},
+		wantEntryAwards:   map[int32][]EntryAward{301: {}, 302: {}},
+
+		wantParticipation: []StudentParticipationReport{
+			{
+				StudentId: 12, StudentFirstName: "Amir", StudentLastName: "Abbott", SchoolName: "Alpha High", TournamentCount: 1,
+				TournamentParticipation: []TournamentParticipationEntry{
+					{TournamentId: 99003, TournamentName: "Entry Count Invitational", Active: true},
+				},
+			},
+			{
+				StudentId: 13, StudentFirstName: "Ava", StudentLastName: "Adams", SchoolName: "Alpha High", TournamentCount: 1,
+				TournamentParticipation: []TournamentParticipationEntry{
+					{TournamentId: 99003, TournamentName: "Entry Count Invitational", Active: true},
+				},
+			},
+			{
+				StudentId: 11, StudentFirstName: "Alice", StudentLastName: "Anderson", SchoolName: "Alpha High", TournamentCount: 1,
+				TournamentParticipation: []TournamentParticipationEntry{
+					{TournamentId: 99003, TournamentName: "Entry Count Invitational", Active: true},
+				},
+			},
+			{
+				StudentId: 21, StudentFirstName: "Bob", StudentLastName: "Baker", SchoolName: "Beta High", TournamentCount: 1,
+				TournamentParticipation: []TournamentParticipationEntry{
+					{TournamentId: 99003, TournamentName: "Entry Count Invitational", Active: true},
+				},
+			},
+			{
+				StudentId: 22, StudentFirstName: "Bea", StudentLastName: "Brooks", SchoolName: "Beta High", TournamentCount: 1,
+				TournamentParticipation: []TournamentParticipationEntry{
+					{TournamentId: 99003, TournamentName: "Entry Count Invitational", Active: true},
+				},
+			},
+		},
+
 		wantStatusHTMLContains: []string{
 			`<td style="color: green; font-weight: bold;">Alpha High</td>`,
 			`<td style="color: red; font-weight: bold;">Beta High</td>`,
@@ -408,9 +578,10 @@ func entryCountsScenario() e2eScenario {
 // testdata/e2e/golden/<fixture>.want.json. Those files were generated by
 // running the real import, then cross-checked against the raw fixtures;
 // regenerate them with UPDATE_E2E_GOLDENS=1 (see e2e_golden_test.go).
-// /schools and Summary are global, so each golden holds the cumulative
-// values after its own import in this sequence; they are only valid in this
-// order.
+// /schools, /tournaments and Summary are global, so each golden holds the
+// cumulative values after its own import in this sequence; they are only valid
+// in this order. The participation report is global too, and is only in the last
+// golden.
 func dudaSeasonScenario() e2eScenarioSequence {
 	return e2eScenarioSequence{
 		name: "DUDA 2026 season (three full tournaments)",
