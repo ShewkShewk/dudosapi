@@ -36,8 +36,8 @@ github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapp
 github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping v0.63.0/go.mod h1:O5gqO+rsDs9p6eDe5MNSLfSIcoiw1iGqkyQbiiFCWhU=
 github.com/Microsoft/go-winio v0.6.4 h1:kJF2pamtYCWXf0xAT8sAkwKC0pMl2HYBrRPHAqyUc+g=
 github.com/Microsoft/go-winio v0.6.4/go.mod h1:1xl5JXG4ze/m74GH6Dc4Mwxfc3VL5siRVQjIAlHH07U=
-github.com/ShewkShewk/tbapi v0.0.0-20261220034911-3e2c75200260 h1:xWUb3fMHpNnF5JIySblsBhX7/hgh9dRm5FigO/+/3c4=
-github.com/ShewkShewk/tbapi v0.0.0-20261220034911-3e2c75200260/go.mod h1:qG9VDjn1ibi5GcX1DGOWn4Zxou0OwWoVS+HcM0z/YK4=
+github.com/ShewkShewk/tbapi v0.0.0-20270102030803-1430bccc22e5 h1:Um2LrtIEgdOoXfyhxIQzkxaaVJxYS/CAATF8uqywQSE=
+github.com/ShewkShewk/tbapi v0.0.0-20270102030803-1430bccc22e5/go.mod h1:qG9VDjn1ibi5GcX1DGOWn4Zxou0OwWoVS+HcM0z/YK4=
 github.com/a-h/templ v0.3.1118 h1:rZv90g1xVb7ieNz4j5WK6yQePZfsg7j7fVvP8qVmeJI=
 github.com/a-h/templ v0.3.1118/go.mod h1:ttKggixbDULrwkJzfEO5fa4IPGTKiRt3qP09zjPuCS4=
 github.com/cenkalti/backoff/v4 v4.3.0 h1:MyRJ/UdXutAwSAT+s3wNd7MfTIcy71VQueUuFK343L8=

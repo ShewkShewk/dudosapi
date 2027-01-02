@@ -40,7 +40,8 @@ handler runs completely unmodified against them:
   `TabroomToken` cookie), the tournament listing (scraped HTML),
   `download_data.mhtml` (returns a fixture's JSON verbatim), and the student
   edit page (scraped for the district id). No real Tabroom account is
-  needed, and results are deterministic.
+  needed, and results are deterministic. Tabroom's separate JSON API, used to
+  start a section, has its own fake in `e2e_start_section_test.go`.
 - **Postgres** — a real `postgres:16-alpine` container
   (`e2e_postgres_test.go`), started once per test binary run in `TestMain`.
   `db/migrations/` is applied through the `golang-migrate` Go library

@@ -31,7 +31,8 @@ access, and must stay that way since it runs on PRs.
   `artifactregistry.writer` on the `cloud-run-source-deploy` repo, and
   `serviceAccountUser` on the runtime account `dudos-507@`. No project-level roles.
 - **Runtime config is not in the workflow.** The four app env vars are Secret
-  Manager references on the service, and the `OTEL_*` telemetry vars (see
+  Manager references on the service, `TABROOM_API_HOSTNAME` (not a secret; only
+  `POST /sections/{id}/start` needs it) is set on it, and the `OTEL_*` telemetry vars (see
   "Telemetry") are set on it too; all survive deploys because only the image
   changes. Change them in Cloud Run, not here.
 - The image is built with `--build-arg VERSION=<commit SHA>`, which becomes the

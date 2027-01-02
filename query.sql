@@ -507,3 +507,18 @@ WHERE EXISTS (SELECT 1 FROM students WHERE students.id = sqlc.arg(id)::int)
 ON CONFLICT (id) DO UPDATE
     SET metadata = (student_metadata.metadata || EXCLUDED.metadata) - sqlc.arg(removed_keys)::text[]
 RETURNING metadata;
+
+-- name: GetSectionJudges :many
+-- One row per judge; a stored section without judges has one row with a null
+-- judge, and an unknown section has no rows.
+SELECT DISTINCT events.tournament_id,
+                rounds.id AS round_id,
+                judges.id AS judge_id,
+                judges.person_id
+FROM sections
+         JOIN rounds ON sections.round_id = rounds.id
+         JOIN events ON rounds.event_id = events.id
+         LEFT JOIN ballots ON ballots.section_id = sections.id
+         LEFT JOIN judges ON ballots.judge_id = judges.id
+WHERE sections.id = $1
+ORDER BY judge_id;
